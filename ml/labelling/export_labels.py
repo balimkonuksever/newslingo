@@ -57,7 +57,7 @@ def main() -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     lines = [json.dumps({**{field: answer[field] for field in FIELDS}, "labeller": "owner"}) for answer in answers]
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {len(lines)} labels to {target.relative_to(ML)}.")
+    print(f"Wrote {len(lines)} labels to {target}.")
 
 
 if __name__ == "__main__":
