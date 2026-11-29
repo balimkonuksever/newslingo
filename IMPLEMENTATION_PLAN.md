@@ -1567,6 +1567,11 @@ Give every article an independent, measured CEFR level check (ML roadmap item 1)
 
 ### Work items — application
 
+- [ ] Label a second set of texts, as the user asked on 2026-11-30, to firm up the article-level numbers and to test adjusted level lines. Fixed before any of its texts was written:
+  - Texts, set v2: 20 new English texts written for it in a Claude Code session, 5 each at A2, B1, B2 and C1 within `TARGET_WORDS`, on subjects that neither set v1 nor the published articles cover, built by `scripts/article-set.ts` into `ml/data/article-set/` like set v1. No published article is labelled again.
+  - Labelling, protocol `article-labels-v2`: every text once in a seeded order, then five again, on a second private page with the same level descriptions, which now asks the labeller to read each text in full before choosing. The answers become `ml/data/article-labels/v2.jsonl`, gold data like v1's.
+  - Adjusted rule: the same mean of the sentences' expected levels, but cut into levels at cut points fit on the 20 blind texts of set v1 with `newslingo_ml.ordinal.fit_cutpoints` (which maximises agreement with the user's labels, starting from the rounding cuts) instead of rounded half up. It replaces the plain rule only if it gives the user's level on more of the 20 v2 texts; on a tie, the rule with the lower mean absolute error wins, and if that ties too, the plain rule stays.
+  - Report, by a committed script, on set v2: the plain rule, the adjusted rule, the level written for and the readability formula, as for set v1; the plain rule, unchanged since v1, also on all 40 blind texts together; and the user's agreement with themself.
 - [ ] Export the chosen model so Node runs it, with a test that Node and Python give the same predictions on a fixed sample.
 - [ ] Report each written article's classified level beside its assigned level, and flag a mismatch for review. A mismatch blocks nothing until the article-level accuracy is known.
 
