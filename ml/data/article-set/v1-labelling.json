@@ -1,0 +1,405 @@
+{
+  "protocol": "article-labels-v1",
+  "seed": 20261129,
+  "note": "Every text once in a seeded order, then six again. Intended levels are left out on purpose.",
+  "items": [
+    {
+      "position": 1,
+      "id": "published-uk-calls-for-a-reset-of-the-global-financial-system",
+      "title": "The UK Calls for a Reset of the Global Financial System",
+      "paragraphs": [
+        "The UK has called for a fundamental reset of the global financial system, arguing that it is failing developing countries and holding back prosperity around the world. The call was made by the Foreign Secretary, Ed Miliband, on 14 October at the annual meetings of the World Bank and the International Monetary Fund (IMF) in Bangkok, which he attended as the UK's governor to the World Bank.",
+        "Debt is one of the government's main concerns. Developing countries face historically high costs for servicing their debts, which means paying back what they have borrowed, with interest, and those costs are the highest they have been for 25 years. Meanwhile, global capital still flows overwhelmingly towards richer economies, although poorer ones need significant investment and offer many opportunities for it. In sub-Saharan Africa, according to the government, more than three and a half times as much is spent on servicing debt as on education.",
+        "Mr Miliband argued that reform is a matter of both values and national interest. When debt, climate shocks and instability prevent countries from investing in jobs, public services and growth, he said, the consequences cross borders: they disrupt trade and supply chains, drive up costs and threaten the UK's own prosperity and security.",
+        "He set out four priorities. The first is action on unsustainable debt, working through the multilateral development banks to offer longer repayment terms and better rates where appropriate, and to speed up restructuring for countries that need deeper relief. The second is much greater private investment in developing economies. As an example, the government says that UK support has helped the International Finance Corporation raise more than $1 billion of private capital for emerging markets through the London Stock Exchange.",
+        "The third priority is better preparation for crises, with money ready before they hit, stronger infrastructure, and the option to pause debt repayments after major shocks. According to the government, only two percent of this kind of finance is arranged in advance, although 35 percent of crises can be predicted. The fourth is faster action in fragile and unstable countries, where international organisations would coordinate their work at an early stage and simplify their processes to cut delays.",
+        "The call comes at a time when forecasters expect the strongest El Niño in living memory. El Niño is a natural warming of the Pacific Ocean that affects weather around the world, and the government warns that it is likely to make economic and climate shocks more severe.",
+        "Mr Miliband promised to bring the same bold ambition as the Gleneagles summit, which the UK hosted in 2005 and which the government describes as having secured the most significant action on development for a generation. At the same time, he acknowledged that national and global budgets are under pressure. He stressed that reform must be shaped in genuine partnership with developing countries, giving them a stronger voice in decisions that directly affect people's futures. According to the government, these priorities will now be at the heart of the UK's work with international financial institutions."
+      ]
+    },
+    {
+      "position": 2,
+      "id": "noise-cancelling",
+      "title": "How noise-cancelling headphones work",
+      "paragraphs": [
+        "Anyone who has worn noise-cancelling headphones on a plane knows the strange moment when the roar of the engines suddenly fades away. It feels almost like magic, but the technology behind it relies on a simple principle of physics: two sound waves can cancel each other out.",
+        "Sound travels through the air as a wave of tiny changes in pressure. If you could add a second wave that is exactly the same but reversed, so that each high point meets a low point, the two would add up to almost nothing. This effect is known as destructive interference.",
+        "Noise-cancelling headphones put this idea into practice. Small microphones on the outside of each ear cup constantly pick up the sound around you. A chip inside the headphones analyses it and, within a fraction of a millisecond, produces the opposite wave, which the speaker plays together with your music. Many models also have a second microphone inside the ear cup, which checks how much noise is still getting through and corrects the signal.",
+        "The system works best with steady, low sounds, such as the hum of an engine, an air conditioner or a train. Sudden or high-pitched noises, like a baby crying or a door slamming, change too quickly to be predicted and cancelled. For these, headphones rely on the old-fashioned method of blocking sound with well-fitting, padded ear cups.",
+        "The technology has been developed further over the years. Early versions were designed for pilots, who were exposed to engine noise for hours. Today, many headphones let users choose how much of the outside world they want to hear. A transparency mode, for example, uses the same microphones to let voices and traffic through, so that people walking in a city can stay aware of their surroundings.",
+        "Noise cancellation has one more advantage that is easy to overlook. Because listeners no longer need to drown out the background noise, they often keep the volume lower, which is better for their hearing in the long run."
+      ]
+    },
+    {
+      "position": 3,
+      "id": "city-trees",
+      "title": "Why cities are planting more trees",
+      "paragraphs": [
+        "In many cities, you can now see new trees along busy streets and in small squares. City councils are planting thousands of them. This is not only because trees look nice. They also make city life healthier and more comfortable.",
+        "On a hot summer day, streets and buildings store a lot of heat, and a city can be several degrees warmer than the countryside around it. Trees help to cool the air. Their leaves give shade, and they also release water into the air, which cools it down, a bit like sweat on our skin. A street with big trees can feel much cooler than a street without them.",
+        "Trees are also useful when it rains. Roads and pavements do not let water through, so heavy rain can quickly cause floods. The roots of trees and the soil around them take in some of this water. The rain reaches the drains more slowly, and there is less flooding.",
+        "There are other benefits too. The leaves catch some of the dust in the air, and trees make streets quieter and more pleasant for walking. They give homes to birds and insects, and some studies suggest that people feel calmer when they can see green spaces from their windows.",
+        "However, planting trees in a city is not easy. There are pipes and cables under the streets, and young trees need water and care for several years. Cities also have to choose types of trees that can survive pollution, heat and dry summers. Some cities ask people to help by watering the young trees outside their homes. Still, many experts believe that every street should have more of them."
+      ]
+    },
+    {
+      "position": 4,
+      "id": "purring",
+      "title": "Why cats purr",
+      "paragraphs": [
+        "When you stroke a happy cat, you often hear a soft, low sound. This sound is called a purr. Cats can purr for a long time, and they can breathe at the same time.",
+        "How do they do it? A cat moves small muscles in its throat very quickly. These muscles open and close a part of the throat many times every second. The air going in and out makes the sound.",
+        "Most people think a purr means a cat is happy, and often it does. But cats also purr when they are hungry, when they are afraid and even when they are ill. Mother cats purr to their kittens, and very young kittens purr back. It helps them stay close.",
+        "Scientists think the low sound may also help a cat feel better and rest. So a purr is not only a happy sound. It is a way for cats to talk and to take care of themselves."
+      ]
+    },
+    {
+      "position": 5,
+      "id": "published-aldi-and-lidl-must-follow-the-same-rules-as-big-supermarkets",
+      "title": "Aldi and Lidl Must Now Follow the Same Rules as Other Big Supermarkets",
+      "paragraphs": [
+        "Aldi and Lidl, two of the UK's biggest supermarket chains, will have to follow the same rules as the country's other large supermarkets. The decision was announced by the Competition and Markets Authority (CMA), the organisation that makes sure companies in the UK compete fairly.",
+        "The rules were introduced in 2010. They stop large supermarkets from using agreements about land to make it harder for rival supermarkets to open in the same area. For example, an agreement might include a condition that no other supermarket can open a shop on a piece of land. The CMA says the rules help supermarkets compete freely, so shoppers have more choice about where to buy their food and how much to pay for it.",
+        "Until now, the rules covered seven supermarket chains, including Tesco, Sainsbury's and Asda. Aldi and Lidl will now be treated in the same way. They cannot include these kinds of conditions in new agreements, and the CMA can review their existing agreements if landowners, developers or rival supermarkets ask it to.",
+        "In August, the CMA asked for opinions on its plan. Everyone who replied, including Morrisons, Waitrose and the frozen food chain Iceland, supported it. Aldi and Lidl did not send any comments.",
+        "One of the CMA's directors said the change would help to “level the playing field”. She added that it would also help shoppers find the best choice of products and prices near where they live.",
+        "The CMA estimates that the UK's food and grocery market is worth £222.7 billion. It points out that Aldi and Lidl are both among the five biggest grocery retailers by market share."
+      ]
+    },
+    {
+      "position": 6,
+      "id": "published-how-subtitles-work",
+      "title": "How Subtitles Work",
+      "paragraphs": [
+        "When you watch a film or a TV programme, subtitles are the words at the bottom of the screen. They tell you what people are saying. Subtitles can also describe important sounds, like music or people clapping.",
+        "Subtitles are mainly for people who cannot hear well. But the BBC says that many different kinds of people use them.",
+        "Subtitles must be short, so that people have time to read them. Netflix's rules for English subtitles say that a subtitle can have two lines at most, and each line can have up to 42 characters. Characters are letters, numbers, spaces and other signs.",
+        "Subtitles cannot move too fast, either. The BBC's guide says that subtitles should usually move at about 160 to 180 words a minute. Netflix counts characters instead: up to 20 characters a second in programmes for adults, and up to 17 in programmes for children.",
+        "Behind the scenes, subtitle writers have to make choices. When people speak very fast, a subtitle is sometimes a little shorter than what they say. But the writers try to stay as close as possible to the words people really say."
+      ]
+    },
+    {
+      "position": 7,
+      "id": "earthquakes",
+      "title": "Why earthquakes are so hard to predict",
+      "paragraphs": [
+        "Few natural disasters are as feared as earthquakes, and few are as stubbornly resistant to prediction. Meteorologists can warn of a hurricane days in advance, and volcanologists often detect the swelling of a volcano weeks before an eruption. Seismologists, by contrast, can say with some confidence where large earthquakes are likely to occur over the coming decades, but not when a particular one will strike.",
+        "The difficulty begins with the physics of faults. An earthquake occurs when stress that has built up slowly along a fault, as tectonic plates grind past each other, is suddenly released. In principle, this sounds like a process that ought to be predictable: if we knew how much stress a fault could bear, and how much it was currently carrying, we could estimate when it would fail. In practice, the relevant conditions lie many kilometres underground, where they cannot be measured directly, and faults are far from uniform. They are networks of fractures with rough surfaces, varying friction and fluids seeping through them, and a rupture that starts in one place may stop after a few metres or race for hundreds of kilometres.",
+        "For decades, researchers hoped to find reliable precursors, warning signs that consistently appear before a major quake. Candidates have included small foreshocks, changes in groundwater levels, emissions of radon gas and even unusual animal behaviour. Each has occasionally preceded a large earthquake, but none has done so consistently, and many large earthquakes have arrived without any obvious warning at all. A precursor that appears before only some earthquakes, and also appears frequently when no earthquake follows, is of little use for issuing public alerts.",
+        "The stakes of getting it wrong are considerable. A false alarm that empties a city can cause economic damage and, perhaps more seriously, erode public trust, so that the next warning is ignored. Failing to warn carries obvious costs of its own. This dilemma became painfully clear after the 2009 earthquake in L'Aquila, Italy, where scientists were initially convicted over reassuring statements made before the disaster; the convictions were later overturned, but the case left a lasting mark on how seismologists communicate risk.",
+        "Rather than promising predictions they cannot deliver, many scientists now concentrate on forecasting and early warning. Probabilistic forecasts estimate the chance of a strong earthquake in a region over a period of years, which guides building codes and insurance. Early warning systems, already operating in countries such as Japan and Mexico, detect the first, faster waves of an earthquake that has already begun and send alerts before the more destructive waves arrive. The warning time is short, from a few seconds to perhaps a minute, but it can be enough to stop trains, open fire station doors and allow people to take cover.",
+        "Whether genuine prediction will ever become possible remains an open question. Machine learning has revealed subtle patterns in laboratory experiments and in some natural fault systems, raising cautious hopes. For now, though, the most effective protection against earthquakes lies not in knowing exactly when they will happen, but in building cities that can withstand them."
+      ]
+    },
+    {
+      "position": 8,
+      "id": "weather-forecast",
+      "title": "How a weather forecast is made",
+      "paragraphs": [
+        "Every day, millions of people check the weather before they leave home. A forecast tells us whether to take an umbrella or wear a warmer coat. But how do forecasters know what the weather will do tomorrow?",
+        "It starts with measurements. Thousands of weather stations around the world record the temperature, the air pressure, the wind and the rain every hour. Some of them are on mountains or far out at sea. Balloons carry instruments high into the sky, ships and planes send reports, and satellites take pictures of the clouds from space.",
+        "All this information goes into huge computers, some of the most powerful in the world. They use mathematics to describe how air moves, warms up and cools down. The computer divides the air above the planet into millions of small boxes and calculates what will happen in each box, step by step, into the future.",
+        "The results are not perfect, because the atmosphere is very complicated. A small mistake in today's measurements can grow into a big mistake after a few days. That is why forecasters often run the same calculation many times with slightly different starting values. If most of the results agree, they can be more confident. When a forecast says there is a seventy per cent chance of rain, it means that rain appeared in most of these calculations.",
+        "Finally, people look at the computer results and use their experience to write the forecast we see on our phones and on television. They also send out warnings about dangerous weather, such as storms, floods or heavy snow, so that people can prepare. Forecasts for the next two or three days are usually very good today, but after about a week they become much less reliable."
+      ]
+    },
+    {
+      "position": 9,
+      "id": "ice-houses",
+      "title": "Keeping food cold before fridges",
+      "paragraphs": [
+        "Today, most homes have a fridge. But fridges are quite new. How did people keep their food cold before?",
+        "In winter, some people cut big blocks of ice from frozen lakes. They kept the ice in a special building called an ice house. Ice houses had thick walls, and many were partly under the ground. The ice was covered with straw, so it did not melt quickly. Sometimes it lasted until summer.",
+        "In towns, a man brought ice to homes and shops in a cart. People put it in a wooden box with metal walls, called an icebox. The cold ice kept milk, meat and butter fresh for a few more days.",
+        "People also used salt and smoke to keep meat and fish for a long time. They put fruit in jars with sugar, and they kept vegetables in cool, dark rooms.",
+        "Many of these old ideas are still with us. We still make jam, and we still eat smoked fish."
+      ]
+    },
+    {
+      "position": 10,
+      "id": "fast-delivery",
+      "title": "The hidden costs of fast delivery",
+      "paragraphs": [
+        "A few decades ago, ordering something by post meant waiting a week or more for it to arrive. Today, many online shoppers expect their purchases the next day, and in some cities groceries can appear at the door within minutes. The convenience is undeniable, but the speed comes with costs that are rarely visible at the moment we click the button to pay.",
+        "The first of these is environmental. Fast delivery leaves little time to consolidate orders, so vans often leave warehouses only partly full and make more trips than they would if deliveries could be bundled. Same-day services in particular rely on a dense network of local warehouses and a constant flow of vehicles. Each additional trip adds emissions and traffic, particularly in dense urban areas where congestion is already severe. Packaging adds to the problem: items that are shipped separately to meet a deadline are often wrapped separately, too.",
+        "Returns magnify these effects. Free and easy returns encourage customers to order several sizes or colours and send back what they do not want, which means that a single purchase may involve several journeys in each direction. Each return also has to be inspected, cleaned and repackaged, which costs money that is ultimately reflected in prices. Some returned goods cannot be resold as new and end up being sold at a heavy discount, recycled or, in some cases, destroyed.",
+        "The human costs are harder to measure but no less real. Delivery work has expanded rapidly, and much of it is organised through apps that treat drivers and riders as independent contractors rather than employees. This arrangement offers flexibility, but it can also leave workers without sick pay, holiday entitlement or a guaranteed income. Tight delivery windows, monitored by algorithms, put pressure on workers to drive faster, skip breaks and accept long hours. Accidents involving delivery riders, who often weave through traffic to keep up with their schedules, have become a concern in several cities.",
+        "Cities, too, bear part of the bill. Small warehouses, sometimes called dark stores because they serve online orders rather than walk-in customers, have appeared in residential neighbourhoods, bringing noise and constant traffic. Residents have complained about vans double-parked outside at all hours. Several cities have begun to restrict them, while others are experimenting with alternatives such as shared parcel lockers and deliveries by cargo bike.",
+        "None of this means that fast delivery is inherently harmful, and for people with limited mobility or little free time it can be a genuine help. But the price displayed at checkout reflects only part of the cost. Some retailers now offer customers a choice of slower, consolidated delivery, occasionally with a small reward for waiting, and the popularity of such options suggests that many shoppers would accept a little delay if they understood what speed involves."
+      ]
+    },
+    {
+      "position": 11,
+      "id": "free-apps",
+      "title": "The economics of free apps",
+      "paragraphs": [
+        "Most of the apps on our phones cost nothing to download, and many of them never ask for a penny. Yet the companies behind them employ thousands of engineers, run enormous data centres and are often worth billions. The apparent paradox disappears once we accept a familiar saying from the technology industry: if you are not paying for the product, you are probably the product.",
+        "The dominant business model for free apps is advertising. An app that holds the attention of millions of users can sell that attention to advertisers, and the more precisely it can target its adverts, the more each one is worth. This is why so many apps are keen to collect data about how we use them: which posts we linger over, which products we search for, where we are and when we tend to be active. Even data that seems trivial on its own can, when combined, allow a fairly detailed profile of a person's interests and circumstances to be built.",
+        "Advertising also shapes the design of the apps themselves. If revenue depends on time spent in an app, designers have a strong incentive to make it difficult to put down. Features such as endless scrolling, autoplaying videos and carefully timed notifications are not accidental; they are tested and refined to maximise engagement. Some apps also hand out rewards at unpredictable moments, a technique that psychologists have long known to be especially effective at forming habits. Critics argue that this pits the interests of the business against the well-being of its users, particularly younger ones, who may find it harder to resist.",
+        "Not every free app relies on adverts. In the so-called freemium model, the basic version is free, but users pay for extra features, more storage or the removal of limits. Many games give away the game itself and earn money from in-app purchases, often from a small minority of players who spend large sums. Other apps are free because they serve a wider purpose for their owners: a bank's app reduces the cost of running branches, and a retailer's app encourages loyalty and repeat purchases.",
+        "Regulators have begun to respond to the concerns this economy raises. Privacy laws in a number of regions require companies to explain what data they collect and to obtain consent, while some governments are examining whether the design of certain apps exploits psychological weaknesses. The effectiveness of these measures is debated, not least because consent is often given with a single, barely read tap. Some companies have responded by offering paid versions without advertising, which allows users to choose how they pay.",
+        "For users, the lesson is not necessarily to abandon free apps, which provide genuine value, but to recognise the trade-off they involve. Paying with attention and personal data is still paying, even if no money changes hands."
+      ]
+    },
+    {
+      "position": 12,
+      "id": "yawning",
+      "title": "Why we yawn",
+      "paragraphs": [
+        "Everybody yawns. We yawn when we are tired, when we are bored and sometimes for no clear reason at all. We usually yawn more in the morning and late in the evening, and even babies yawn before they are born. But scientists still do not fully agree on why we do it.",
+        "For a long time, people believed that we yawn because our bodies need more oxygen. This sounds logical, but experiments have not supported it. When people breathe air with extra oxygen, they do not yawn less.",
+        "A newer idea is that yawning helps to cool the brain. When we yawn, we take in a large amount of air, and our jaw stretches. This may bring cooler blood to the head. Some studies found that people yawn less in very hot weather, when the air outside is warmer than the body, and more when it is cooler. Many animals yawn too, including dogs, fish and snakes.",
+        "Yawning is also famous for being contagious. If you see someone yawn, you often start yawning too. This can even happen when you only read about yawning, so you might be yawning right now. Some researchers think contagious yawning is connected to our feelings for other people, because we catch yawns more easily from family and friends than from strangers. Dogs can even catch yawns from their owners.",
+        "So yawning may have more than one purpose. It might help us stay alert, cool our brains and share our feelings with the people around us. Whatever the reason, it is almost impossible to stop a yawn once it has started."
+      ]
+    },
+    {
+      "position": 13,
+      "id": "recycling",
+      "title": "What happens to the things we recycle",
+      "paragraphs": [
+        "Many of us put our bottles, cans and paper into a recycling bin every week. But what happens after the lorry takes them away? The journey of a plastic bottle or an old newspaper is longer than most people think.",
+        "First, everything goes to a sorting centre. Here, machines and workers separate the different materials. Magnets pull out steel cans, and another machine pushes aluminium cans to one side. Paper and card are lifted off moving belts, and cameras can even recognise different kinds of plastic.",
+        "Each material then goes to a different factory. Paper is mixed with water until it becomes a soft, grey mass. It is cleaned and pressed into new sheets, which can become boxes or newspapers again. Glass is broken into small pieces, melted and made into new bottles and jars. Metal cans are melted too, and they can be recycled again and again without losing quality.",
+        "Plastic is more difficult. There are many kinds, and some cannot be recycled at all. When plastic is recycled, it is usually cut into small pieces, washed and melted. The new material is often used for things like clothes, garden furniture or pipes, not for new bottles.",
+        "Recycling saves a lot of energy. Making a can from recycled aluminium, for example, uses much less energy than making one from new metal. It also means that we need to dig fewer new materials out of the ground.",
+        "But recycling only works well when people put the right things in the bin. Dirty food containers or the wrong kind of plastic can spoil a whole load. So it is worth checking what your local council collects. Some councils also collect food waste, which can be turned into compost or energy."
+      ]
+    },
+    {
+      "position": 14,
+      "id": "swaying-bridges",
+      "title": "Why some bridges sway",
+      "paragraphs": [
+        "Bridges look solid and still, but most of them are designed to move a little. Steel and concrete expand on hot days and contract on cold ones, and long bridges bend slightly under the weight of traffic. Engineers allow for this movement. What they try hard to avoid is a bridge that starts to swing in rhythm.",
+        "Every structure has a natural frequency, the rate at which it tends to vibrate if something sets it in motion. If wind, traffic or even people walking push the bridge at that same frequency, each small push adds to the last one, and the movement can grow surprisingly large. This effect is called resonance. It is the same effect that lets a child on a swing go higher and higher with well-timed pushes.",
+        "One of the most famous examples happened in London in 2000. When the Millennium Bridge, a new footbridge across the Thames, opened, thousands of people crossed it on the first day. The bridge began to sway gently from side to side. As it moved, people instinctively adjusted their steps to keep their balance, and their footsteps fell into time with the movement, which made the swaying even stronger. The bridge was closed after only two days.",
+        "Engineers solved the problem by fitting dampers, devices that absorb the energy of the movement, a little like the shock absorbers in a car. When the bridge reopened, it no longer swayed, although many Londoners still call it the “wobbly bridge”.",
+        "Today, designers test models of new bridges in wind tunnels and use computer simulations to calculate how they will react to wind and crowds. Some modern bridges even carry sensors that measure their movement every second, so that engineers can spot problems early. As bridges become longer and lighter, these tests matter more than ever."
+      ]
+    },
+    {
+      "position": 15,
+      "id": "honey",
+      "title": "How bees make honey",
+      "paragraphs": [
+        "Honey is sweet, thick and golden. People eat it on bread and put it in tea. But who makes it? Bees do, and it is a lot of work.",
+        "A bee flies from flower to flower. It drinks a sweet liquid called nectar. The bee keeps the nectar in a special part of its body and carries it back to the hive.",
+        "In the hive, other bees take the nectar. They pass it from bee to bee, and it slowly changes. Then they put it into small rooms made of wax. These rooms are called cells.",
+        "The nectar has a lot of water in it. The bees move their wings very fast, and the air dries the nectar. When it is thick enough, it is honey. The bees close each cell with a thin piece of wax.",
+        "Bees make honey for themselves. They eat it in winter, when there are no flowers. Beekeepers take only some of it, so the bees still have enough food."
+      ]
+    },
+    {
+      "position": 16,
+      "id": "city-centres",
+      "title": "How working from home changed city centres",
+      "paragraphs": [
+        "Before 2020, the rhythm of most city centres was set by office workers. Trains and buses filled up in the morning, cafes and sandwich shops were busy at lunchtime, and the streets emptied in the evening. When the pandemic forced millions of people to work from home, that rhythm suddenly stopped.",
+        "Many expected life to return to normal once restrictions ended, but working habits had changed. A large number of employers now offer hybrid work, in which staff spend some days in the office and others at home. As a result, offices are often crowded on Tuesdays, Wednesdays and Thursdays and much quieter on Mondays and Fridays. Surveys suggest that many employees now regard the ability to work from home as almost as important as their salary.",
+        "This shift has had consequences far beyond the office. Businesses that depended on daily commuters, such as coffee shops, dry cleaners and lunch restaurants, have lost customers, and some have closed. Public transport companies have had to rethink their timetables and their finances, since fewer people buy expensive season tickets.",
+        "At the same time, some suburbs and smaller towns have benefited. People who spend more time near home also spend more money there, in local cafes, gyms and shops. In some places, high streets that had been declining for years have seen new businesses open. Some people have also moved further away from big cities, since they no longer have to travel to the office every day.",
+        "City planners are now asking what city centres are for if they are no longer mainly places of work. Some cities are converting empty offices into flats, while others are trying to attract visitors with culture, events and green spaces. The outcome is still uncertain, but it seems likely that the city centre of the future will be more varied than the one we knew before."
+      ]
+    },
+    {
+      "position": 17,
+      "id": "first-bicycles",
+      "title": "The first bicycles",
+      "paragraphs": [
+        "Today, millions of people ride bicycles to work, to school and to the shops. But the first bicycles looked very different from the bikes we know.",
+        "About two hundred years ago, a man in Germany made a wooden machine with two wheels. It had no pedals. People sat on it and pushed the ground with their feet. It was fast on a good road, but it was hard to stop.",
+        "Later, people put pedals on the front wheel. To go faster, they made the front wheel very big. Some of these bicycles had a front wheel taller than a man. They were fast, but riders often fell off.",
+        "Then came the bicycle with two wheels of the same size and a chain to the back wheel. It was safer and easier to ride. Soon many people could buy one, and women and men used bicycles to travel and to have fun.",
+        "The bicycle is still popular because it is cheap, quiet and good for your health."
+      ]
+    },
+    {
+      "position": 18,
+      "id": "borrowed-words",
+      "title": "How languages borrow words",
+      "paragraphs": [
+        "No language is an island. Wherever speakers of different languages meet, through trade, conquest, migration or, more recently, the internet, words travel between them. Linguists call these words loanwords, although the term is slightly misleading: a language that borrows a word never gives it back.",
+        "English is a particularly enthusiastic borrower. After the Norman conquest of 1066, French became the language of the court, the law and the upper classes in England for several centuries, and thousands of French words entered English. The effect can still be seen in pairs such as cow and beef or pig and pork: the animals in the field kept their old English names, while the meat served at the tables of the French-speaking nobility took French ones. Latin and Greek later supplied much of the vocabulary of science and scholarship, and the expansion of trade brought words from much further afield, such as tea, shampoo, tycoon and ketchup.",
+        "Borrowed words rarely arrive unchanged. They are usually adapted to the sounds of the receiving language, so that a word may become almost unrecognisable to speakers of the original. Their meanings shift, too. A word may be borrowed in a narrow, specialised sense and later broaden, or it may acquire connotations it never had at home. Grammar exerts its own pressure: borrowed nouns are fitted into existing patterns of plurals and genders, and borrowed verbs take on the endings of native ones.",
+        "Why do languages borrow at all? The most obvious reason is need. When speakers encounter a new object, food or idea, it is often simpler to adopt the existing name than to invent one. But prestige plays a role as well. Words from a language associated with power, fashion or modernity can carry a certain glamour, which is why borrowings sometimes replace perfectly good native words rather than filling a gap.",
+        "This last tendency has made borrowing a matter of public debate in many countries. Some governments and language academies coin native alternatives to English technical terms, with varying success, in the belief that a flood of loanwords weakens the national language. Linguists tend to be more relaxed. They point out that most languages have absorbed foreign words throughout their history without losing their identity, and that the structure of a language, its grammar and its core vocabulary, changes far more slowly than its more fashionable edges.",
+        "For learners, loanwords can be a mixed blessing. A familiar-looking word can make a text easier to understand, but it can also mislead, because a word that looks the same in two languages does not necessarily mean the same thing in both. Teachers call such pairs false friends. Learners who know this can use loanwords as a bridge, as long as they check that the meaning really is the same."
+      ]
+    },
+    {
+      "position": 19,
+      "id": "published-the-chancellors-plan-for-ai",
+      "title": "The Chancellor's Plan for AI: Jobs, British Companies and Safety",
+      "paragraphs": [
+        "The UK's Chancellor of the Exchequer, John Healey, has set out a plan to spend hundreds of millions of pounds on artificial intelligence (AI). The plan, announced on 24 October, will be part of his Budget. According to the government, it is designed to help people in every part of the country benefit from the technology, while protecting them from its risks.",
+        "One of the biggest worries about AI is what it will do to jobs. The plan includes £10 million a year for research into how AI will reshape work and industry, and how Britain should prepare for the change. The government says this responds to concerns from workers across the country that AI could replace them, and that it will make it easier for the state to help people find new jobs in the future.",
+        "Mr Healey said that AI would transform daily life, and that every firm, school and hospital could benefit from it. He added that he understood and shared the concerns of working people, and described his approach as a distinctively British one that does not leave workers behind.",
+        "Part of the money is meant to help British AI companies grow at home rather than abroad, so that the UK relies less on technology developed in other countries. An extra £60 million will go to the Sovereign AI Fund, which invests directly in promising UK AI firms. Another £18 million is for a new academy that teaches people to design computer chips, the hardware that AI depends on.",
+        "The plan also deals with safety. The AI Security Institute, which tests new AI systems to understand what they can do and what risks they bring, will receive an additional £120 million. The government says the money will keep the UK at the cutting edge of research into AI's abilities and dangers. A further £60 million is for a National Cyber Shield, which will use AI to protect the country's computer systems.",
+        "Finally, the government wants the benefits of AI to reach every part of the UK, or, in its words, “every postcode”. There will be £30 million for local partnerships in which mayors bring together councils, businesses and universities to use AI, and a £15 million prize for AI that solves people's everyday problems. The government points out that AI is already used in public services: the tax authority's digital assistant handled about 6.3 million conversations with customers in 2025–26."
+      ]
+    },
+    {
+      "position": 20,
+      "id": "autumn-leaves",
+      "title": "Why leaves change colour in autumn",
+      "paragraphs": [
+        "In spring and summer, most leaves are green. In autumn, many of them turn yellow, orange or red. Then they fall to the ground. Why does this happen?",
+        "Leaves are green because of a colour called chlorophyll. A tree uses chlorophyll to make food from sunlight, air and water. This food helps the tree to grow.",
+        "In autumn, the days get shorter and colder. There is less sunlight, so the tree stops making food. The green colour slowly goes away. Now we can see other colours. They were in the leaf all the time, but the green colour hid them.",
+        "Some trees also make new red colours in autumn. You can see these red leaves on many trees in parks and gardens. The weather changes these colours every year. A sunny autumn with cold nights often gives the brightest reds.",
+        "Soon the tree lets its leaves go. The leaves fall and cover the ground. In winter, the tree rests. In spring, new green leaves grow again."
+      ]
+    },
+    {
+      "position": 21,
+      "id": "published-uk-mission-to-clean-up-rubbish-in-space",
+      "title": "The UK Plans a Mission to Clean Up Rubbish in Space",
+      "paragraphs": [
+        "The UK is planning a mission to clean up rubbish in space. A new spacecraft will use giant robotic claws to catch two old satellites that do not work, the government announced on 15 October.",
+        "Thousands of working satellites travel around the Earth, and we depend on them every day for GPS, weather forecasts and communications. But space is also full of junk: old satellites that are useless now, and broken pieces of them. According to the government, hundreds of thousands of these pieces are being tracked. They travel at more than 17,000 miles an hour, and they are big enough to damage the satellites we need.",
+        "The spacecraft will take the two old satellites lower and release them into the Earth's atmosphere, where they will burn up naturally. The government says it will be the first time that a spacecraft has removed more than one satellite in this way. It is spending more than £60 million on the mission. The spacecraft will be launched from Scotland in 2029, and the two satellites should be gone by 2032.",
+        "Today, satellites can only be used once. When they run out of fuel or develop a problem, they are left in space. The UK wants to develop technology that can repair satellites and refuel them, and the government expects this area to grow into a billion-dollar industry within the next ten years. The new spacecraft itself can be refuelled, so it could make a difference for many years.",
+        "The spacecraft is being built by the company ClearSpace UK, which is working with the UK Space Agency. Space Minister Liz Lloyd said that the UK was determined to lead the world's effort to clean up space. The public can also take part in a competition to choose a name for the spacecraft."
+      ]
+    },
+    {
+      "position": 22,
+      "id": "libraries",
+      "title": "How libraries are changing",
+      "paragraphs": [
+        "For hundreds of years, libraries were quiet places full of books. You went there to borrow a novel or to look something up in an encyclopaedia, and you spoke in a whisper. Today, many libraries look and sound very different.",
+        "Of course, books are still important, and borrowing them is still free. But many libraries now also lend e-books and audiobooks, which people can download at home. Some lend things that are not books at all, such as tools, musical instruments or games. Many have free Wi-Fi, printers and even small studios where people can record music or podcasts.",
+        "Libraries have also become places for people to meet and learn. Children come for story time, teenagers do their homework together, and older people join computer classes. Many people who do not have the internet at home use the library computers to apply for jobs or to contact government services. Some libraries also help adults who never learned to read and write well.",
+        "Because of this, the rules have changed. In some libraries you can drink coffee, have a conversation or use a room for a club meeting. There are often still quiet areas for people who want to read or study in peace.",
+        "Librarians' jobs have changed as well. Today, they help people find reliable information online, protect their privacy and use new technology. Many people say this help is more important than ever.",
+        "Libraries face real problems, too. Many have less money than before, and some have closed or now open for fewer hours. But their main idea has not changed: everyone should be able to find information and learn, whether they have money or not."
+      ]
+    },
+    {
+      "position": 23,
+      "id": "coffee",
+      "title": "How coffee became a global drink",
+      "paragraphs": [
+        "Coffee is now one of the most popular drinks in the world, yet for most of history it was unknown outside a small part of East Africa and the Arabian Peninsula. Its journey to almost every kitchen on the planet took several centuries.",
+        "According to a well-known legend, a goat herder in Ethiopia noticed that his goats became unusually lively after eating the red berries of a certain shrub. Historians treat this story with caution, but they agree that coffee plants grew wild in the Ethiopian highlands and that people there used the berries long before anyone wrote about them.",
+        "The first clear evidence of coffee drinking comes from Yemen in the fifteenth century, where people roasted the beans and brewed a dark drink that helped them stay awake during long nights of prayer. From there, coffee spread through the Middle East. Coffee houses opened in cities across the region, and they quickly became places where people met to talk, play games, listen to music and discuss the news. Not everyone approved: some rulers tried to close them, fearing that people there were criticising the authorities.",
+        "In the seventeenth century, European traders brought coffee to cities such as Venice, London, Paris and Amsterdam. Coffee houses became fashionable there too, and some of them grew into important institutions. Business deals were made over cups of coffee, and at least one famous insurance market began in a London coffee house.",
+        "As demand grew, European powers started growing coffee in their colonies, from Java to the Caribbean and later in Brazil, often using forced labour. Brazil became the largest producer in the world in the nineteenth century, and it still is today. Millions of small farmers in dozens of tropical countries now depend on the price of coffee for their income.",
+        "The history of coffee is therefore not only a story about taste. It is also a story about trade, empire and the way new habits can change social life."
+      ]
+    },
+    {
+      "position": 24,
+      "id": "sleep-memory",
+      "title": "What sleep research tells us about memory",
+      "paragraphs": [
+        "For a long time, sleep was regarded as a kind of pause, a period in which the body rested and the mind was simply switched off. Research over the past few decades has overturned that view. Far from being idle, the sleeping brain appears to carry out work that is essential for learning, and in particular for turning the experiences of the day into lasting memories.",
+        "Some of the clearest evidence comes from experiments in which volunteers learn something, such as a list of word pairs or a sequence of finger movements, and are tested later. Those who sleep between learning and testing generally remember more than those who spend the same amount of time awake. Crucially, the benefit is not simply a matter of being protected from new information during the night; the type of sleep matters, and so does what happens in the brain while it occurs.",
+        "Sleep is not uniform. Over the course of a night, the brain cycles through several stages, from light sleep to deep, slow-wave sleep and the dream-rich phase known as rapid eye movement, or REM, sleep. Deep sleep seems especially important for memories of facts and events. Recordings in animals have shown that patterns of activity in the hippocampus, a region involved in forming new memories, are replayed during deep sleep, often at high speed, as though the brain were rehearsing what it had learned. This replay is thought to help transfer memories to the cortex, where they can be stored for the long term.",
+        "REM sleep, by contrast, has been linked to emotional memories and to the ability to find new connections between ideas. In several studies, people who had slept were more likely to discover a hidden rule in a problem than those who had not, which suggests that sleep does not merely preserve memories but reorganises them. Dreams themselves may reflect this process, mixing fragments of recent experience with much older memories.",
+        "Sleep also appears to involve a kind of selective forgetting. If every connection formed during the day were strengthened, the brain would soon become saturated. One influential theory proposes that sleep weakens the connections between brain cells overall, pruning those that are less important and leaving the most significant ones relatively stronger. Although the theory remains debated, it fits the common experience that we wake up remembering the gist of the previous day rather than every detail.",
+        "These findings have practical implications. Students who sacrifice sleep to study late into the night may be undermining the very learning they are trying to achieve, and the irregular sleep of shift workers and new parents may affect memory in ways that are only beginning to be understood. Researchers are even exploring whether gentle sounds played during deep sleep can strengthen it and improve recall, although such techniques are still far from everyday use."
+      ]
+    },
+    {
+      "position": 25,
+      "id": "published-how-perfume-is-made",
+      "title": "How Perfume Is Made",
+      "paragraphs": [
+        "People have made perfume for thousands of years. In ancient Egypt, China, Greece and Rome, people already knew how to make it. The word comes from Latin, and it means “through smoke”.",
+        "Many of the smells in perfume come from plants: flowers like roses and jasmine, wood like sandalwood, and the skin of fruits like lemons and oranges. Scientists also create new ones in laboratories. Thanks to them, a perfume can smell like things that do not exist in nature.",
+        "To get the oil out of a plant, perfume makers often use hot steam, which carries the oil out of the flowers or leaves. With lemons and oranges, it is easier: the oil is pressed out of the skin.",
+        "A person who creates perfumes is called a perfumer. A perfumer mixes many oils, like a cook with a recipe, and a fine perfume can have more than 100 ingredients. Then alcohol is added. In a perfume, about 10 to 25 percent is oil, so a little goes a long way.",
+        "A perfume does not smell the same all the time. You notice the top note first. It is fresh, but it soon disappears. Then you smell the middle note. The base note stays for hours. That is why a perfume smells different after an hour."
+      ]
+    },
+    {
+      "position": 26,
+      "id": "bird-migration",
+      "title": "How migrating birds find their way",
+      "paragraphs": [
+        "Every autumn, billions of birds leave their breeding grounds and fly to warmer places, sometimes thousands of kilometres away. In spring they return, often to the very same area where they nested the year before. How they manage to find their way, without maps or satellite navigation, has fascinated scientists for centuries.",
+        "Part of the answer is that birds use several sources of information at once. Many species navigate by the sun. Since the sun moves across the sky during the day, they must also have an internal clock to work out the correct direction. Birds that migrate at night use the stars instead. Experiments in planetariums have shown that young birds learn the pattern of stars around the point in the sky that stays fixed as the night sky turns.",
+        "Birds can also sense the Earth's magnetic field. Researchers are still investigating exactly how this works, but there is evidence that special molecules in birds' eyes react to magnetism, which may allow them to “see” the field as a kind of pattern across their view.",
+        "Closer to their destination, birds rely on what they can see, hear and smell. Coastlines, rivers and mountain ranges serve as landmarks, and some seabirds appear to follow smells carried by the wind to find their nesting islands. Homing pigeons, which can find their way back to their loft from places they have never been, have been studied particularly closely.",
+        "Young birds of some species make their first journey alone and still arrive in the right region, which suggests that the basic direction and distance are inherited. Experience then makes them more precise. Older birds that are moved off course during experiments correct their route more successfully than first-year birds, as if they had built up a mental map. Many questions remain open, and new tracking devices, small enough to fit on a songbird, are now revealing routes that nobody had imagined."
+      ]
+    },
+    {
+      "position": 27,
+      "id": "coffee",
+      "title": "How coffee became a global drink",
+      "paragraphs": [
+        "Coffee is now one of the most popular drinks in the world, yet for most of history it was unknown outside a small part of East Africa and the Arabian Peninsula. Its journey to almost every kitchen on the planet took several centuries.",
+        "According to a well-known legend, a goat herder in Ethiopia noticed that his goats became unusually lively after eating the red berries of a certain shrub. Historians treat this story with caution, but they agree that coffee plants grew wild in the Ethiopian highlands and that people there used the berries long before anyone wrote about them.",
+        "The first clear evidence of coffee drinking comes from Yemen in the fifteenth century, where people roasted the beans and brewed a dark drink that helped them stay awake during long nights of prayer. From there, coffee spread through the Middle East. Coffee houses opened in cities across the region, and they quickly became places where people met to talk, play games, listen to music and discuss the news. Not everyone approved: some rulers tried to close them, fearing that people there were criticising the authorities.",
+        "In the seventeenth century, European traders brought coffee to cities such as Venice, London, Paris and Amsterdam. Coffee houses became fashionable there too, and some of them grew into important institutions. Business deals were made over cups of coffee, and at least one famous insurance market began in a London coffee house.",
+        "As demand grew, European powers started growing coffee in their colonies, from Java to the Caribbean and later in Brazil, often using forced labour. Brazil became the largest producer in the world in the nineteenth century, and it still is today. Millions of small farmers in dozens of tropical countries now depend on the price of coffee for their income.",
+        "The history of coffee is therefore not only a story about taste. It is also a story about trade, empire and the way new habits can change social life."
+      ]
+    },
+    {
+      "position": 28,
+      "id": "autumn-leaves",
+      "title": "Why leaves change colour in autumn",
+      "paragraphs": [
+        "In spring and summer, most leaves are green. In autumn, many of them turn yellow, orange or red. Then they fall to the ground. Why does this happen?",
+        "Leaves are green because of a colour called chlorophyll. A tree uses chlorophyll to make food from sunlight, air and water. This food helps the tree to grow.",
+        "In autumn, the days get shorter and colder. There is less sunlight, so the tree stops making food. The green colour slowly goes away. Now we can see other colours. They were in the leaf all the time, but the green colour hid them.",
+        "Some trees also make new red colours in autumn. You can see these red leaves on many trees in parks and gardens. The weather changes these colours every year. A sunny autumn with cold nights often gives the brightest reds.",
+        "Soon the tree lets its leaves go. The leaves fall and cover the ground. In winter, the tree rests. In spring, new green leaves grow again."
+      ]
+    },
+    {
+      "position": 29,
+      "id": "published-how-perfume-is-made",
+      "title": "How Perfume Is Made",
+      "paragraphs": [
+        "People have made perfume for thousands of years. In ancient Egypt, China, Greece and Rome, people already knew how to make it. The word comes from Latin, and it means “through smoke”.",
+        "Many of the smells in perfume come from plants: flowers like roses and jasmine, wood like sandalwood, and the skin of fruits like lemons and oranges. Scientists also create new ones in laboratories. Thanks to them, a perfume can smell like things that do not exist in nature.",
+        "To get the oil out of a plant, perfume makers often use hot steam, which carries the oil out of the flowers or leaves. With lemons and oranges, it is easier: the oil is pressed out of the skin.",
+        "A person who creates perfumes is called a perfumer. A perfumer mixes many oils, like a cook with a recipe, and a fine perfume can have more than 100 ingredients. Then alcohol is added. In a perfume, about 10 to 25 percent is oil, so a little goes a long way.",
+        "A perfume does not smell the same all the time. You notice the top note first. It is fresh, but it soon disappears. Then you smell the middle note. The base note stays for hours. That is why a perfume smells different after an hour."
+      ]
+    },
+    {
+      "position": 30,
+      "id": "sleep-memory",
+      "title": "What sleep research tells us about memory",
+      "paragraphs": [
+        "For a long time, sleep was regarded as a kind of pause, a period in which the body rested and the mind was simply switched off. Research over the past few decades has overturned that view. Far from being idle, the sleeping brain appears to carry out work that is essential for learning, and in particular for turning the experiences of the day into lasting memories.",
+        "Some of the clearest evidence comes from experiments in which volunteers learn something, such as a list of word pairs or a sequence of finger movements, and are tested later. Those who sleep between learning and testing generally remember more than those who spend the same amount of time awake. Crucially, the benefit is not simply a matter of being protected from new information during the night; the type of sleep matters, and so does what happens in the brain while it occurs.",
+        "Sleep is not uniform. Over the course of a night, the brain cycles through several stages, from light sleep to deep, slow-wave sleep and the dream-rich phase known as rapid eye movement, or REM, sleep. Deep sleep seems especially important for memories of facts and events. Recordings in animals have shown that patterns of activity in the hippocampus, a region involved in forming new memories, are replayed during deep sleep, often at high speed, as though the brain were rehearsing what it had learned. This replay is thought to help transfer memories to the cortex, where they can be stored for the long term.",
+        "REM sleep, by contrast, has been linked to emotional memories and to the ability to find new connections between ideas. In several studies, people who had slept were more likely to discover a hidden rule in a problem than those who had not, which suggests that sleep does not merely preserve memories but reorganises them. Dreams themselves may reflect this process, mixing fragments of recent experience with much older memories.",
+        "Sleep also appears to involve a kind of selective forgetting. If every connection formed during the day were strengthened, the brain would soon become saturated. One influential theory proposes that sleep weakens the connections between brain cells overall, pruning those that are less important and leaving the most significant ones relatively stronger. Although the theory remains debated, it fits the common experience that we wake up remembering the gist of the previous day rather than every detail.",
+        "These findings have practical implications. Students who sacrifice sleep to study late into the night may be undermining the very learning they are trying to achieve, and the irregular sleep of shift workers and new parents may affect memory in ways that are only beginning to be understood. Researchers are even exploring whether gentle sounds played during deep sleep can strengthen it and improve recall, although such techniques are still far from everyday use."
+      ]
+    },
+    {
+      "position": 31,
+      "id": "weather-forecast",
+      "title": "How a weather forecast is made",
+      "paragraphs": [
+        "Every day, millions of people check the weather before they leave home. A forecast tells us whether to take an umbrella or wear a warmer coat. But how do forecasters know what the weather will do tomorrow?",
+        "It starts with measurements. Thousands of weather stations around the world record the temperature, the air pressure, the wind and the rain every hour. Some of them are on mountains or far out at sea. Balloons carry instruments high into the sky, ships and planes send reports, and satellites take pictures of the clouds from space.",
+        "All this information goes into huge computers, some of the most powerful in the world. They use mathematics to describe how air moves, warms up and cools down. The computer divides the air above the planet into millions of small boxes and calculates what will happen in each box, step by step, into the future.",
+        "The results are not perfect, because the atmosphere is very complicated. A small mistake in today's measurements can grow into a big mistake after a few days. That is why forecasters often run the same calculation many times with slightly different starting values. If most of the results agree, they can be more confident. When a forecast says there is a seventy per cent chance of rain, it means that rain appeared in most of these calculations.",
+        "Finally, people look at the computer results and use their experience to write the forecast we see on our phones and on television. They also send out warnings about dangerous weather, such as storms, floods or heavy snow, so that people can prepare. Forecasts for the next two or three days are usually very good today, but after about a week they become much less reliable."
+      ]
+    },
+    {
+      "position": 32,
+      "id": "bird-migration",
+      "title": "How migrating birds find their way",
+      "paragraphs": [
+        "Every autumn, billions of birds leave their breeding grounds and fly to warmer places, sometimes thousands of kilometres away. In spring they return, often to the very same area where they nested the year before. How they manage to find their way, without maps or satellite navigation, has fascinated scientists for centuries.",
+        "Part of the answer is that birds use several sources of information at once. Many species navigate by the sun. Since the sun moves across the sky during the day, they must also have an internal clock to work out the correct direction. Birds that migrate at night use the stars instead. Experiments in planetariums have shown that young birds learn the pattern of stars around the point in the sky that stays fixed as the night sky turns.",
+        "Birds can also sense the Earth's magnetic field. Researchers are still investigating exactly how this works, but there is evidence that special molecules in birds' eyes react to magnetism, which may allow them to “see” the field as a kind of pattern across their view.",
+        "Closer to their destination, birds rely on what they can see, hear and smell. Coastlines, rivers and mountain ranges serve as landmarks, and some seabirds appear to follow smells carried by the wind to find their nesting islands. Homing pigeons, which can find their way back to their loft from places they have never been, have been studied particularly closely.",
+        "Young birds of some species make their first journey alone and still arrive in the right region, which suggests that the basic direction and distance are inherited. Experience then makes them more precise. Older birds that are moved off course during experiments correct their route more successfully than first-year birds, as if they had built up a mental map. Many questions remain open, and new tracking devices, small enough to fit on a songbird, are now revealing routes that nobody had imagined."
+      ]
+    }
+  ]
+}
