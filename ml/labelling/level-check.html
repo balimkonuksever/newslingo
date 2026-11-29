@@ -1,4 +1,4 @@
-<title>Newslingo Level Check</title>
+<title>__PAGE_TITLE__</title>
 <meta name="claude:viewport-fit-sides" content="cover" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -168,6 +168,10 @@
     margin: 0;
     max-width: 62ch;
   }
+  .instruction {
+    font-weight: 600;
+    color: var(--ink);
+  }
   .muted {
     color: var(--ink-muted);
   }
@@ -331,7 +335,7 @@
   <header>
     <div class="masthead">
       <p class="wordmark">News<em>lingo</em><span>Level check</span></p>
-      <p class="count" id="count" aria-live="polite">32 texts</p>
+      <p class="count" id="count" aria-live="polite">__TEXT_COUNT__ texts</p>
     </div>
     <div class="bar" aria-hidden="true"><div id="bar-fill"></div></div>
   </header>
@@ -339,16 +343,17 @@
   <section class="panel" id="intro">
     <h2>Give each text the level it reads at</h2>
     <p>
-      You will see 32 short texts, one at a time. For each, choose the lowest
-      level at which a learner of English could readily understand the whole
-      text, reading it on their own. The level each text was written for is
-      never shown here.
+      You will see __TEXT_COUNT__ short texts, one at a time. For each, choose
+      the lowest level at which a learner of English could readily understand
+      the whole text, reading it on their own. The level each text was written
+      for is never shown here.
     </p>
     <p>
       Judge each text as a whole, from your own experience. Hard words matter,
       but do not decide by the words alone. There are no right answers to look
       up: your own judgement is what this check measures against.
     </p>
+    <p class="instruction" id="instruction-intro" hidden></p>
     <dl class="levels-key" id="key-intro"></dl>
     <p class="muted small">
       Each answer saves when you press “Save and next”. You can stop at any time
@@ -380,6 +385,7 @@
           aria-labelledby="choose-label"
           id="levels"
         ></div>
+        <p class="instruction" id="instruction-choose" hidden></p>
         <p class="hint" id="hint">Choose a level.</p>
         <div class="actions">
           <button class="primary" id="save" type="button" disabled>
@@ -396,7 +402,7 @@
   </section>
 
   <section class="panel" id="done" hidden>
-    <h2>All 32 texts have a level</h2>
+    <h2>All __TEXT_COUNT__ texts have a level</h2>
     <p>
       Thank you. Your answers are saved. Tell Claude in the chat that you have
       finished, and the check will be scored against them.
@@ -472,6 +478,12 @@
     }
     fillKey(el("key-intro"));
     fillKey(el("key-choose"));
+    if (set.instruction) {
+      ["instruction-intro", "instruction-choose"].forEach(function (id) {
+        el(id).textContent = set.instruction;
+        el(id).hidden = false;
+      });
+    }
 
     LEVELS.forEach(function (level, index) {
       var button = document.createElement("button");

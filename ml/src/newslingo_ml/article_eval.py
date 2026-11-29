@@ -59,7 +59,9 @@ def upper_quartile_level(expected: Sequence[float]) -> int:
     return round_half_up(float(np.percentile(expected, 75)))
 
 
-def read_labels(path: Path, text_ids: set[str]) -> tuple[dict[str, int], dict[str, int], list[dict]]:
+def read_labels(
+    path: Path, text_ids: set[str], protocol: str = PROTOCOL
+) -> tuple[dict[str, int], dict[str, int], list[dict]]:
     """Each text's label (the user's first answer for it), each repeated
     text's second answer, and every entry as it was read."""
     entries = sorted(
@@ -69,9 +71,9 @@ def read_labels(path: Path, text_ids: set[str]) -> tuple[dict[str, int], dict[st
     first: dict[str, int] = {}
     second: dict[str, int] = {}
     for entry in entries:
-        if entry["protocol"] != PROTOCOL:
+        if entry["protocol"] != protocol:
             raise SystemExit(
-                f"Position {entry['position']} was labelled under {entry['protocol']}, not {PROTOCOL}."
+                f"Position {entry['position']} was labelled under {entry['protocol']}, not {protocol}."
             )
         if entry["text_id"] not in text_ids:
             raise SystemExit(f"Position {entry['position']} names {entry['text_id']}, which is not in the set.")

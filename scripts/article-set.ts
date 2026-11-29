@@ -1,13 +1,14 @@
-// Builds the article-level evaluation set of milestone C from the texts
-// written for it in ml/data/article-set/v1-texts.json and the published
-// written articles. Each paragraph is split into sentences exactly as the app
-// splits them (sentenceSpanAt in src/lib/text/segment.ts), and each new text's
-// English length is checked against TARGET_WORDS for its intended level.
+// Builds the article-level evaluation sets of milestone C from the texts
+// written for them in ml/data/article-set/<version>-texts.json, set v1 with
+// the published written articles too. Each paragraph is split into sentences
+// exactly as the app splits them (sentenceSpanAt in src/lib/text/segment.ts),
+// and each new text's English length is checked against TARGET_WORDS for its
+// intended level.
 //
-// Writes ml/data/article-set/v1.json, which the evaluation reads, and
-// ml/data/article-set/v1-labelling.json, which the labelling page shows: every
-// text once in an order fixed by the seed, then six of them again, without
-// their intended levels.
+// Writes ml/data/article-set/<version>.json, which the evaluation reads, and
+// <version>-labelling.json, which the labelling page shows: every text once in
+// an order fixed by the set's seed, then a few of them again, without their
+// intended levels.
 //
 //   tsx scripts/article-set.ts [--check]
 //
@@ -22,8 +23,27 @@ import type { Difficulty } from "../src/generated/prisma/enums";
 import { countWords } from "../src/lib/reading-time";
 import { sentenceSpanAt } from "../src/lib/text/segment";
 
-export const SEED = 20261129;
-export const REPEATS = 6;
+/** Each set's labelling protocol, fixed in IMPLEMENTATION_PLAN.md (C) before its texts were written. */
+export const SETS = {
+  v1: {
+    seed: 20261129,
+    repeats: 6,
+    withPublished: true,
+    protocol: "article-labels-v1",
+    note: "Every text once in a seeded order, then six again. Intended levels are left out on purpose.",
+  },
+  v2: {
+    seed: 20261130,
+    repeats: 5,
+    withPublished: false,
+    protocol: "article-labels-v2",
+    note: "Every text once in a seeded order, then five again. Intended levels are left out on purpose.",
+    instruction:
+      "Read each text all the way through before you choose its level.",
+  },
+} as const;
+
+export type SetVersion = keyof typeof SETS;
 const DIRECTORY = new URL("../ml/data/article-set/", import.meta.url);
 const LEVELS: readonly Difficulty[] = ["A2", "B1", "B2", "C1"];
 
@@ -121,17 +141,28 @@ function setText(
   };
 }
 
-export function buildSet() {
-  const written = JSON.parse(
-    readFileSync(new URL("v1-texts.json", DIRECTORY), "utf8"),
-  ) as {
-    version: string;
-    written: string;
-    writer: string;
-    licence: string;
-    texts: NewText[];
-  };
+type WrittenTexts = {
+  version: string;
+  written: string;
+  writer: string;
+  licence: string;
+  texts: NewText[];
+};
+
+function readWritten(version: SetVersion): WrittenTexts {
+  return JSON.parse(
+    readFileSync(new URL(`${version}-texts.json`, DIRECTORY), "utf8"),
+  ) as WrittenTexts;
+}
+
+export function buildSet(version: SetVersion = "v1") {
+  const settings = SETS[version];
+  const written = readWritten(version);
   const problems: string[] = [];
+
+  if (written.version !== version) {
+    problems.push(`${version}-texts.json says it is set ${written.version}`);
+  }
   const texts: SetText[] = written.texts.map((text) => {
     const entry = setText(
       text.id,
@@ -161,7 +192,7 @@ export function buildSet() {
     }
   }
 
-  for (const article of WRITTEN_ARTICLES) {
+  for (const article of settings.withPublished ? WRITTEN_ARTICLES : []) {
     texts.push(
       setText(
         `published-${article.slug}`,
@@ -179,13 +210,24 @@ export function buildSet() {
     problems.push("Two texts share an id");
   }
 
+  // Sets are scored together, so a text id never repeats across them.
+  for (const other of Object.keys(SETS) as SetVersion[]) {
+    if (other !== version) {
+      for (const text of readWritten(other).texts) {
+        if (ids.has(text.id)) {
+          problems.push(`${text.id} is also in set ${other}`);
+        }
+      }
+    }
+  }
+
   if (problems.length > 0) {
     throw new Error(problems.join("\n"));
   }
 
-  const next = seededRandom(SEED);
+  const next = seededRandom(settings.seed);
   const order = shuffled(texts, next);
-  const repeats = shuffled(order, next).slice(0, REPEATS);
+  const repeats = shuffled(order, next).slice(0, settings.repeats);
   const evaluationSet = {
     version: written.version,
     built_by: "tsx scripts/article-set.ts",
@@ -197,9 +239,10 @@ export function buildSet() {
     texts,
   };
   const labelling = {
-    protocol: "article-labels-v1",
-    seed: SEED,
-    note: "Every text once in a seeded order, then six again. Intended levels are left out on purpose.",
+    protocol: settings.protocol,
+    seed: settings.seed,
+    note: settings.note,
+    ...("instruction" in settings ? { instruction: settings.instruction } : {}),
     items: [...order, ...repeats].map((text, index) => ({
       position: index + 1,
       id: text.id,
@@ -213,11 +256,23 @@ export function buildSet() {
 
 function main() {
   const check = process.argv.includes("--check");
-  const { evaluationSet, labelling } = buildSet();
-  const files = {
-    "v1.json": `${JSON.stringify(evaluationSet, null, 2)}\n`,
-    "v1-labelling.json": `${JSON.stringify(labelling, null, 2)}\n`,
-  };
+  const files: Record<string, string> = {};
+  const summaries: string[] = [];
+
+  for (const version of Object.keys(SETS) as SetVersion[]) {
+    const { evaluationSet, labelling } = buildSet(version);
+    files[`${version}.json`] = `${JSON.stringify(evaluationSet, null, 2)}\n`;
+    files[`${version}-labelling.json`] =
+      `${JSON.stringify(labelling, null, 2)}\n`;
+    const counts = LEVELS.map(
+      (level) =>
+        `${level} ${evaluationSet.texts.filter((text) => text.intended_level === level).length}`,
+    );
+    summaries.push(
+      `set ${version}: ${evaluationSet.texts.length} texts (${counts.join(", ")}) and ${labelling.items.length} labelling items`,
+    );
+  }
+
   const stale: string[] = [];
 
   for (const [name, content] of Object.entries(files)) {
@@ -245,13 +300,7 @@ function main() {
     process.exit(1);
   }
 
-  const counts = LEVELS.map(
-    (level) =>
-      `${level} ${evaluationSet.texts.filter((text) => text.intended_level === level).length}`,
-  );
-  console.log(
-    `${check ? "Checked" : "Wrote"} ${evaluationSet.texts.length} texts (${counts.join(", ")}) and ${labelling.items.length} labelling items.`,
-  );
+  console.log(`${check ? "Checked" : "Wrote"} ${summaries.join("; ")}.`);
 }
 
 if (
