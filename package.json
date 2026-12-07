@@ -57,6 +57,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
+    "@huggingface/tokenizers": "0.2.0",
     "@next/env": "16.4.6",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4",
@@ -71,6 +72,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
     "jsdom": "^29.0.0",
+    "onnxruntime-node": "1.31.1",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "prisma": "7.10.0",
