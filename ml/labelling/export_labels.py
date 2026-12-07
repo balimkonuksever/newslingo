@@ -2,9 +2,10 @@
 
     python -I labelling/export_labels.py <exported folder> [data/article-labels/<version>.jsonl]
 
-The folder holds one JSON document per answer, as the artifact's store
-returns them (`labels/p01.json` and on, exported with Claude's ArtifactData
-tool). The set comes from the labels file's name (v1 unless given). Each
+The folder holds one JSON file per answer, `p01.json` and on, each the data
+of one document in the labelling page's store (collection `labels`), as
+Claude's artifact tools return it. The set comes from the labels file's
+name (v1 unless given). Each
 answer must be the text that set's labelling order showed at its position,
 under protocol article-labels-<version>, with a level from A1 to C2, all from
 one labeller. The opaque account id is replaced by "owner": the
