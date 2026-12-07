@@ -5,8 +5,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildSet,
-  REPEATS,
   seededRandom,
+  type SetVersion,
+  SETS,
   shuffled,
   splitSentences,
 } from "./article-set";
@@ -27,42 +28,61 @@ describe("splitSentences", () => {
   });
 });
 
-describe("the article set", () => {
-  const { evaluationSet, labelling } = buildSet();
+describe.each(Object.keys(SETS) as SetVersion[])(
+  "article set %s",
+  (version) => {
+    const { evaluationSet, labelling } = buildSet(version);
 
-  it("is the committed set, so the data never drifts from the script", () => {
-    expect(readFileSync(new URL("v1.json", directory), "utf8")).toBe(
-      `${JSON.stringify(evaluationSet, null, 2)}\n`,
-    );
-    expect(readFileSync(new URL("v1-labelling.json", directory), "utf8")).toBe(
-      `${JSON.stringify(labelling, null, 2)}\n`,
-    );
-  });
+    it("is the committed set, so the data never drifts from the script", () => {
+      expect(readFileSync(new URL(`${version}.json`, directory), "utf8")).toBe(
+        `${JSON.stringify(evaluationSet, null, 2)}\n`,
+      );
+      expect(
+        readFileSync(new URL(`${version}-labelling.json`, directory), "utf8"),
+      ).toBe(`${JSON.stringify(labelling, null, 2)}\n`);
+    });
 
-  it("shows every text once, then a few again", () => {
-    const ids = evaluationSet.texts.map((text) => text.id).sort();
-    const first = labelling.items.slice(0, ids.length).map((item) => item.id);
-    const again = labelling.items.slice(ids.length).map((item) => item.id);
+    it("shows every text once, then a few again", () => {
+      const ids = evaluationSet.texts.map((text) => text.id).sort();
+      const first = labelling.items.slice(0, ids.length).map((item) => item.id);
+      const again = labelling.items.slice(ids.length).map((item) => item.id);
 
-    expect([...first].sort()).toEqual(ids);
-    expect(again).toHaveLength(REPEATS);
-    expect(new Set(again).size).toBe(REPEATS);
-    expect(again.every((id) => ids.includes(id))).toBe(true);
-  });
+      expect([...first].sort()).toEqual(ids);
+      expect(again).toHaveLength(SETS[version].repeats);
+      expect(new Set(again).size).toBe(SETS[version].repeats);
+      expect(again.every((id) => ids.includes(id))).toBe(true);
+    });
 
-  it("never tells the labeller a text's intended level", () => {
-    const shown = JSON.stringify(labelling);
+    it("never tells the labeller a text's intended level", () => {
+      const shown = JSON.stringify(labelling);
 
-    expect(shown).not.toContain("intended");
-    for (const item of labelling.items) {
-      expect(Object.keys(item).sort()).toEqual([
-        "id",
-        "paragraphs",
-        "position",
-        "title",
-      ]);
-    }
-  });
+      expect(shown).not.toContain("intended");
+      for (const item of labelling.items) {
+        expect(Object.keys(item).sort()).toEqual([
+          "id",
+          "paragraphs",
+          "position",
+          "title",
+        ]);
+      }
+    });
+
+    it("includes the published articles only in set v1", () => {
+      const published = evaluationSet.texts.filter(
+        (text) => text.source === "published article",
+      );
+
+      expect(published.length > 0).toBe(SETS[version].withPublished);
+    });
+  },
+);
+
+it("never reuses a text across sets", () => {
+  const ids = (Object.keys(SETS) as SetVersion[]).flatMap((version) =>
+    buildSet(version).evaluationSet.texts.map((text) => text.id),
+  );
+
+  expect(new Set(ids).size).toBe(ids.length);
 });
 
 describe("shuffled", () => {
