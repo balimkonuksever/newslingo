@@ -31,6 +31,10 @@ Use option 3. Machine-learning code lives in `ml/` in this repository:
 
 The evidence stays in the same repository as the product, which a portfolio reviewer needs. Production keeps a single Node deployment. Python becomes a second toolchain for contributors doing ML work, and exported models must stay in sync with the Node code that loads them.
 
+## Update, 2026-12-07
+
+The first model the application runs is milestone C's CEFR classifier, an average of four fine-tuned transformers. It is exported to ONNX and run from Node with `onnxruntime-node`, as the owner chose over saving levels worked out in Python. Its files, about 1.4 GB, stay outside git on the owner's computer, so the Node code that runs them is compared with Python there, and CI checks the levels it committed instead (`IMPLEMENTATION_PLAN.md` §19, 2026-12-07).
+
 ## References
 
 - `IMPLEMENTATION_PLAN.md` §5 (scope matrix) and §19 (decision log)
