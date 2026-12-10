@@ -1,0 +1,6324 @@
+{
+  "date": "2026-12-10",
+  "provenance": {
+    "commit": "fc02b4ab1dabddf46c94098c23e17f16ee018055",
+    "uncommitted_changes_in_ml": false,
+    "python": "3.13.5",
+    "packages": {
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "torch": "2.15.0",
+  "classifier": "reports/2026-11-19-ensemble-dev-all-four.json",
+  "app_rule": "reports/2026-12-07-article-level-v2.json",
+  "app_cuts": [
+    2.462897763053687,
+    2.6732279018553005,
+    3.5,
+    4.5,
+    5.5
+  ],
+  "data": {
+    "cambridge": {
+      "repository": "UniversalCEFR/cambridge_exams_en",
+      "revision": "27cb64a28f823e56638a5b029f3716e438311168",
+      "sha256": "e762c547dbf513a05c551a03479a9f521fedab41e50267638c3259b4d9b862c5",
+      "licence": "CC BY-NC-SA 4.0"
+    },
+    "elg": {
+      "repository": "UniversalCEFR/elg_cefr_en",
+      "revision": "5bcca039738fa3e611847964741234b73405718d",
+      "sha256": "5f748ae566c6470389681dbb1f3959dcf990b08a718e7bc81a176ed95eee2b98",
+      "licence": "CC BY-NC 4.0"
+    }
+  },
+  "preparation": {
+    "cambridge": {
+      "copies": 6,
+      "conflicting_levels": 0,
+      "titles": 279,
+      "heading_lines": 496,
+      "plus_levels": 0,
+      "texts": 325,
+      "levels": {
+        "A2": 64,
+        "B1": 59,
+        "B2": 66,
+        "C1": 67,
+        "C2": 69
+      }
+    },
+    "elg": {
+      "copies": 6,
+      "conflicting_levels": 0,
+      "cambridge_passages": 325,
+      "titles": 11,
+      "heading_lines": 34,
+      "plus_levels": 114,
+      "empty": 2,
+      "texts": 379,
+      "levels": {
+        "A1": 24,
+        "A2": 76,
+        "B1": 146,
+        "B2": 103,
+        "C1": 30
+      }
+    }
+  },
+  "sets": {
+    "cambridge": {
+      "texts": 325,
+      "sentences": 9439,
+      "scores": {
+        "Classifier, the app's level lines": {
+          "agreement": {
+            "exact": 0.19384615384615383,
+            "within_one": 0.64,
+            "mae": 1.2676923076923077
+          },
+          "intervals": {
+            "exact": [
+              0.15076923076923077,
+              0.23692307692307693
+            ],
+            "within_one": [
+              0.5846153846153846,
+              0.6923846153846153
+            ]
+          }
+        },
+        "Classifier, mean rounded half up": {
+          "agreement": {
+            "exact": 0.32,
+            "within_one": 0.6523076923076923,
+            "mae": 1.1292307692307693
+          },
+          "intervals": {
+            "exact": [
+              0.2676923076923077,
+              0.3723076923076923
+            ],
+            "within_one": [
+              0.5969230769230769,
+              0.7046153846153846
+            ]
+          }
+        },
+        "Readability formula, mean rounded half up": {
+          "agreement": {
+            "exact": 0.20615384615384616,
+            "within_one": 0.7569230769230769,
+            "mae": 1.0707692307692307
+          },
+          "intervals": {
+            "exact": [
+              0.16,
+              0.2523076923076923
+            ],
+            "within_one": [
+              0.7137692307692307,
+              0.803076923076923
+            ]
+          }
+        },
+        "Most common level (C2)": {
+          "agreement": {
+            "exact": 0.2123076923076923,
+            "within_one": 0.41846153846153844,
+            "mae": 1.9446153846153846
+          },
+          "intervals": {
+            "exact": [
+              0.16915384615384615,
+              0.2553846153846154
+            ],
+            "within_one": [
+              0.36615384615384616,
+              0.47384615384615386
+            ]
+          }
+        }
+      },
+      "rank_correlation": {
+        "classifier": {
+          "rho": 0.8189690784318414,
+          "low": 0.7646083047990231,
+          "high": 0.8581475196595466
+        },
+        "readability": {
+          "rho": 0.6510410795237355,
+          "low": 0.565021229231474,
+          "high": 0.7193092242430356
+        }
+      },
+      "mean_by_level": {
+        "A2": {
+          "texts": 64,
+          "mean": 2.3516575564281075,
+          "p10": 1.9820098009627933,
+          "p90": 2.6519655859519844
+        },
+        "B1": {
+          "texts": 59,
+          "mean": 2.8239787802648855,
+          "p10": 2.558996222472395,
+          "p90": 3.0917351104016415
+        },
+        "B2": {
+          "texts": 66,
+          "mean": 3.0161980813435494,
+          "p10": 2.7103871351216418,
+          "p90": 3.2983311083087408
+        },
+        "C1": {
+          "texts": 67,
+          "mean": 3.390981337768771,
+          "p10": 2.9816778460310567,
+          "p90": 3.755647745152109
+        },
+        "C2": {
+          "texts": 69,
+          "mean": 3.484102356126289,
+          "p10": 3.0044849890875907,
+          "p90": 3.9561299150510987
+        }
+      },
+      "confusion_app": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          41,
+          17,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          12,
+          45,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          62,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          43,
+          24,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          36,
+          0,
+          0
+        ]
+      ]
+    },
+    "elg": {
+      "texts": 379,
+      "sentences": 9606,
+      "scores": {
+        "Classifier, the app's level lines": {
+          "agreement": {
+            "exact": 0.2955145118733509,
+            "within_one": 0.7203166226912929,
+            "mae": 1.0263852242744063
+          },
+          "intervals": {
+            "exact": [
+              0.2532981530343008,
+              0.34564643799472294
+            ],
+            "within_one": [
+              0.6754617414248021,
+              0.762532981530343
+            ]
+          }
+        },
+        "Classifier, mean rounded half up": {
+          "agreement": {
+            "exact": 0.43271767810026385,
+            "within_one": 0.9287598944591029,
+            "mae": 0.6490765171503958
+          },
+          "intervals": {
+            "exact": [
+              0.38786279683377306,
+              0.48284960422163586
+            ],
+            "within_one": [
+              0.9023746701846965,
+              0.9525065963060686
+            ]
+          }
+        },
+        "Readability formula, mean rounded half up": {
+          "agreement": {
+            "exact": 0.5092348284960422,
+            "within_one": 0.8944591029023746,
+            "mae": 0.5963060686015831
+          },
+          "intervals": {
+            "exact": [
+              0.45910290237467016,
+              0.5567282321899736
+            ],
+            "within_one": [
+              0.8653693931398417,
+              0.9261213720316622
+            ]
+          }
+        },
+        "Most common level (B1)": {
+          "agreement": {
+            "exact": 0.38522427440633245,
+            "within_one": 0.8575197889182058,
+            "mae": 0.7572559366754618
+          },
+          "intervals": {
+            "exact": [
+              0.34300791556728233,
+              0.4354221635883904
+            ],
+            "within_one": [
+              0.8232189973614775,
+              0.8944591029023746
+            ]
+          }
+        }
+      },
+      "rank_correlation": {
+        "classifier": {
+          "rho": 0.7280669555048147,
+          "low": 0.6755724080973998,
+          "high": 0.7722825675445545
+        },
+        "readability": {
+          "rho": 0.6459786655630855,
+          "low": 0.5793239925756137,
+          "high": 0.7031196215530012
+        }
+      },
+      "mean_by_level": {
+        "A1": {
+          "texts": 24,
+          "mean": 2.049199109576796,
+          "p10": 1.8761991646739087,
+          "p90": 2.223867236368655
+        },
+        "A2": {
+          "texts": 76,
+          "mean": 2.2331241046571453,
+          "p10": 1.9452618950812215,
+          "p90": 2.654850023280078
+        },
+        "B1": {
+          "texts": 146,
+          "mean": 2.544887234088958,
+          "p10": 2.1026925350346284,
+          "p90": 3.1315282360569294
+        },
+        "B2": {
+          "texts": 103,
+          "mean": 3.2630189869835626,
+          "p10": 2.666461799378507,
+          "p90": 3.7037627169691647
+        },
+        "C1": {
+          "texts": 30,
+          "mean": 3.255984999762631,
+          "p10": 2.4413259489662806,
+          "p90": 3.846048588688987
+        }
+      },
+      "confusion_app": [
+        [
+          24,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          64,
+          6,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          76,
+          20,
+          47,
+          3,
+          0,
+          0
+        ],
+        [
+          5,
+          6,
+          57,
+          35,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          12,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "fitted_lines": {
+    "fit_texts": 161,
+    "held_out_texts": 164,
+    "cuts": [
+      1.5,
+      2.514285907689676,
+      2.9243292870077027,
+      3.1596725778279877,
+      3.4631676751760425
+    ],
+    "held_out": {
+      "app": {
+        "agreement": {
+          "exact": 0.18292682926829268,
+          "within_one": 0.6158536585365854,
+          "mae": 1.3048780487804879
+        },
+        "intervals": {
+          "exact": [
+            0.12804878048780488,
+            0.23795731707317058
+          ],
+          "within_one": [
+            0.5426829268292683,
+            0.6829268292682927
+          ]
+        }
+      },
+      "fitted": {
+        "agreement": {
+          "exact": 0.5304878048780488,
+          "within_one": 0.9390243902439024,
+          "mae": 0.5548780487804879
+        },
+        "intervals": {
+          "exact": [
+            0.46326219512195127,
+            0.6097560975609756
+          ],
+          "within_one": [
+            0.9024390243902439,
+            0.975609756097561
+          ]
+        }
+      },
+      "gain": {
+        "gain": 0.3475609756097561,
+        "low": 0.2620426829268293,
+        "high": 0.4451219512195122
+      },
+      "confusion_fitted": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          9,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          20,
+          7,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          9,
+          13,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          6,
+          14,
+          12
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          12,
+          19
+        ]
+      ]
+    },
+    "set_v2": {
+      "texts": 20,
+      "app": {
+        "agreement": {
+          "exact": 0.3,
+          "within_one": 0.75,
+          "mae": 0.95
+        },
+        "intervals": {
+          "exact": [
+            0.1,
+            0.5
+          ],
+          "within_one": [
+            0.55,
+            0.9
+          ]
+        }
+      },
+      "fitted": {
+        "agreement": {
+          "exact": 0.3,
+          "within_one": 0.85,
+          "mae": 0.85
+        },
+        "intervals": {
+          "exact": [
+            0.15,
+            0.5
+          ],
+          "within_one": [
+            0.7,
+            1.0
+          ]
+        }
+      },
+      "per_text": [
+        {
+          "id": "rainbows",
+          "user": "A2",
+          "mean": 2.586,
+          "app": "A2",
+          "fitted": "B1"
+        },
+        {
+          "id": "leap-years",
+          "user": "A2",
+          "mean": 2.134,
+          "app": "A1",
+          "fitted": "A2"
+        },
+        {
+          "id": "snails",
+          "user": "A1",
+          "mean": 2.727,
+          "app": "B1",
+          "fitted": "B1"
+        },
+        {
+          "id": "bread-rising",
+          "user": "A2",
+          "mean": 2.535,
+          "app": "A2",
+          "fitted": "B1"
+        },
+        {
+          "id": "lighthouses",
+          "user": "A1",
+          "mean": 2.651,
+          "app": "A2",
+          "fitted": "B1"
+        },
+        {
+          "id": "ocean-plastic",
+          "user": "B1",
+          "mean": 3.005,
+          "app": "B1",
+          "fitted": "B2"
+        },
+        {
+          "id": "left-handed",
+          "user": "B2",
+          "mean": 2.898,
+          "app": "B1",
+          "fitted": "B1"
+        },
+        {
+          "id": "hybrid-cars",
+          "user": "B1",
+          "mean": 3.008,
+          "app": "B1",
+          "fitted": "B2"
+        },
+        {
+          "id": "community-gardens",
+          "user": "B2",
+          "mean": 2.751,
+          "app": "B1",
+          "fitted": "B1"
+        },
+        {
+          "id": "postcodes",
+          "user": "B1",
+          "mean": 2.957,
+          "app": "B1",
+          "fitted": "B2"
+        },
+        {
+          "id": "solar-panels",
+          "user": "C1",
+          "mean": 3.717,
+          "app": "B2",
+          "fitted": "C2"
+        },
+        {
+          "id": "museums",
+          "user": "B1",
+          "mean": 3.189,
+          "app": "B1",
+          "fitted": "C1"
+        },
+        {
+          "id": "phantom-jams",
+          "user": "C1",
+          "mean": 3.397,
+          "app": "B1",
+          "fitted": "C1"
+        },
+        {
+          "id": "tides",
+          "user": "B2",
+          "mean": 3.358,
+          "app": "B1",
+          "fitted": "C1"
+        },
+        {
+          "id": "second-hand-clothes",
+          "user": "B2",
+          "mean": 2.986,
+          "app": "B1",
+          "fitted": "B2"
+        },
+        {
+          "id": "choice-overload",
+          "user": "C2",
+          "mean": 3.602,
+          "app": "B2",
+          "fitted": "C2"
+        },
+        {
+          "id": "housing-costs",
+          "user": "C1",
+          "mean": 3.291,
+          "app": "B1",
+          "fitted": "C1"
+        },
+        {
+          "id": "antibiotic-resistance",
+          "user": "C1",
+          "mean": 4.042,
+          "app": "B2",
+          "fitted": "C2"
+        },
+        {
+          "id": "deep-sea-mining",
+          "user": "C2",
+          "mean": 3.957,
+          "app": "B2",
+          "fitted": "C2"
+        },
+        {
+          "id": "procrastination",
+          "user": "C1",
+          "mean": 3.764,
+          "app": "B2",
+          "fitted": "C2"
+        }
+      ]
+    }
+  },
+  "per_text": [
+    {
+      "id": "cambridge-A2-1",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 14,
+      "mean": 2.3875,
+      "readability_mean": 3.4048
+    },
+    {
+      "id": "cambridge-A2-10",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 12,
+      "mean": 2.9919,
+      "readability_mean": 3.396
+    },
+    {
+      "id": "cambridge-A2-11",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 2.3828,
+      "readability_mean": 3.2991
+    },
+    {
+      "id": "cambridge-A2-12",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 8,
+      "mean": 2.0509,
+      "readability_mean": 2.8074
+    },
+    {
+      "id": "cambridge-A2-13",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 16,
+      "mean": 2.3192,
+      "readability_mean": 2.9637
+    },
+    {
+      "id": "cambridge-A2-14",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 2.3568,
+      "readability_mean": 3.3552
+    },
+    {
+      "id": "cambridge-A2-15",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 2.1003,
+      "readability_mean": 2.7432
+    },
+    {
+      "id": "cambridge-A2-16",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 14,
+      "mean": 2.4686,
+      "readability_mean": 3.1217
+    },
+    {
+      "id": "cambridge-A2-17",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 2.7447,
+      "readability_mean": 3.3799
+    },
+    {
+      "id": "cambridge-A2-18",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 7,
+      "mean": 2.0107,
+      "readability_mean": 2.596
+    },
+    {
+      "id": "cambridge-A2-19",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 13,
+      "mean": 2.4514,
+      "readability_mean": 3.4867
+    },
+    {
+      "id": "cambridge-A2-2",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 8,
+      "mean": 2.6286,
+      "readability_mean": 3.2296
+    },
+    {
+      "id": "cambridge-A2-20",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 7,
+      "mean": 3.2849,
+      "readability_mean": 3.3381
+    },
+    {
+      "id": "cambridge-A2-21",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 2.0105,
+      "readability_mean": 2.89
+    },
+    {
+      "id": "cambridge-A2-22",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 14,
+      "mean": 2.4653,
+      "readability_mean": 3.2462
+    },
+    {
+      "id": "cambridge-A2-23",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 2.2948,
+      "readability_mean": 3.2056
+    },
+    {
+      "id": "cambridge-A2-24",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 6,
+      "mean": 2.1692,
+      "readability_mean": 3.0924
+    },
+    {
+      "id": "cambridge-A2-25",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 12,
+      "mean": 2.3399,
+      "readability_mean": 3.5409
+    },
+    {
+      "id": "cambridge-A2-26",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 11,
+      "mean": 2.3214,
+      "readability_mean": 3.0231
+    },
+    {
+      "id": "cambridge-A2-27",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 11,
+      "mean": 1.8283,
+      "readability_mean": 2.7467
+    },
+    {
+      "id": "cambridge-A2-28",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 14,
+      "mean": 2.4259,
+      "readability_mean": 3.2531
+    },
+    {
+      "id": "cambridge-A2-29",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 13,
+      "mean": 2.3827,
+      "readability_mean": 3.0834
+    },
+    {
+      "id": "cambridge-A2-3",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 1.8666,
+      "readability_mean": 2.7864
+    },
+    {
+      "id": "cambridge-A2-30",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 6,
+      "mean": 2.3976,
+      "readability_mean": 2.7995
+    },
+    {
+      "id": "cambridge-A2-31",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 17,
+      "mean": 2.1436,
+      "readability_mean": 3.0095
+    },
+    {
+      "id": "cambridge-A2-32",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 2.5467,
+      "readability_mean": 2.9336
+    },
+    {
+      "id": "cambridge-A2-33",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 1.9998,
+      "readability_mean": 2.8922
+    },
+    {
+      "id": "cambridge-A2-34",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 13,
+      "mean": 2.4744,
+      "readability_mean": 3.1641
+    },
+    {
+      "id": "cambridge-A2-35",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 7,
+      "mean": 2.6181,
+      "readability_mean": 3.6171
+    },
+    {
+      "id": "cambridge-A2-36",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 8,
+      "mean": 2.0295,
+      "readability_mean": 2.9193
+    },
+    {
+      "id": "cambridge-A2-37",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 13,
+      "mean": 2.2654,
+      "readability_mean": 3.3292
+    },
+    {
+      "id": "cambridge-A2-38",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 11,
+      "mean": 2.5884,
+      "readability_mean": 3.2725
+    },
+    {
+      "id": "cambridge-A2-39",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 8,
+      "mean": 2.1355,
+      "readability_mean": 2.9442
+    },
+    {
+      "id": "cambridge-A2-4",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 12,
+      "mean": 2.6472,
+      "readability_mean": 3.5292
+    },
+    {
+      "id": "cambridge-A2-40",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 15,
+      "mean": 2.3279,
+      "readability_mean": 3.2601
+    },
+    {
+      "id": "cambridge-A2-41",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 2.5142,
+      "readability_mean": 3.1298
+    },
+    {
+      "id": "cambridge-A2-42",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 2.0272,
+      "readability_mean": 2.5255
+    },
+    {
+      "id": "cambridge-A2-43",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 15,
+      "mean": 2.4699,
+      "readability_mean": 3.0449
+    },
+    {
+      "id": "cambridge-A2-44",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 8,
+      "mean": 2.654,
+      "readability_mean": 3.4641
+    },
+    {
+      "id": "cambridge-A2-45",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 1.9744,
+      "readability_mean": 2.6744
+    },
+    {
+      "id": "cambridge-A2-46",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 14,
+      "mean": 2.4917,
+      "readability_mean": 3.313
+    },
+    {
+      "id": "cambridge-A2-47",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 8,
+      "mean": 2.5134,
+      "readability_mean": 3.2989
+    },
+    {
+      "id": "cambridge-A2-48",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 1.9473,
+      "readability_mean": 3.1369
+    },
+    {
+      "id": "cambridge-A2-49",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 16,
+      "mean": 2.3419,
+      "readability_mean": 3.0958
+    },
+    {
+      "id": "cambridge-A2-5",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 12,
+      "mean": 2.4518,
+      "readability_mean": 3.0387
+    },
+    {
+      "id": "cambridge-A2-50",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 7,
+      "mean": 2.7299,
+      "readability_mean": 3.3481
+    },
+    {
+      "id": "cambridge-A2-51",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 11,
+      "mean": 2.0902,
+      "readability_mean": 2.844
+    },
+    {
+      "id": "cambridge-A2-52",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 15,
+      "mean": 2.4545,
+      "readability_mean": 3.4047
+    },
+    {
+      "id": "cambridge-A2-53",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 8,
+      "mean": 2.5969,
+      "readability_mean": 3.6033
+    },
+    {
+      "id": "cambridge-A2-54",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 2.0839,
+      "readability_mean": 2.818
+    },
+    {
+      "id": "cambridge-A2-55",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 15,
+      "mean": 2.3202,
+      "readability_mean": 3.272
+    },
+    {
+      "id": "cambridge-A2-56",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 2.3473,
+      "readability_mean": 3.0777
+    },
+    {
+      "id": "cambridge-A2-57",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 11,
+      "mean": 1.948,
+      "readability_mean": 2.5
+    },
+    {
+      "id": "cambridge-A2-58",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 14,
+      "mean": 2.5006,
+      "readability_mean": 3.4916
+    },
+    {
+      "id": "cambridge-A2-59",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 11,
+      "mean": 2.3717,
+      "readability_mean": 3.4293
+    },
+    {
+      "id": "cambridge-A2-6",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 12,
+      "mean": 1.8235,
+      "readability_mean": 2.5078
+    },
+    {
+      "id": "cambridge-A2-60",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 2.0856,
+      "readability_mean": 2.9807
+    },
+    {
+      "id": "cambridge-A2-61",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 15,
+      "mean": 2.416,
+      "readability_mean": 3.3165
+    },
+    {
+      "id": "cambridge-A2-62",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 7,
+      "mean": 2.7126,
+      "readability_mean": 3.6968
+    },
+    {
+      "id": "cambridge-A2-63",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 14,
+      "mean": 2.641,
+      "readability_mean": 3.3249
+    },
+    {
+      "id": "cambridge-A2-64",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 9,
+      "mean": 2.7736,
+      "readability_mean": 3.4842
+    },
+    {
+      "id": "cambridge-A2-7",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 10,
+      "mean": 2.6193,
+      "readability_mean": 3.7461
+    },
+    {
+      "id": "cambridge-A2-8",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 12,
+      "mean": 2.3157,
+      "readability_mean": 3.0691
+    },
+    {
+      "id": "cambridge-A2-9",
+      "set": "cambridge",
+      "level": "A2",
+      "sentences": 11,
+      "mean": 1.8326,
+      "readability_mean": 2.778
+    },
+    {
+      "id": "cambridge-B1-1",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 22,
+      "mean": 2.7301,
+      "readability_mean": 3.6067
+    },
+    {
+      "id": "cambridge-B1-10",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 25,
+      "mean": 2.9481,
+      "readability_mean": 3.7948
+    },
+    {
+      "id": "cambridge-B1-11",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 13,
+      "mean": 2.7594,
+      "readability_mean": 3.44
+    },
+    {
+      "id": "cambridge-B1-12",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 9,
+      "mean": 2.8536,
+      "readability_mean": 3.6614
+    },
+    {
+      "id": "cambridge-B1-13",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 25,
+      "mean": 2.667,
+      "readability_mean": 3.3848
+    },
+    {
+      "id": "cambridge-B1-14",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 12,
+      "mean": 2.7763,
+      "readability_mean": 3.6143
+    },
+    {
+      "id": "cambridge-B1-15",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 11,
+      "mean": 2.5469,
+      "readability_mean": 3.4964
+    },
+    {
+      "id": "cambridge-B1-16",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.9419,
+      "readability_mean": 3.6861
+    },
+    {
+      "id": "cambridge-B1-17",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 11,
+      "mean": 2.9242,
+      "readability_mean": 3.887
+    },
+    {
+      "id": "cambridge-B1-18",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 11,
+      "mean": 2.6429,
+      "readability_mean": 3.4445
+    },
+    {
+      "id": "cambridge-B1-19",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.8487,
+      "readability_mean": 3.8066
+    },
+    {
+      "id": "cambridge-B1-2",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 11,
+      "mean": 2.7337,
+      "readability_mean": 3.5707
+    },
+    {
+      "id": "cambridge-B1-20",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 11,
+      "mean": 2.9454,
+      "readability_mean": 3.6456
+    },
+    {
+      "id": "cambridge-B1-21",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 11,
+      "mean": 2.7121,
+      "readability_mean": 3.3604
+    },
+    {
+      "id": "cambridge-B1-22",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 20,
+      "mean": 2.8286,
+      "readability_mean": 3.6847
+    },
+    {
+      "id": "cambridge-B1-23",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 13,
+      "mean": 2.6767,
+      "readability_mean": 3.2808
+    },
+    {
+      "id": "cambridge-B1-24",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.5152,
+      "readability_mean": 3.2977
+    },
+    {
+      "id": "cambridge-B1-25",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.6986,
+      "readability_mean": 3.8242
+    },
+    {
+      "id": "cambridge-B1-26",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 19,
+      "mean": 2.5593,
+      "readability_mean": 3.4611
+    },
+    {
+      "id": "cambridge-B1-27",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 9,
+      "mean": 2.9105,
+      "readability_mean": 3.5683
+    },
+    {
+      "id": "cambridge-B1-28",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 29,
+      "mean": 2.7532,
+      "readability_mean": 3.6459
+    },
+    {
+      "id": "cambridge-B1-29",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 22,
+      "mean": 2.4398,
+      "readability_mean": 3.2058
+    },
+    {
+      "id": "cambridge-B1-3",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 10,
+      "mean": 3.0988,
+      "readability_mean": 3.7903
+    },
+    {
+      "id": "cambridge-B1-30",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 12,
+      "mean": 2.7712,
+      "readability_mean": 3.4069
+    },
+    {
+      "id": "cambridge-B1-31",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 25,
+      "mean": 2.7813,
+      "readability_mean": 3.4286
+    },
+    {
+      "id": "cambridge-B1-32",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.5456,
+      "readability_mean": 3.1917
+    },
+    {
+      "id": "cambridge-B1-33",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 7,
+      "mean": 3.167,
+      "readability_mean": 3.9045
+    },
+    {
+      "id": "cambridge-B1-34",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 20,
+      "mean": 3.2342,
+      "readability_mean": 3.9402
+    },
+    {
+      "id": "cambridge-B1-36",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 10,
+      "mean": 2.6698,
+      "readability_mean": 3.3491
+    },
+    {
+      "id": "cambridge-B1-37",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.7206,
+      "readability_mean": 3.3939
+    },
+    {
+      "id": "cambridge-B1-38",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 14,
+      "mean": 2.8696,
+      "readability_mean": 3.5126
+    },
+    {
+      "id": "cambridge-B1-39",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 8,
+      "mean": 2.7301,
+      "readability_mean": 3.5877
+    },
+    {
+      "id": "cambridge-B1-4",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.8642,
+      "readability_mean": 3.5655
+    },
+    {
+      "id": "cambridge-B1-40",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 28,
+      "mean": 3.0622,
+      "readability_mean": 3.5702
+    },
+    {
+      "id": "cambridge-B1-41",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 18,
+      "mean": 2.7179,
+      "readability_mean": 3.5362
+    },
+    {
+      "id": "cambridge-B1-42",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 8,
+      "mean": 3.05,
+      "readability_mean": 3.8932
+    },
+    {
+      "id": "cambridge-B1-43",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 3.1142,
+      "readability_mean": 3.7141
+    },
+    {
+      "id": "cambridge-B1-44",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 2.6932,
+      "readability_mean": 3.5799
+    },
+    {
+      "id": "cambridge-B1-45",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 9,
+      "mean": 2.8951,
+      "readability_mean": 3.5674
+    },
+    {
+      "id": "cambridge-B1-46",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 25,
+      "mean": 2.8707,
+      "readability_mean": 3.6964
+    },
+    {
+      "id": "cambridge-B1-47",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 13,
+      "mean": 3.0183,
+      "readability_mean": 3.8204
+    },
+    {
+      "id": "cambridge-B1-48",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 10,
+      "mean": 2.4249,
+      "readability_mean": 3.18
+    },
+    {
+      "id": "cambridge-B1-49",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 22,
+      "mean": 3.0604,
+      "readability_mean": 3.7509
+    },
+    {
+      "id": "cambridge-B1-5",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.8473,
+      "readability_mean": 3.2851
+    },
+    {
+      "id": "cambridge-B1-50",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.9228,
+      "readability_mean": 3.5383
+    },
+    {
+      "id": "cambridge-B1-51",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 8,
+      "mean": 3.3186,
+      "readability_mean": 3.9256
+    },
+    {
+      "id": "cambridge-B1-52",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 26,
+      "mean": 2.6588,
+      "readability_mean": 3.5169
+    },
+    {
+      "id": "cambridge-B1-53",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 2.6669,
+      "readability_mean": 3.4818
+    },
+    {
+      "id": "cambridge-B1-54",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 8,
+      "mean": 3.1009,
+      "readability_mean": 3.8857
+    },
+    {
+      "id": "cambridge-B1-55",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 20,
+      "mean": 3.09,
+      "readability_mean": 3.8439
+    },
+    {
+      "id": "cambridge-B1-56",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.9552,
+      "readability_mean": 3.4965
+    },
+    {
+      "id": "cambridge-B1-57",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 9,
+      "mean": 2.6048,
+      "readability_mean": 3.4231
+    },
+    {
+      "id": "cambridge-B1-58",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.7854,
+      "readability_mean": 3.5934
+    },
+    {
+      "id": "cambridge-B1-59",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 14,
+      "mean": 2.854,
+      "readability_mean": 3.64
+    },
+    {
+      "id": "cambridge-B1-6",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 9,
+      "mean": 2.7611,
+      "readability_mean": 3.713
+    },
+    {
+      "id": "cambridge-B1-60",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 8,
+      "mean": 3.0485,
+      "readability_mean": 3.7194
+    },
+    {
+      "id": "cambridge-B1-7",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 3.0658,
+      "readability_mean": 3.9674
+    },
+    {
+      "id": "cambridge-B1-8",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 13,
+      "mean": 2.558,
+      "readability_mean": 3.3431
+    },
+    {
+      "id": "cambridge-B1-9",
+      "set": "cambridge",
+      "level": "B1",
+      "sentences": 10,
+      "mean": 2.6053,
+      "readability_mean": 3.3945
+    },
+    {
+      "id": "cambridge-B2-1",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 39,
+      "mean": 2.9288,
+      "readability_mean": 3.591
+    },
+    {
+      "id": "cambridge-B2-10",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 37,
+      "mean": 2.947,
+      "readability_mean": 3.5007
+    },
+    {
+      "id": "cambridge-B2-11",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 25,
+      "mean": 3.4041,
+      "readability_mean": 3.9444
+    },
+    {
+      "id": "cambridge-B2-12",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 41,
+      "mean": 2.9631,
+      "readability_mean": 3.5023
+    },
+    {
+      "id": "cambridge-B2-13",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 30,
+      "mean": 3.2944,
+      "readability_mean": 3.6258
+    },
+    {
+      "id": "cambridge-B2-14",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 37,
+      "mean": 2.7722,
+      "readability_mean": 3.4099
+    },
+    {
+      "id": "cambridge-B2-15",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 36,
+      "mean": 3.1344,
+      "readability_mean": 3.7387
+    },
+    {
+      "id": "cambridge-B2-16",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 30,
+      "mean": 3.2996,
+      "readability_mean": 3.5808
+    },
+    {
+      "id": "cambridge-B2-17",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 41,
+      "mean": 2.9745,
+      "readability_mean": 3.5567
+    },
+    {
+      "id": "cambridge-B2-18",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 28,
+      "mean": 3.2971,
+      "readability_mean": 3.9061
+    },
+    {
+      "id": "cambridge-B2-19",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 31,
+      "mean": 3.187,
+      "readability_mean": 3.9175
+    },
+    {
+      "id": "cambridge-B2-2",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 34,
+      "mean": 3.2854,
+      "readability_mean": 3.599
+    },
+    {
+      "id": "cambridge-B2-21",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 30,
+      "mean": 3.0872,
+      "readability_mean": 3.6455
+    },
+    {
+      "id": "cambridge-B2-22",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 32,
+      "mean": 3.2468,
+      "readability_mean": 3.6948
+    },
+    {
+      "id": "cambridge-B2-23",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 42,
+      "mean": 2.8605,
+      "readability_mean": 3.4332
+    },
+    {
+      "id": "cambridge-B2-24",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 27,
+      "mean": 3.0786,
+      "readability_mean": 3.7123
+    },
+    {
+      "id": "cambridge-B2-26",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 32,
+      "mean": 3.0453,
+      "readability_mean": 3.7291
+    },
+    {
+      "id": "cambridge-B2-27",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 47,
+      "mean": 2.6913,
+      "readability_mean": 3.3179
+    },
+    {
+      "id": "cambridge-B2-28",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 43,
+      "mean": 3.1596,
+      "readability_mean": 3.5444
+    },
+    {
+      "id": "cambridge-B2-3",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 30,
+      "mean": 2.9766,
+      "readability_mean": 3.7652
+    },
+    {
+      "id": "cambridge-B2-30",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 42,
+      "mean": 2.5601,
+      "readability_mean": 3.4312
+    },
+    {
+      "id": "cambridge-B2-31",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 36,
+      "mean": 3.0018,
+      "readability_mean": 3.5169
+    },
+    {
+      "id": "cambridge-B2-32",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 31,
+      "mean": 3.1773,
+      "readability_mean": 3.9139
+    },
+    {
+      "id": "cambridge-B2-34",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 37,
+      "mean": 2.758,
+      "readability_mean": 3.4046
+    },
+    {
+      "id": "cambridge-B2-35",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 41,
+      "mean": 2.875,
+      "readability_mean": 3.4028
+    },
+    {
+      "id": "cambridge-B2-37",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 26,
+      "mean": 3.2445,
+      "readability_mean": 3.8389
+    },
+    {
+      "id": "cambridge-B2-38",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 29,
+      "mean": 2.9675,
+      "readability_mean": 3.6319
+    },
+    {
+      "id": "cambridge-B2-39",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 32,
+      "mean": 3.2915,
+      "readability_mean": 3.7887
+    },
+    {
+      "id": "cambridge-B2-4",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 67,
+      "mean": 2.4763,
+      "readability_mean": 3.1493
+    },
+    {
+      "id": "cambridge-B2-40",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 49,
+      "mean": 2.8651,
+      "readability_mean": 3.3883
+    },
+    {
+      "id": "cambridge-B2-41",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 35,
+      "mean": 3.1817,
+      "readability_mean": 3.7705
+    },
+    {
+      "id": "cambridge-B2-42",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 39,
+      "mean": 3.0579,
+      "readability_mean": 3.3975
+    },
+    {
+      "id": "cambridge-B2-43",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 37,
+      "mean": 3.3531,
+      "readability_mean": 3.7687
+    },
+    {
+      "id": "cambridge-B2-44",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 44,
+      "mean": 3.0646,
+      "readability_mean": 3.6559
+    },
+    {
+      "id": "cambridge-B2-45",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 28,
+      "mean": 3.2508,
+      "readability_mean": 3.8291
+    },
+    {
+      "id": "cambridge-B2-46",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 46,
+      "mean": 2.7451,
+      "readability_mean": 3.3472
+    },
+    {
+      "id": "cambridge-B2-47",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 38,
+      "mean": 3.1057,
+      "readability_mean": 3.4874
+    },
+    {
+      "id": "cambridge-B2-48",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 39,
+      "mean": 2.6876,
+      "readability_mean": 3.4214
+    },
+    {
+      "id": "cambridge-B2-49",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 22,
+      "mean": 3.3111,
+      "readability_mean": 3.8871
+    },
+    {
+      "id": "cambridge-B2-5",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 40,
+      "mean": 3.0278,
+      "readability_mean": 3.6309
+    },
+    {
+      "id": "cambridge-B2-50",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 29,
+      "mean": 3.5703,
+      "readability_mean": 4.1644
+    },
+    {
+      "id": "cambridge-B2-51",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 31,
+      "mean": 3.3691,
+      "readability_mean": 3.6941
+    },
+    {
+      "id": "cambridge-B2-52",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 36,
+      "mean": 2.9245,
+      "readability_mean": 3.4858
+    },
+    {
+      "id": "cambridge-B2-53",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 29,
+      "mean": 3.0502,
+      "readability_mean": 3.6435
+    },
+    {
+      "id": "cambridge-B2-54",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 30,
+      "mean": 3.1629,
+      "readability_mean": 3.8181
+    },
+    {
+      "id": "cambridge-B2-55",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 38,
+      "mean": 2.7295,
+      "readability_mean": 3.4053
+    },
+    {
+      "id": "cambridge-B2-56",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 43,
+      "mean": 2.9407,
+      "readability_mean": 3.6426
+    },
+    {
+      "id": "cambridge-B2-57",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 29,
+      "mean": 2.9536,
+      "readability_mean": 3.6752
+    },
+    {
+      "id": "cambridge-B2-58",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 30,
+      "mean": 2.9549,
+      "readability_mean": 3.7842
+    },
+    {
+      "id": "cambridge-B2-59",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 35,
+      "mean": 2.7858,
+      "readability_mean": 3.4945
+    },
+    {
+      "id": "cambridge-B2-6",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 40,
+      "mean": 2.8394,
+      "readability_mean": 3.4619
+    },
+    {
+      "id": "cambridge-B2-60",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 45,
+      "mean": 2.6901,
+      "readability_mean": 3.4113
+    },
+    {
+      "id": "cambridge-B2-61",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 29,
+      "mean": 3.0687,
+      "readability_mean": 3.6187
+    },
+    {
+      "id": "cambridge-B2-62",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 41,
+      "mean": 2.8211,
+      "readability_mean": 3.3238
+    },
+    {
+      "id": "cambridge-B2-63",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 35,
+      "mean": 3.0465,
+      "readability_mean": 3.5526
+    },
+    {
+      "id": "cambridge-B2-64",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 49,
+      "mean": 2.5378,
+      "readability_mean": 3.1303
+    },
+    {
+      "id": "cambridge-B2-65",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 23,
+      "mean": 3.409,
+      "readability_mean": 3.8611
+    },
+    {
+      "id": "cambridge-B2-66",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 30,
+      "mean": 3.1064,
+      "readability_mean": 3.5099
+    },
+    {
+      "id": "cambridge-B2-67",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 37,
+      "mean": 2.757,
+      "readability_mean": 3.4098
+    },
+    {
+      "id": "cambridge-B2-68",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 39,
+      "mean": 3.0111,
+      "readability_mean": 3.7178
+    },
+    {
+      "id": "cambridge-B2-69",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 37,
+      "mean": 3.205,
+      "readability_mean": 3.7589
+    },
+    {
+      "id": "cambridge-B2-7",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 47,
+      "mean": 2.6909,
+      "readability_mean": 3.0542
+    },
+    {
+      "id": "cambridge-B2-70",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 39,
+      "mean": 2.999,
+      "readability_mean": 3.632
+    },
+    {
+      "id": "cambridge-B2-71",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 48,
+      "mean": 2.8851,
+      "readability_mean": 3.417
+    },
+    {
+      "id": "cambridge-B2-8",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 33,
+      "mean": 2.9877,
+      "readability_mean": 3.6953
+    },
+    {
+      "id": "cambridge-B2-9",
+      "set": "cambridge",
+      "level": "B2",
+      "sentences": 41,
+      "mean": 2.9366,
+      "readability_mean": 3.5282
+    },
+    {
+      "id": "cambridge-C1-1",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 33,
+      "mean": 3.3062,
+      "readability_mean": 3.548
+    },
+    {
+      "id": "cambridge-C1-10",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 63,
+      "mean": 3.3497,
+      "readability_mean": 3.7091
+    },
+    {
+      "id": "cambridge-C1-11",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 30,
+      "mean": 3.5836,
+      "readability_mean": 3.8941
+    },
+    {
+      "id": "cambridge-C1-12",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 42,
+      "mean": 3.4328,
+      "readability_mean": 3.994
+    },
+    {
+      "id": "cambridge-C1-13",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 47,
+      "mean": 2.9008,
+      "readability_mean": 3.4694
+    },
+    {
+      "id": "cambridge-C1-14",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 34,
+      "mean": 3.1335,
+      "readability_mean": 3.6102
+    },
+    {
+      "id": "cambridge-C1-15",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 24,
+      "mean": 4.0658,
+      "readability_mean": 3.9487
+    },
+    {
+      "id": "cambridge-C1-16",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 25,
+      "mean": 3.7036,
+      "readability_mean": 4.04
+    },
+    {
+      "id": "cambridge-C1-17",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 36,
+      "mean": 3.5153,
+      "readability_mean": 3.9502
+    },
+    {
+      "id": "cambridge-C1-18",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 42,
+      "mean": 3.4667,
+      "readability_mean": 3.8543
+    },
+    {
+      "id": "cambridge-C1-19",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 48,
+      "mean": 3.1692,
+      "readability_mean": 3.6286
+    },
+    {
+      "id": "cambridge-C1-2",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 32,
+      "mean": 3.2287,
+      "readability_mean": 3.7428
+    },
+    {
+      "id": "cambridge-C1-20",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 76,
+      "mean": 2.8758,
+      "readability_mean": 3.4898
+    },
+    {
+      "id": "cambridge-C1-21",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 28,
+      "mean": 3.7242,
+      "readability_mean": 4.143
+    },
+    {
+      "id": "cambridge-C1-22",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 47,
+      "mean": 3.7449,
+      "readability_mean": 3.9678
+    },
+    {
+      "id": "cambridge-C1-23",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 53,
+      "mean": 3.2857,
+      "readability_mean": 3.5654
+    },
+    {
+      "id": "cambridge-C1-24",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 31,
+      "mean": 3.5317,
+      "readability_mean": 4.1263
+    },
+    {
+      "id": "cambridge-C1-25",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 51,
+      "mean": 2.8333,
+      "readability_mean": 3.3697
+    },
+    {
+      "id": "cambridge-C1-26",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 56,
+      "mean": 2.8896,
+      "readability_mean": 3.4579
+    },
+    {
+      "id": "cambridge-C1-27",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 40,
+      "mean": 3.6845,
+      "readability_mean": 3.8295
+    },
+    {
+      "id": "cambridge-C1-28",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 59,
+      "mean": 3.7703,
+      "readability_mean": 3.8023
+    },
+    {
+      "id": "cambridge-C1-29",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 25,
+      "mean": 3.5452,
+      "readability_mean": 4.0079
+    },
+    {
+      "id": "cambridge-C1-3",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 37,
+      "mean": 3.206,
+      "readability_mean": 3.8874
+    },
+    {
+      "id": "cambridge-C1-30",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 38,
+      "mean": 3.3888,
+      "readability_mean": 3.8276
+    },
+    {
+      "id": "cambridge-C1-31",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 34,
+      "mean": 3.6902,
+      "readability_mean": 3.907
+    },
+    {
+      "id": "cambridge-C1-32",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 49,
+      "mean": 3.3142,
+      "readability_mean": 3.7727
+    },
+    {
+      "id": "cambridge-C1-33",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 30,
+      "mean": 3.4239,
+      "readability_mean": 3.7197
+    },
+    {
+      "id": "cambridge-C1-34",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 56,
+      "mean": 3.6346,
+      "readability_mean": 3.856
+    },
+    {
+      "id": "cambridge-C1-35",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 38,
+      "mean": 3.2897,
+      "readability_mean": 3.7561
+    },
+    {
+      "id": "cambridge-C1-36",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 82,
+      "mean": 2.9208,
+      "readability_mean": 3.4915
+    },
+    {
+      "id": "cambridge-C1-37",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 40,
+      "mean": 3.2711,
+      "readability_mean": 3.8193
+    },
+    {
+      "id": "cambridge-C1-38",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 32,
+      "mean": 3.8671,
+      "readability_mean": 4.0029
+    },
+    {
+      "id": "cambridge-C1-39",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 53,
+      "mean": 3.1114,
+      "readability_mean": 3.5525
+    },
+    {
+      "id": "cambridge-C1-4",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 67,
+      "mean": 3.1781,
+      "readability_mean": 3.9603
+    },
+    {
+      "id": "cambridge-C1-40",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 60,
+      "mean": 2.9472,
+      "readability_mean": 3.6905
+    },
+    {
+      "id": "cambridge-C1-41",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 51,
+      "mean": 3.4483,
+      "readability_mean": 3.9035
+    },
+    {
+      "id": "cambridge-C1-42",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 37,
+      "mean": 3.3987,
+      "readability_mean": 3.9133
+    },
+    {
+      "id": "cambridge-C1-43",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 41,
+      "mean": 3.3718,
+      "readability_mean": 3.8889
+    },
+    {
+      "id": "cambridge-C1-44",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 68,
+      "mean": 3.202,
+      "readability_mean": 3.6368
+    },
+    {
+      "id": "cambridge-C1-45",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 55,
+      "mean": 2.8686,
+      "readability_mean": 3.3688
+    },
+    {
+      "id": "cambridge-C1-46",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 35,
+      "mean": 3.6024,
+      "readability_mean": 3.9642
+    },
+    {
+      "id": "cambridge-C1-47",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 54,
+      "mean": 3.0047,
+      "readability_mean": 3.3873
+    },
+    {
+      "id": "cambridge-C1-48",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 70,
+      "mean": 3.2021,
+      "readability_mean": 3.5942
+    },
+    {
+      "id": "cambridge-C1-49",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 11,
+      "mean": 3.2539,
+      "readability_mean": 3.6512
+    },
+    {
+      "id": "cambridge-C1-5",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 38,
+      "mean": 3.8546,
+      "readability_mean": 4.1242
+    },
+    {
+      "id": "cambridge-C1-50",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 7,
+      "mean": 4.1225,
+      "readability_mean": 4.0735
+    },
+    {
+      "id": "cambridge-C1-51",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 10,
+      "mean": 3.3435,
+      "readability_mean": 3.9274
+    },
+    {
+      "id": "cambridge-C1-52",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 6,
+      "mean": 3.6369,
+      "readability_mean": 4.5509
+    },
+    {
+      "id": "cambridge-C1-53",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 26,
+      "mean": 3.607,
+      "readability_mean": 4.1098
+    },
+    {
+      "id": "cambridge-C1-54",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 38,
+      "mean": 3.1616,
+      "readability_mean": 3.7996
+    },
+    {
+      "id": "cambridge-C1-55",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 36,
+      "mean": 3.3627,
+      "readability_mean": 3.8257
+    },
+    {
+      "id": "cambridge-C1-56",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 35,
+      "mean": 3.503,
+      "readability_mean": 3.7252
+    },
+    {
+      "id": "cambridge-C1-57",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 62,
+      "mean": 3.0575,
+      "readability_mean": 3.6019
+    },
+    {
+      "id": "cambridge-C1-58",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 40,
+      "mean": 3.4686,
+      "readability_mean": 3.8885
+    },
+    {
+      "id": "cambridge-C1-59",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 39,
+      "mean": 3.2594,
+      "readability_mean": 3.8523
+    },
+    {
+      "id": "cambridge-C1-6",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 35,
+      "mean": 3.447,
+      "readability_mean": 3.9225
+    },
+    {
+      "id": "cambridge-C1-60",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 42,
+      "mean": 3.1328,
+      "readability_mean": 3.9787
+    },
+    {
+      "id": "cambridge-C1-61",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 26,
+      "mean": 3.9414,
+      "readability_mean": 4.3873
+    },
+    {
+      "id": "cambridge-C1-62",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 45,
+      "mean": 3.1242,
+      "readability_mean": 3.5075
+    },
+    {
+      "id": "cambridge-C1-63",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 47,
+      "mean": 3.7459,
+      "readability_mean": 4.1318
+    },
+    {
+      "id": "cambridge-C1-64",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 20,
+      "mean": 3.9844,
+      "readability_mean": 4.3885
+    },
+    {
+      "id": "cambridge-C1-65",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 55,
+      "mean": 3.1919,
+      "readability_mean": 3.3994
+    },
+    {
+      "id": "cambridge-C1-66",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 35,
+      "mean": 3.4626,
+      "readability_mean": 3.773
+    },
+    {
+      "id": "cambridge-C1-67",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 42,
+      "mean": 3.6487,
+      "readability_mean": 3.9804
+    },
+    {
+      "id": "cambridge-C1-68",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 50,
+      "mean": 3.1002,
+      "readability_mean": 3.5888
+    },
+    {
+      "id": "cambridge-C1-7",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 52,
+      "mean": 3.1598,
+      "readability_mean": 3.7458
+    },
+    {
+      "id": "cambridge-C1-8",
+      "set": "cambridge",
+      "level": "C1",
+      "sentences": 42,
+      "mean": 3.5428,
+      "readability_mean": 4.0287
+    },
+    {
+      "id": "cambridge-C2-1",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 19,
+      "mean": 3.6177,
+      "readability_mean": 4.094
+    },
+    {
+      "id": "cambridge-C2-10",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 37,
+      "mean": 3.7002,
+      "readability_mean": 3.9959
+    },
+    {
+      "id": "cambridge-C2-11",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 43,
+      "mean": 3.5419,
+      "readability_mean": 4.0564
+    },
+    {
+      "id": "cambridge-C2-12",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 29,
+      "mean": 4.0457,
+      "readability_mean": 4.5705
+    },
+    {
+      "id": "cambridge-C2-13",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 17,
+      "mean": 3.9482,
+      "readability_mean": 4.4122
+    },
+    {
+      "id": "cambridge-C2-14",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 48,
+      "mean": 3.2334,
+      "readability_mean": 3.6225
+    },
+    {
+      "id": "cambridge-C2-15",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 42,
+      "mean": 3.4492,
+      "readability_mean": 3.8834
+    },
+    {
+      "id": "cambridge-C2-16",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 36,
+      "mean": 3.3741,
+      "readability_mean": 3.961
+    },
+    {
+      "id": "cambridge-C2-17",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 22,
+      "mean": 3.7108,
+      "readability_mean": 4.0003
+    },
+    {
+      "id": "cambridge-C2-18",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 55,
+      "mean": 3.3578,
+      "readability_mean": 3.5924
+    },
+    {
+      "id": "cambridge-C2-19",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 49,
+      "mean": 3.6039,
+      "readability_mean": 4.1016
+    },
+    {
+      "id": "cambridge-C2-2",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 38,
+      "mean": 3.5485,
+      "readability_mean": 3.9356
+    },
+    {
+      "id": "cambridge-C2-20",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 26,
+      "mean": 3.8207,
+      "readability_mean": 4.3421
+    },
+    {
+      "id": "cambridge-C2-21",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 24,
+      "mean": 3.431,
+      "readability_mean": 3.7626
+    },
+    {
+      "id": "cambridge-C2-22",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 43,
+      "mean": 3.5502,
+      "readability_mean": 3.9388
+    },
+    {
+      "id": "cambridge-C2-23",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 56,
+      "mean": 3.3812,
+      "readability_mean": 3.6924
+    },
+    {
+      "id": "cambridge-C2-24",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 31,
+      "mean": 3.9877,
+      "readability_mean": 4.5494
+    },
+    {
+      "id": "cambridge-C2-25",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 21,
+      "mean": 3.5968,
+      "readability_mean": 3.876
+    },
+    {
+      "id": "cambridge-C2-26",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 42,
+      "mean": 3.484,
+      "readability_mean": 3.7907
+    },
+    {
+      "id": "cambridge-C2-27",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 49,
+      "mean": 3.808,
+      "readability_mean": 4.2225
+    },
+    {
+      "id": "cambridge-C2-28",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 29,
+      "mean": 3.9177,
+      "readability_mean": 4.2756
+    },
+    {
+      "id": "cambridge-C2-29",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 22,
+      "mean": 3.6491,
+      "readability_mean": 3.9755
+    },
+    {
+      "id": "cambridge-C2-3",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 36,
+      "mean": 3.6955,
+      "readability_mean": 4.1303
+    },
+    {
+      "id": "cambridge-C2-30",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 36,
+      "mean": 4.028,
+      "readability_mean": 4.2984
+    },
+    {
+      "id": "cambridge-C2-31",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 37,
+      "mean": 3.4711,
+      "readability_mean": 4.1646
+    },
+    {
+      "id": "cambridge-C2-32",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 36,
+      "mean": 3.5817,
+      "readability_mean": 3.9123
+    },
+    {
+      "id": "cambridge-C2-33",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 21,
+      "mean": 3.9991,
+      "readability_mean": 4.111
+    },
+    {
+      "id": "cambridge-C2-34",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 34,
+      "mean": 3.7727,
+      "readability_mean": 3.9875
+    },
+    {
+      "id": "cambridge-C2-35",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 39,
+      "mean": 3.2459,
+      "readability_mean": 3.9338
+    },
+    {
+      "id": "cambridge-C2-36",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 62,
+      "mean": 2.7435,
+      "readability_mean": 2.9784
+    },
+    {
+      "id": "cambridge-C2-37",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 22,
+      "mean": 3.63,
+      "readability_mean": 3.9811
+    },
+    {
+      "id": "cambridge-C2-38",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 48,
+      "mean": 3.4971,
+      "readability_mean": 3.7232
+    },
+    {
+      "id": "cambridge-C2-39",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 40,
+      "mean": 3.6147,
+      "readability_mean": 4.2859
+    },
+    {
+      "id": "cambridge-C2-4",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 15,
+      "mean": 3.9993,
+      "readability_mean": 4.617
+    },
+    {
+      "id": "cambridge-C2-40",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 20,
+      "mean": 4.0359,
+      "readability_mean": 4.5576
+    },
+    {
+      "id": "cambridge-C2-41",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 30,
+      "mean": 3.1376,
+      "readability_mean": 3.6531
+    },
+    {
+      "id": "cambridge-C2-42",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 40,
+      "mean": 3.4299,
+      "readability_mean": 3.7566
+    },
+    {
+      "id": "cambridge-C2-43",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 57,
+      "mean": 3.1866,
+      "readability_mean": 3.4667
+    },
+    {
+      "id": "cambridge-C2-44",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 26,
+      "mean": 4.0501,
+      "readability_mean": 4.3037
+    },
+    {
+      "id": "cambridge-C2-45",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 26,
+      "mean": 3.1905,
+      "readability_mean": 3.6717
+    },
+    {
+      "id": "cambridge-C2-46",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 43,
+      "mean": 3.5101,
+      "readability_mean": 3.9356
+    },
+    {
+      "id": "cambridge-C2-47",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 81,
+      "mean": 2.6932,
+      "readability_mean": 3.251
+    },
+    {
+      "id": "cambridge-C2-48",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 44,
+      "mean": 3.4637,
+      "readability_mean": 3.8879
+    },
+    {
+      "id": "cambridge-C2-49",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 19,
+      "mean": 3.7779,
+      "readability_mean": 4.2497
+    },
+    {
+      "id": "cambridge-C2-5",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 21,
+      "mean": 3.5544,
+      "readability_mean": 3.9039
+    },
+    {
+      "id": "cambridge-C2-50",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 37,
+      "mean": 3.8307,
+      "readability_mean": 4.1785
+    },
+    {
+      "id": "cambridge-C2-51",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 65,
+      "mean": 2.8571,
+      "readability_mean": 3.3411
+    },
+    {
+      "id": "cambridge-C2-52",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 38,
+      "mean": 3.7522,
+      "readability_mean": 3.9587
+    },
+    {
+      "id": "cambridge-C2-53",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 33,
+      "mean": 3.005,
+      "readability_mean": 3.4087
+    },
+    {
+      "id": "cambridge-C2-54",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 71,
+      "mean": 3.0026,
+      "readability_mean": 3.4163
+    },
+    {
+      "id": "cambridge-C2-55",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 69,
+      "mean": 2.745,
+      "readability_mean": 3.224
+    },
+    {
+      "id": "cambridge-C2-56",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 59,
+      "mean": 3.0486,
+      "readability_mean": 3.3987
+    },
+    {
+      "id": "cambridge-C2-57",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 26,
+      "mean": 3.5033,
+      "readability_mean": 3.9203
+    },
+    {
+      "id": "cambridge-C2-58",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 50,
+      "mean": 3.3779,
+      "readability_mean": 3.6432
+    },
+    {
+      "id": "cambridge-C2-59",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 63,
+      "mean": 3.2691,
+      "readability_mean": 3.7041
+    },
+    {
+      "id": "cambridge-C2-6",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 43,
+      "mean": 3.6808,
+      "readability_mean": 4.0982
+    },
+    {
+      "id": "cambridge-C2-60",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 55,
+      "mean": 2.7488,
+      "readability_mean": 3.2601
+    },
+    {
+      "id": "cambridge-C2-61",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 25,
+      "mean": 3.3915,
+      "readability_mean": 3.7803
+    },
+    {
+      "id": "cambridge-C2-62",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 35,
+      "mean": 3.6466,
+      "readability_mean": 4.0303
+    },
+    {
+      "id": "cambridge-C2-63",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 66,
+      "mean": 2.7922,
+      "readability_mean": 3.2281
+    },
+    {
+      "id": "cambridge-C2-64",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 47,
+      "mean": 3.5935,
+      "readability_mean": 3.8027
+    },
+    {
+      "id": "cambridge-C2-65",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 8,
+      "mean": 3.6235,
+      "readability_mean": 4.3219
+    },
+    {
+      "id": "cambridge-C2-66",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 8,
+      "mean": 3.4053,
+      "readability_mean": 3.96
+    },
+    {
+      "id": "cambridge-C2-67",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 12,
+      "mean": 3.6317,
+      "readability_mean": 3.9132
+    },
+    {
+      "id": "cambridge-C2-68",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 40,
+      "mean": 3.3421,
+      "readability_mean": 3.7901
+    },
+    {
+      "id": "cambridge-C2-69",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 47,
+      "mean": 3.262,
+      "readability_mean": 3.6705
+    },
+    {
+      "id": "cambridge-C2-7",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 62,
+      "mean": 3.0626,
+      "readability_mean": 3.3572
+    },
+    {
+      "id": "cambridge-C2-8",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 30,
+      "mean": 3.3696,
+      "readability_mean": 3.8551
+    },
+    {
+      "id": "cambridge-C2-9",
+      "set": "cambridge",
+      "level": "C2",
+      "sentences": 22,
+      "mean": 3.395,
+      "readability_mean": 3.8102
+    },
+    {
+      "id": "elg-041a47a8-b9fc-44aa-805f-30b1f324774a",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 31,
+      "mean": 2.1191,
+      "readability_mean": 2.9534
+    },
+    {
+      "id": "elg-1be2c10c-21e7-4b75-8403-8c0fadf39680",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 44,
+      "mean": 2.0243,
+      "readability_mean": 2.5694
+    },
+    {
+      "id": "elg-1c744cdf-f028-46f0-8ad2-ee09b0abf60a",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 36,
+      "mean": 1.9802,
+      "readability_mean": 2.6953
+    },
+    {
+      "id": "elg-293ef622-061e-4ffa-a342-af893669e583",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 29,
+      "mean": 2.2463,
+      "readability_mean": 2.7759
+    },
+    {
+      "id": "elg-2e5cee8f-bf13-4410-9c2b-c6366a62f41e",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 25,
+      "mean": 2.1501,
+      "readability_mean": 2.8876
+    },
+    {
+      "id": "elg-39fc7229-1242-43c5-840b-d8f62ed7544b",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 30,
+      "mean": 2.2969,
+      "readability_mean": 2.8731
+    },
+    {
+      "id": "elg-4eacd9c8-b566-48b7-a1e6-2f6b0eb6e75c",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 27,
+      "mean": 2.1609,
+      "readability_mean": 3.1795
+    },
+    {
+      "id": "elg-501f0df2-93ea-46af-a619-b6d3e90cf28a",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 37,
+      "mean": 1.9627,
+      "readability_mean": 2.5544
+    },
+    {
+      "id": "elg-589f1209-d5bf-4731-9cb1-777f1b807eb1",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 43,
+      "mean": 1.8355,
+      "readability_mean": 2.6215
+    },
+    {
+      "id": "elg-5cd11391-bcd2-4114-a215-ab43136753f0",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 34,
+      "mean": 2.0741,
+      "readability_mean": 2.9992
+    },
+    {
+      "id": "elg-61e67f5c-e785-4f42-af34-42e080bfc0fe",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 49,
+      "mean": 1.9788,
+      "readability_mean": 2.8843
+    },
+    {
+      "id": "elg-6c04add5-3321-49bb-ad10-0c62fd05f222",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 21,
+      "mean": 2.2092,
+      "readability_mean": 2.8217
+    },
+    {
+      "id": "elg-6eaad5cf-4a20-4f7e-9d52-5144daf61245",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 27,
+      "mean": 2.1547,
+      "readability_mean": 2.7724
+    },
+    {
+      "id": "elg-6f70b84c-9d68-47b6-8d1a-f698b137c18a",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 25,
+      "mean": 2.161,
+      "readability_mean": 3.1804
+    },
+    {
+      "id": "elg-7753895a-a222-4392-8694-667a922b2ecb",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 21,
+      "mean": 2.2278,
+      "readability_mean": 2.8173
+    },
+    {
+      "id": "elg-832a905b-d1f4-424f-9901-13f821b946ac",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 46,
+      "mean": 1.8678,
+      "readability_mean": 2.4396
+    },
+    {
+      "id": "elg-986fa2dd-80dd-4d01-a40b-90ee65df6e07",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 40,
+      "mean": 1.8957,
+      "readability_mean": 2.7996
+    },
+    {
+      "id": "elg-b01f3892-655c-44af-9500-66bd8b96d562",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 41,
+      "mean": 1.9509,
+      "readability_mean": 2.5967
+    },
+    {
+      "id": "elg-b6a48254-ae1b-4c75-8222-7f69de145060",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 28,
+      "mean": 2.1149,
+      "readability_mean": 2.7384
+    },
+    {
+      "id": "elg-d68c644f-7ebb-461e-91c8-9f7d423f4c43",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 47,
+      "mean": 1.946,
+      "readability_mean": 2.789
+    },
+    {
+      "id": "elg-e8f8a0db-28d7-44bb-b145-2c83b3992dbe",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 39,
+      "mean": 1.9384,
+      "readability_mean": 2.3933
+    },
+    {
+      "id": "elg-fa5e956d-356a-4e25-94aa-ec19985cfdec",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 23,
+      "mean": 2.2146,
+      "readability_mean": 3.2029
+    },
+    {
+      "id": "elg-ffd26e30-aaae-4f53-899e-8014e20a4d92",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 39,
+      "mean": 1.9232,
+      "readability_mean": 2.6608
+    },
+    {
+      "id": "elg-text_0",
+      "set": "elg",
+      "level": "A1",
+      "sentences": 47,
+      "mean": 1.7479,
+      "readability_mean": 2.8493
+    },
+    {
+      "id": "elg-04277374-02bb-4a56-b210-18a901a5d056",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 46,
+      "mean": 1.9833,
+      "readability_mean": 2.6719
+    },
+    {
+      "id": "elg-05625a54-238d-480d-98d0-dba92bdabbfa",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 35,
+      "mean": 2.0606,
+      "readability_mean": 2.5763
+    },
+    {
+      "id": "elg-0c4f09e1-b03c-4954-98a0-033fa3ad5e43",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 42,
+      "mean": 2.0114,
+      "readability_mean": 2.645
+    },
+    {
+      "id": "elg-1066fbce-7f88-4f9d-8270-c32f211935c6",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 33,
+      "mean": 2.3153,
+      "readability_mean": 2.8557
+    },
+    {
+      "id": "elg-176d1dca-ec10-4f66-9c2b-63ff957395da",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 30,
+      "mean": 2.1913,
+      "readability_mean": 2.7446
+    },
+    {
+      "id": "elg-25c8d6f6-71ff-4c14-b285-1e5ec409284b",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 48,
+      "mean": 2.0393,
+      "readability_mean": 2.8531
+    },
+    {
+      "id": "elg-2a0c8dd8-96bd-4fa1-83fe-eb39e20e6ccd",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 33,
+      "mean": 2.3496,
+      "readability_mean": 2.8352
+    },
+    {
+      "id": "elg-3c6b0fc5-09cd-4494-b067-937574191827",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 44,
+      "mean": 2.0294,
+      "readability_mean": 2.5801
+    },
+    {
+      "id": "elg-3d1632bc-0884-4637-8635-d647a59807be",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 38,
+      "mean": 2.1933,
+      "readability_mean": 2.5754
+    },
+    {
+      "id": "elg-4861557d-d977-4167-a973-dc00f0f50233",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 30,
+      "mean": 2.2594,
+      "readability_mean": 2.6426
+    },
+    {
+      "id": "elg-5a4d1204-c8ae-4601-bcb9-533a3d60de0b",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 27,
+      "mean": 2.4426,
+      "readability_mean": 2.7933
+    },
+    {
+      "id": "elg-5e5144e6-4e8d-4517-835a-ca5b45dd0e2f",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 30,
+      "mean": 2.2206,
+      "readability_mean": 2.6378
+    },
+    {
+      "id": "elg-61da8cbf-ff8b-4f62-aa64-65d6f7aad31a",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 36,
+      "mean": 2.0634,
+      "readability_mean": 2.6853
+    },
+    {
+      "id": "elg-677b6997-4367-4069-b538-125dc46bc73d",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 23,
+      "mean": 2.2971,
+      "readability_mean": 3.1846
+    },
+    {
+      "id": "elg-6a74b86c-b113-497a-a6cb-ad2f9e36b609",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 29,
+      "mean": 2.2411,
+      "readability_mean": 2.8992
+    },
+    {
+      "id": "elg-6adc4a2f-a2d6-4f40-a141-babdc435bbff",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 29,
+      "mean": 2.3399,
+      "readability_mean": 2.9078
+    },
+    {
+      "id": "elg-71a15d62-8c7a-4888-a3be-3dde23d81388",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 32,
+      "mean": 2.1085,
+      "readability_mean": 2.7287
+    },
+    {
+      "id": "elg-8209e815-440a-4dcd-a6c3-dd569f3b4160",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 36,
+      "mean": 2.303,
+      "readability_mean": 2.885
+    },
+    {
+      "id": "elg-831ee41f-ecc5-47b9-92b7-0281f215ded3",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 36,
+      "mean": 2.0951,
+      "readability_mean": 2.5804
+    },
+    {
+      "id": "elg-83d59c06-1a3b-419c-ab98-4073f491b6f0",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 43,
+      "mean": 1.9067,
+      "readability_mean": 2.6641
+    },
+    {
+      "id": "elg-8bb7518d-9b49-49d7-8f9f-7271920306f9",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 50,
+      "mean": 1.9789,
+      "readability_mean": 2.7349
+    },
+    {
+      "id": "elg-8e54239a-27e0-4051-9c77-e5b0c719783e",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 28,
+      "mean": 2.3414,
+      "readability_mean": 2.7488
+    },
+    {
+      "id": "elg-9270f6d3-732a-4fc3-b74e-317e8e97e5c8",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 41,
+      "mean": 1.9915,
+      "readability_mean": 2.5082
+    },
+    {
+      "id": "elg-97513f4f-deb2-43c2-abbf-6d8d3ce13ac2",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 37,
+      "mean": 2.1029,
+      "readability_mean": 2.7108
+    },
+    {
+      "id": "elg-9a632616-9278-4810-a7eb-86cf07d10531",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 36,
+      "mean": 2.2992,
+      "readability_mean": 2.7876
+    },
+    {
+      "id": "elg-ac084788-f478-464d-9f3f-5e226562975e",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 39,
+      "mean": 2.0689,
+      "readability_mean": 2.7075
+    },
+    {
+      "id": "elg-b363c56a-b0e1-49e4-a0b5-e872768a3ba3",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 30,
+      "mean": 2.0125,
+      "readability_mean": 2.8373
+    },
+    {
+      "id": "elg-b3ca851a-61e7-4957-b346-1f4f1639ebde",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 28,
+      "mean": 2.141,
+      "readability_mean": 3.4179
+    },
+    {
+      "id": "elg-bb4cda11-032b-473a-b5ca-cbce9877ec24",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 40,
+      "mean": 2.0136,
+      "readability_mean": 2.6853
+    },
+    {
+      "id": "elg-bdd7c8cd-a59e-4321-aab4-ea32d566455e",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 45,
+      "mean": 1.9336,
+      "readability_mean": 2.4535
+    },
+    {
+      "id": "elg-c17f5c0d-23e0-4249-8b48-9fa19b6558b2",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 43,
+      "mean": 2.0819,
+      "readability_mean": 2.4564
+    },
+    {
+      "id": "elg-c5d4763e-abb3-46dc-bbf6-ad132da0b358",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 40,
+      "mean": 2.1364,
+      "readability_mean": 2.713
+    },
+    {
+      "id": "elg-cbe1daf2-c9e5-45e7-89c1-d7580807cd2c",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 24,
+      "mean": 2.3913,
+      "readability_mean": 3.0873
+    },
+    {
+      "id": "elg-d498657a-2c53-4836-9ba0-e55649e8326f",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 48,
+      "mean": 2.0318,
+      "readability_mean": 2.6055
+    },
+    {
+      "id": "elg-da7013f7-f51d-47a3-a091-eedd3e14d70d",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 42,
+      "mean": 2.2251,
+      "readability_mean": 2.7752
+    },
+    {
+      "id": "elg-db32d398-be2f-42d5-a31a-7b9c1789397f",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 32,
+      "mean": 2.4308,
+      "readability_mean": 2.839
+    },
+    {
+      "id": "elg-e4b12fc3-1b60-4ce9-a634-fba95fba8961",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 31,
+      "mean": 2.1034,
+      "readability_mean": 2.5879
+    },
+    {
+      "id": "elg-e57a5056-f354-489d-9cf1-9a9f2960cb0b",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 37,
+      "mean": 2.3511,
+      "readability_mean": 3.2199
+    },
+    {
+      "id": "elg-ef77a49d-a74e-4076-b4a8-51e038a063f1",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 52,
+      "mean": 1.9098,
+      "readability_mean": 2.3536
+    },
+    {
+      "id": "elg-f46cefe7-d213-40ab-893b-99f9ee257f67",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 33,
+      "mean": 2.1736,
+      "readability_mean": 3.0832
+    },
+    {
+      "id": "elg-fd204237-619c-4644-82f8-4a042d080c41",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 27,
+      "mean": 2.4249,
+      "readability_mean": 2.7511
+    },
+    {
+      "id": "elg-text_1",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 44,
+      "mean": 1.9866,
+      "readability_mean": 2.5112
+    },
+    {
+      "id": "elg-text_2",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 37,
+      "mean": 1.9569,
+      "readability_mean": 2.6441
+    },
+    {
+      "id": "elg-text_3",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 19,
+      "mean": 2.4445,
+      "readability_mean": 3.2028
+    },
+    {
+      "id": "elg-text_4",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 22,
+      "mean": 2.7506,
+      "readability_mean": 3.8018
+    },
+    {
+      "id": "elg-text_10",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 30,
+      "mean": 2.2063,
+      "readability_mean": 2.8702
+    },
+    {
+      "id": "elg-text_11",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 37,
+      "mean": 2.08,
+      "readability_mean": 2.8932
+    },
+    {
+      "id": "elg-text_12",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 33,
+      "mean": 2.1011,
+      "readability_mean": 3.0319
+    },
+    {
+      "id": "elg-text_13",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 40,
+      "mean": 2.138,
+      "readability_mean": 2.7456
+    },
+    {
+      "id": "elg-text_14",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 37,
+      "mean": 2.5357,
+      "readability_mean": 2.8682
+    },
+    {
+      "id": "elg-text_15",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 30,
+      "mean": 2.1169,
+      "readability_mean": 3.0922
+    },
+    {
+      "id": "elg-text_16",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 35,
+      "mean": 2.2433,
+      "readability_mean": 2.8649
+    },
+    {
+      "id": "elg-text_17",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 56,
+      "mean": 1.8803,
+      "readability_mean": 2.5338
+    },
+    {
+      "id": "elg-text_18",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 47,
+      "mean": 1.9241,
+      "readability_mean": 2.4638
+    },
+    {
+      "id": "elg-text_19",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 41,
+      "mean": 1.8445,
+      "readability_mean": 2.6509
+    },
+    {
+      "id": "elg-text_20",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 52,
+      "mean": 1.8871,
+      "readability_mean": 2.6007
+    },
+    {
+      "id": "elg-text_21",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 30,
+      "mean": 2.3509,
+      "readability_mean": 3.0082
+    },
+    {
+      "id": "elg-text_22",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 33,
+      "mean": 2.0843,
+      "readability_mean": 2.8383
+    },
+    {
+      "id": "elg-text_23",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 38,
+      "mean": 2.1891,
+      "readability_mean": 2.5162
+    },
+    {
+      "id": "elg-text_24",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 49,
+      "mean": 1.8709,
+      "readability_mean": 2.7763
+    },
+    {
+      "id": "elg-text_25",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 27,
+      "mean": 2.9737,
+      "readability_mean": 3.3217
+    },
+    {
+      "id": "elg-text_26",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 23,
+      "mean": 2.6437,
+      "readability_mean": 3.5564
+    },
+    {
+      "id": "elg-text_27",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 20,
+      "mean": 2.6673,
+      "readability_mean": 3.5625
+    },
+    {
+      "id": "elg-text_28",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 21,
+      "mean": 2.666,
+      "readability_mean": 3.4435
+    },
+    {
+      "id": "elg-text_29",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 17,
+      "mean": 2.947,
+      "readability_mean": 3.7061
+    },
+    {
+      "id": "elg-text_30",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 25,
+      "mean": 2.6294,
+      "readability_mean": 3.6513
+    },
+    {
+      "id": "elg-text_31",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 25,
+      "mean": 2.6844,
+      "readability_mean": 3.6197
+    },
+    {
+      "id": "elg-text_32",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 28,
+      "mean": 2.7102,
+      "readability_mean": 3.7262
+    },
+    {
+      "id": "elg-text_33",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 18,
+      "mean": 2.6971,
+      "readability_mean": 3.5674
+    },
+    {
+      "id": "elg-text_34",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 29,
+      "mean": 2.6335,
+      "readability_mean": 2.9727
+    },
+    {
+      "id": "elg-text_35",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 29,
+      "mean": 2.2547,
+      "readability_mean": 3.0017
+    },
+    {
+      "id": "elg-text_5",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 37,
+      "mean": 2.0461,
+      "readability_mean": 2.7004
+    },
+    {
+      "id": "elg-text_6",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 27,
+      "mean": 2.1704,
+      "readability_mean": 2.9546
+    },
+    {
+      "id": "elg-text_7",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 32,
+      "mean": 2.1534,
+      "readability_mean": 3.1941
+    },
+    {
+      "id": "elg-text_8",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 21,
+      "mean": 2.4448,
+      "readability_mean": 3.0836
+    },
+    {
+      "id": "elg-text_9",
+      "set": "elg",
+      "level": "A2",
+      "sentences": 27,
+      "mean": 2.2103,
+      "readability_mean": 2.9357
+    },
+    {
+      "id": "elg-28f58ae3-a118-4131-833a-8854fcf62558",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 26,
+      "mean": 2.5529,
+      "readability_mean": 3.3255
+    },
+    {
+      "id": "elg-2b63bd8b-2cbe-4943-9858-35c18ce5fdfc",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.6869,
+      "readability_mean": 3.0983
+    },
+    {
+      "id": "elg-3f8e1c2e-8f2a-4310-a9ab-fa5f031b9625",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 2.6901,
+      "readability_mean": 3.4402
+    },
+    {
+      "id": "elg-a5a2d02c-8d56-49d6-9c7e-d1569ecadbc3",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 18,
+      "mean": 2.7532,
+      "readability_mean": 3.3139
+    },
+    {
+      "id": "elg-a629ba07-133a-4b2a-9444-859c2bdf486a",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.3612,
+      "readability_mean": 2.9718
+    },
+    {
+      "id": "elg-f08e683e-4232-4a88-9ba4-3a9abd794333",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.8511,
+      "readability_mean": 3.8905
+    },
+    {
+      "id": "elg-text_100",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 41,
+      "mean": 2.1273,
+      "readability_mean": 3.0051
+    },
+    {
+      "id": "elg-text_101",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 46,
+      "mean": 1.9085,
+      "readability_mean": 2.328
+    },
+    {
+      "id": "elg-text_102",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 44,
+      "mean": 2.0375,
+      "readability_mean": 2.7502
+    },
+    {
+      "id": "elg-text_103",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 30,
+      "mean": 2.2656,
+      "readability_mean": 2.8804
+    },
+    {
+      "id": "elg-text_104",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 31,
+      "mean": 2.5031,
+      "readability_mean": 2.9718
+    },
+    {
+      "id": "elg-text_105",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.4047,
+      "readability_mean": 3.0216
+    },
+    {
+      "id": "elg-text_106",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 33,
+      "mean": 2.1987,
+      "readability_mean": 2.7795
+    },
+    {
+      "id": "elg-text_107",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 45,
+      "mean": 2.0514,
+      "readability_mean": 2.5484
+    },
+    {
+      "id": "elg-text_108",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 35,
+      "mean": 2.1016,
+      "readability_mean": 2.8167
+    },
+    {
+      "id": "elg-text_109",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 42,
+      "mean": 2.0307,
+      "readability_mean": 2.9999
+    },
+    {
+      "id": "elg-text_110",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 39,
+      "mean": 2.0861,
+      "readability_mean": 2.6309
+    },
+    {
+      "id": "elg-text_111",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 42,
+      "mean": 2.0354,
+      "readability_mean": 2.6957
+    },
+    {
+      "id": "elg-text_112",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 33,
+      "mean": 2.1784,
+      "readability_mean": 2.793
+    },
+    {
+      "id": "elg-text_113",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 32,
+      "mean": 2.2019,
+      "readability_mean": 2.8786
+    },
+    {
+      "id": "elg-text_114",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 24,
+      "mean": 2.5876,
+      "readability_mean": 3.3706
+    },
+    {
+      "id": "elg-text_115",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.6154,
+      "readability_mean": 3.3745
+    },
+    {
+      "id": "elg-text_116",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.5888,
+      "readability_mean": 3.3433
+    },
+    {
+      "id": "elg-text_117",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.5662,
+      "readability_mean": 3.35
+    },
+    {
+      "id": "elg-text_118",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 24,
+      "mean": 2.3623,
+      "readability_mean": 3.2139
+    },
+    {
+      "id": "elg-text_119",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 20,
+      "mean": 2.4457,
+      "readability_mean": 3.467
+    },
+    {
+      "id": "elg-text_120",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.601,
+      "readability_mean": 3.3304
+    },
+    {
+      "id": "elg-text_121",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 13,
+      "mean": 3.1093,
+      "readability_mean": 3.7632
+    },
+    {
+      "id": "elg-text_122",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 12,
+      "mean": 3.15,
+      "readability_mean": 3.9
+    },
+    {
+      "id": "elg-text_123",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 20,
+      "mean": 2.8704,
+      "readability_mean": 3.5882
+    },
+    {
+      "id": "elg-text_124",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 3.3841,
+      "readability_mean": 3.7712
+    },
+    {
+      "id": "elg-text_125",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 2.9991,
+      "readability_mean": 3.6325
+    },
+    {
+      "id": "elg-text_126",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.8942,
+      "readability_mean": 3.6493
+    },
+    {
+      "id": "elg-text_127",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.5239,
+      "readability_mean": 2.9195
+    },
+    {
+      "id": "elg-text_36",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.8697,
+      "readability_mean": 3.4697
+    },
+    {
+      "id": "elg-text_37",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 2.9198,
+      "readability_mean": 3.7064
+    },
+    {
+      "id": "elg-text_38",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 3.042,
+      "readability_mean": 3.7048
+    },
+    {
+      "id": "elg-text_39",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 14,
+      "mean": 2.8226,
+      "readability_mean": 3.6552
+    },
+    {
+      "id": "elg-text_40",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 13,
+      "mean": 2.8519,
+      "readability_mean": 3.0934
+    },
+    {
+      "id": "elg-text_41",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 36,
+      "mean": 2.1142,
+      "readability_mean": 2.8268
+    },
+    {
+      "id": "elg-text_42",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 37,
+      "mean": 2.037,
+      "readability_mean": 2.6251
+    },
+    {
+      "id": "elg-text_43",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 36,
+      "mean": 2.1038,
+      "readability_mean": 2.7398
+    },
+    {
+      "id": "elg-text_44",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 44,
+      "mean": 2.0598,
+      "readability_mean": 2.6804
+    },
+    {
+      "id": "elg-text_45",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.2996,
+      "readability_mean": 3.1738
+    },
+    {
+      "id": "elg-text_46",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 38,
+      "mean": 2.2158,
+      "readability_mean": 2.9443
+    },
+    {
+      "id": "elg-text_47",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 31,
+      "mean": 2.2011,
+      "readability_mean": 2.6781
+    },
+    {
+      "id": "elg-text_48",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 40,
+      "mean": 2.2105,
+      "readability_mean": 2.6567
+    },
+    {
+      "id": "elg-text_49",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 35,
+      "mean": 2.2585,
+      "readability_mean": 2.8449
+    },
+    {
+      "id": "elg-text_50",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 28,
+      "mean": 2.3195,
+      "readability_mean": 2.8788
+    },
+    {
+      "id": "elg-text_51",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.6566,
+      "readability_mean": 3.3235
+    },
+    {
+      "id": "elg-text_52",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 38,
+      "mean": 2.2328,
+      "readability_mean": 2.7102
+    },
+    {
+      "id": "elg-text_53",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.482,
+      "readability_mean": 3.1787
+    },
+    {
+      "id": "elg-text_54",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.5221,
+      "readability_mean": 3.322
+    },
+    {
+      "id": "elg-text_55",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 28,
+      "mean": 2.1123,
+      "readability_mean": 2.7876
+    },
+    {
+      "id": "elg-text_56",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 31,
+      "mean": 2.3431,
+      "readability_mean": 2.974
+    },
+    {
+      "id": "elg-text_57",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.4466,
+      "readability_mean": 3.26
+    },
+    {
+      "id": "elg-text_58",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 24,
+      "mean": 2.5335,
+      "readability_mean": 3.0622
+    },
+    {
+      "id": "elg-text_59",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.2618,
+      "readability_mean": 3.2303
+    },
+    {
+      "id": "elg-text_60",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.2148,
+      "readability_mean": 3.2158
+    },
+    {
+      "id": "elg-text_61",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 31,
+      "mean": 2.2286,
+      "readability_mean": 2.797
+    },
+    {
+      "id": "elg-text_62",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 33,
+      "mean": 2.2744,
+      "readability_mean": 2.8505
+    },
+    {
+      "id": "elg-text_63",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 40,
+      "mean": 2.0611,
+      "readability_mean": 2.7848
+    },
+    {
+      "id": "elg-text_64",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 44,
+      "mean": 2.0668,
+      "readability_mean": 2.7761
+    },
+    {
+      "id": "elg-text_65",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 41,
+      "mean": 2.1042,
+      "readability_mean": 2.7766
+    },
+    {
+      "id": "elg-text_66",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 34,
+      "mean": 2.1489,
+      "readability_mean": 2.6048
+    },
+    {
+      "id": "elg-text_67",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 32,
+      "mean": 2.3248,
+      "readability_mean": 3.0267
+    },
+    {
+      "id": "elg-text_68",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 35,
+      "mean": 2.222,
+      "readability_mean": 2.8211
+    },
+    {
+      "id": "elg-text_69",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 35,
+      "mean": 2.2673,
+      "readability_mean": 2.7536
+    },
+    {
+      "id": "elg-text_70",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 37,
+      "mean": 2.1928,
+      "readability_mean": 2.6259
+    },
+    {
+      "id": "elg-text_71",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 32,
+      "mean": 2.2131,
+      "readability_mean": 2.731
+    },
+    {
+      "id": "elg-text_72",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 39,
+      "mean": 2.4349,
+      "readability_mean": 2.6728
+    },
+    {
+      "id": "elg-text_73",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 2.6224,
+      "readability_mean": 3.5319
+    },
+    {
+      "id": "elg-text_74",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 19,
+      "mean": 2.512,
+      "readability_mean": 3.437
+    },
+    {
+      "id": "elg-text_75",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 37,
+      "mean": 2.3404,
+      "readability_mean": 2.929
+    },
+    {
+      "id": "elg-text_76",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 38,
+      "mean": 2.2387,
+      "readability_mean": 3.0428
+    },
+    {
+      "id": "elg-text_77",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 38,
+      "mean": 2.1598,
+      "readability_mean": 2.4697
+    },
+    {
+      "id": "elg-text_78",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 20,
+      "mean": 2.3995,
+      "readability_mean": 3.2277
+    },
+    {
+      "id": "elg-text_79",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 22,
+      "mean": 2.3729,
+      "readability_mean": 2.9646
+    },
+    {
+      "id": "elg-text_80",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.2958,
+      "readability_mean": 3.0097
+    },
+    {
+      "id": "elg-text_81",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 28,
+      "mean": 2.4997,
+      "readability_mean": 2.8761
+    },
+    {
+      "id": "elg-text_82",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 38,
+      "mean": 2.1234,
+      "readability_mean": 2.8192
+    },
+    {
+      "id": "elg-text_83",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 33,
+      "mean": 2.3041,
+      "readability_mean": 2.974
+    },
+    {
+      "id": "elg-text_84",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 37,
+      "mean": 2.1697,
+      "readability_mean": 2.8153
+    },
+    {
+      "id": "elg-text_85",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 30,
+      "mean": 2.2628,
+      "readability_mean": 2.9593
+    },
+    {
+      "id": "elg-text_86",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 37,
+      "mean": 2.202,
+      "readability_mean": 3.1294
+    },
+    {
+      "id": "elg-text_87",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 36,
+      "mean": 2.2132,
+      "readability_mean": 2.7893
+    },
+    {
+      "id": "elg-text_88",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 27,
+      "mean": 2.3283,
+      "readability_mean": 2.971
+    },
+    {
+      "id": "elg-text_89",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 31,
+      "mean": 2.2958,
+      "readability_mean": 2.989
+    },
+    {
+      "id": "elg-text_90",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 31,
+      "mean": 2.2352,
+      "readability_mean": 2.6732
+    },
+    {
+      "id": "elg-text_91",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 43,
+      "mean": 2.0144,
+      "readability_mean": 2.7369
+    },
+    {
+      "id": "elg-text_92",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 45,
+      "mean": 2.0737,
+      "readability_mean": 2.6124
+    },
+    {
+      "id": "elg-text_93",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 38,
+      "mean": 2.2735,
+      "readability_mean": 2.9444
+    },
+    {
+      "id": "elg-text_94",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 36,
+      "mean": 2.2835,
+      "readability_mean": 2.5963
+    },
+    {
+      "id": "elg-text_95",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 26,
+      "mean": 2.4381,
+      "readability_mean": 3.2127
+    },
+    {
+      "id": "elg-text_96",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 30,
+      "mean": 2.3719,
+      "readability_mean": 2.8629
+    },
+    {
+      "id": "elg-text_97",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 34,
+      "mean": 2.5082,
+      "readability_mean": 3.0305
+    },
+    {
+      "id": "elg-text_98",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 53,
+      "mean": 1.9438,
+      "readability_mean": 2.7468
+    },
+    {
+      "id": "elg-text_99",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 26,
+      "mean": 2.3731,
+      "readability_mean": 2.8713
+    },
+    {
+      "id": "elg-text_128",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 14,
+      "mean": 3.2924,
+      "readability_mean": 3.5808
+    },
+    {
+      "id": "elg-text_129",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 2.7374,
+      "readability_mean": 3.3215
+    },
+    {
+      "id": "elg-text_130",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.7557,
+      "readability_mean": 3.2891
+    },
+    {
+      "id": "elg-text_131",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.6649,
+      "readability_mean": 3.1455
+    },
+    {
+      "id": "elg-text_132",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.6659,
+      "readability_mean": 3.215
+    },
+    {
+      "id": "elg-text_133",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 36,
+      "mean": 2.0955,
+      "readability_mean": 2.6604
+    },
+    {
+      "id": "elg-text_134",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 38,
+      "mean": 2.2396,
+      "readability_mean": 2.9498
+    },
+    {
+      "id": "elg-text_135",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 32,
+      "mean": 2.3847,
+      "readability_mean": 2.8561
+    },
+    {
+      "id": "elg-text_136",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 26,
+      "mean": 2.5559,
+      "readability_mean": 2.8654
+    },
+    {
+      "id": "elg-text_137",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 11,
+      "mean": 3.0513,
+      "readability_mean": 3.9683
+    },
+    {
+      "id": "elg-text_138",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.7049,
+      "readability_mean": 3.8149
+    },
+    {
+      "id": "elg-text_139",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 11,
+      "mean": 3.2015,
+      "readability_mean": 4.1529
+    },
+    {
+      "id": "elg-text_140",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 14,
+      "mean": 3.1134,
+      "readability_mean": 3.7139
+    },
+    {
+      "id": "elg-text_141",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 2.7966,
+      "readability_mean": 3.4222
+    },
+    {
+      "id": "elg-text_142",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 2.8476,
+      "readability_mean": 3.7104
+    },
+    {
+      "id": "elg-text_143",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 3.0704,
+      "readability_mean": 3.5819
+    },
+    {
+      "id": "elg-text_144",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 36,
+      "mean": 2.1518,
+      "readability_mean": 2.8621
+    },
+    {
+      "id": "elg-text_145",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 19,
+      "mean": 2.6807,
+      "readability_mean": 3.3267
+    },
+    {
+      "id": "elg-text_146",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.7418,
+      "readability_mean": 3.2864
+    },
+    {
+      "id": "elg-text_147",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 29,
+      "mean": 2.332,
+      "readability_mean": 2.8516
+    },
+    {
+      "id": "elg-text_148",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 29,
+      "mean": 2.2283,
+      "readability_mean": 3.1034
+    },
+    {
+      "id": "elg-text_149",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 35,
+      "mean": 2.2466,
+      "readability_mean": 2.9694
+    },
+    {
+      "id": "elg-text_150",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 37,
+      "mean": 2.2958,
+      "readability_mean": 2.7327
+    },
+    {
+      "id": "elg-text_151",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 30,
+      "mean": 2.4386,
+      "readability_mean": 3.0305
+    },
+    {
+      "id": "elg-text_152",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 21,
+      "mean": 2.7929,
+      "readability_mean": 3.5603
+    },
+    {
+      "id": "elg-text_153",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 18,
+      "mean": 3.2562,
+      "readability_mean": 3.7282
+    },
+    {
+      "id": "elg-text_154",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 13,
+      "mean": 3.0751,
+      "readability_mean": 3.8282
+    },
+    {
+      "id": "elg-text_155",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 3.0403,
+      "readability_mean": 3.8226
+    },
+    {
+      "id": "elg-text_156",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 18,
+      "mean": 2.9767,
+      "readability_mean": 3.7584
+    },
+    {
+      "id": "elg-text_157",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 3.0821,
+      "readability_mean": 3.4967
+    },
+    {
+      "id": "elg-text_158",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 3.1519,
+      "readability_mean": 3.7348
+    },
+    {
+      "id": "elg-text_159",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 15,
+      "mean": 3.3672,
+      "readability_mean": 3.9963
+    },
+    {
+      "id": "elg-text_160",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 23,
+      "mean": 2.8903,
+      "readability_mean": 3.4922
+    },
+    {
+      "id": "elg-text_161",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 18,
+      "mean": 3.1497,
+      "readability_mean": 3.9434
+    },
+    {
+      "id": "elg-text_162",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 19,
+      "mean": 2.7812,
+      "readability_mean": 3.5683
+    },
+    {
+      "id": "elg-text_163",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 2.884,
+      "readability_mean": 3.6281
+    },
+    {
+      "id": "elg-text_164",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 16,
+      "mean": 2.8304,
+      "readability_mean": 3.7865
+    },
+    {
+      "id": "elg-text_165",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 3.003,
+      "readability_mean": 3.7742
+    },
+    {
+      "id": "elg-text_166",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 3.1723,
+      "readability_mean": 3.6578
+    },
+    {
+      "id": "elg-text_167",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 12,
+      "mean": 3.6289,
+      "readability_mean": 3.7143
+    },
+    {
+      "id": "elg-text_168",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 19,
+      "mean": 3.0609,
+      "readability_mean": 3.8223
+    },
+    {
+      "id": "elg-text_169",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 22,
+      "mean": 2.9031,
+      "readability_mean": 3.1782
+    },
+    {
+      "id": "elg-text_170",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 17,
+      "mean": 3.4676,
+      "readability_mean": 3.8683
+    },
+    {
+      "id": "elg-text_171",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 13,
+      "mean": 3.2345,
+      "readability_mean": 3.9814
+    },
+    {
+      "id": "elg-text_172",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 18,
+      "mean": 2.6652,
+      "readability_mean": 3.2543
+    },
+    {
+      "id": "elg-text_173",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 14,
+      "mean": 3.3927,
+      "readability_mean": 3.6937
+    },
+    {
+      "id": "elg-text_174",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 9,
+      "mean": 3.5134,
+      "readability_mean": 3.8813
+    },
+    {
+      "id": "elg-text_175",
+      "set": "elg",
+      "level": "B1",
+      "sentences": 10,
+      "mean": 3.6894,
+      "readability_mean": 3.9951
+    },
+    {
+      "id": "elg-05538c13-24ad-4266-a0dd-5c2722c7f8bd",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 24,
+      "mean": 2.4806,
+      "readability_mean": 2.9794
+    },
+    {
+      "id": "elg-0f5a59e1-8646-4846-b8a2-788f1e647866",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 12,
+      "mean": 3.3486,
+      "readability_mean": 3.9674
+    },
+    {
+      "id": "elg-146ec0a1-e391-407a-aa3e-9d346deb7b87",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 2.9718,
+      "readability_mean": 3.5094
+    },
+    {
+      "id": "elg-19ad6e86-acd4-478b-9978-8d69a7abf358",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 2.843,
+      "readability_mean": 3.468
+    },
+    {
+      "id": "elg-1c67596d-17d0-4c8b-b4a2-0c3cb6c9fe5d",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 21,
+      "mean": 2.7509,
+      "readability_mean": 3.0234
+    },
+    {
+      "id": "elg-2231836b-9f5f-4513-bfba-7dc6e40900bd",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.4854,
+      "readability_mean": 3.9519
+    },
+    {
+      "id": "elg-2b9dd93c-1e5d-4c39-8361-d67d65b55452",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.0484,
+      "readability_mean": 3.8777
+    },
+    {
+      "id": "elg-33d4848d-7f73-4de4-bf17-9987372c9f14",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.707,
+      "readability_mean": 3.8874
+    },
+    {
+      "id": "elg-3897304c-dcd2-4ca7-a8ff-de20e564e3c1",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 37,
+      "mean": 2.2186,
+      "readability_mean": 2.9827
+    },
+    {
+      "id": "elg-3dbae78b-1ee4-4c9c-9b23-82f8be026d32",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 21,
+      "mean": 2.5817,
+      "readability_mean": 3.0095
+    },
+    {
+      "id": "elg-3e2f667d-caaf-4a86-8822-0fb9dc0918e2",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 26,
+      "mean": 2.4813,
+      "readability_mean": 3.1493
+    },
+    {
+      "id": "elg-4f2f7e61-99f3-4a21-9165-df00b89df6f0",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 20,
+      "mean": 2.6927,
+      "readability_mean": 3.5079
+    },
+    {
+      "id": "elg-51a884a2-0332-4130-90e7-1eea43f83d8a",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 17,
+      "mean": 2.8689,
+      "readability_mean": 3.5571
+    },
+    {
+      "id": "elg-5d685aa0-e543-4500-bdb3-680953b56f4e",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 34,
+      "mean": 2.3868,
+      "readability_mean": 3.0217
+    },
+    {
+      "id": "elg-68148fb2-aea4-44a3-9c9b-6a8dbe402096",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 25,
+      "mean": 2.6797,
+      "readability_mean": 3.1432
+    },
+    {
+      "id": "elg-809ce234-0bd8-49d1-8171-974393020b78",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.2877,
+      "readability_mean": 3.8146
+    },
+    {
+      "id": "elg-85a4f770-0c9d-438e-bf0f-a67981bc9ccf",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.3515,
+      "readability_mean": 3.8631
+    },
+    {
+      "id": "elg-8e0a29af-fe0c-4e17-8805-44cd617e73a5",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.5383,
+      "readability_mean": 3.8478
+    },
+    {
+      "id": "elg-a68e39cd-5175-4cff-a1eb-8f862dfd95f4",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 22,
+      "mean": 2.595,
+      "readability_mean": 2.9823
+    },
+    {
+      "id": "elg-a71705c4-03c5-495c-b3db-4ca95fb997f2",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 19,
+      "mean": 2.9886,
+      "readability_mean": 3.619
+    },
+    {
+      "id": "elg-ba198c44-40e0-4b19-b619-dde0d1109b9a",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.0,
+      "readability_mean": 3.9131
+    },
+    {
+      "id": "elg-bc4acf43-cb6a-4fe4-9a8b-c24ab604150e",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 25,
+      "mean": 2.6632,
+      "readability_mean": 3.0255
+    },
+    {
+      "id": "elg-d2263730-e6a8-4207-81f1-8f5a822193a0",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.1048,
+      "readability_mean": 3.746
+    },
+    {
+      "id": "elg-dca91764-6002-40b4-b3d4-d1eeac42f8ba",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.25,
+      "readability_mean": 3.6622
+    },
+    {
+      "id": "elg-e2a623ca-3d8a-4800-943f-36375c8449fe",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 35,
+      "mean": 2.1766,
+      "readability_mean": 2.8433
+    },
+    {
+      "id": "elg-ec56bf6a-f586-40c5-9d85-10d1bdc47dfc",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 35,
+      "mean": 2.0507,
+      "readability_mean": 2.4872
+    },
+    {
+      "id": "elg-fcdbb9e8-f538-48f1-9ab1-d1c0a414411d",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 17,
+      "mean": 2.8497,
+      "readability_mean": 3.3179
+    },
+    {
+      "id": "elg-text_176",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.2536,
+      "readability_mean": 3.6723
+    },
+    {
+      "id": "elg-text_177",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 3.2635,
+      "readability_mean": 3.7831
+    },
+    {
+      "id": "elg-text_178",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.194,
+      "readability_mean": 3.7278
+    },
+    {
+      "id": "elg-text_179",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 20,
+      "mean": 2.8846,
+      "readability_mean": 3.3884
+    },
+    {
+      "id": "elg-text_180",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.118,
+      "readability_mean": 3.6077
+    },
+    {
+      "id": "elg-text_181",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 19,
+      "mean": 2.9622,
+      "readability_mean": 3.3872
+    },
+    {
+      "id": "elg-text_182",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 21,
+      "mean": 2.6992,
+      "readability_mean": 3.1838
+    },
+    {
+      "id": "elg-text_183",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 45,
+      "mean": 2.2017,
+      "readability_mean": 2.5882
+    },
+    {
+      "id": "elg-text_184",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.0723,
+      "readability_mean": 3.6237
+    },
+    {
+      "id": "elg-text_185",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.0285,
+      "readability_mean": 3.7588
+    },
+    {
+      "id": "elg-text_186",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 2.9322,
+      "readability_mean": 3.2756
+    },
+    {
+      "id": "elg-text_187",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.0507,
+      "readability_mean": 3.4234
+    },
+    {
+      "id": "elg-text_188",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 31,
+      "mean": 2.4749,
+      "readability_mean": 2.89
+    },
+    {
+      "id": "elg-text_189",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.6526,
+      "readability_mean": 3.8523
+    },
+    {
+      "id": "elg-text_190",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.7234,
+      "readability_mean": 3.764
+    },
+    {
+      "id": "elg-text_191",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.8242,
+      "readability_mean": 4.3974
+    },
+    {
+      "id": "elg-text_192",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.0698,
+      "readability_mean": 3.6677
+    },
+    {
+      "id": "elg-text_193",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 17,
+      "mean": 3.2912,
+      "readability_mean": 3.7867
+    },
+    {
+      "id": "elg-text_194",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.3744,
+      "readability_mean": 4.0331
+    },
+    {
+      "id": "elg-text_195",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 12,
+      "mean": 3.9723,
+      "readability_mean": 3.9886
+    },
+    {
+      "id": "elg-text_196",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.4123,
+      "readability_mean": 3.9272
+    },
+    {
+      "id": "elg-text_197",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 17,
+      "mean": 3.2158,
+      "readability_mean": 3.7204
+    },
+    {
+      "id": "elg-text_198",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.3811,
+      "readability_mean": 3.8376
+    },
+    {
+      "id": "elg-text_199",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.4028,
+      "readability_mean": 3.9336
+    },
+    {
+      "id": "elg-text_200",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.3395,
+      "readability_mean": 3.7307
+    },
+    {
+      "id": "elg-text_201",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.5493,
+      "readability_mean": 3.7856
+    },
+    {
+      "id": "elg-text_202",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.0249,
+      "readability_mean": 3.821
+    },
+    {
+      "id": "elg-text_203",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.4153,
+      "readability_mean": 3.9243
+    },
+    {
+      "id": "elg-text_204",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 3.269,
+      "readability_mean": 3.8452
+    },
+    {
+      "id": "elg-text_205",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 12,
+      "mean": 3.5812,
+      "readability_mean": 4.0813
+    },
+    {
+      "id": "elg-text_206",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 19,
+      "mean": 3.5927,
+      "readability_mean": 3.7359
+    },
+    {
+      "id": "elg-text_207",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 12,
+      "mean": 3.603,
+      "readability_mean": 4.1344
+    },
+    {
+      "id": "elg-text_208",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 12,
+      "mean": 3.6165,
+      "readability_mean": 4.1373
+    },
+    {
+      "id": "elg-text_209",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.5438,
+      "readability_mean": 4.028
+    },
+    {
+      "id": "elg-text_210",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.7173,
+      "readability_mean": 4.2417
+    },
+    {
+      "id": "elg-text_211",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 19,
+      "mean": 3.4607,
+      "readability_mean": 3.6104
+    },
+    {
+      "id": "elg-text_212",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 11,
+      "mean": 3.9097,
+      "readability_mean": 3.985
+    },
+    {
+      "id": "elg-text_213",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.3814,
+      "readability_mean": 3.7128
+    },
+    {
+      "id": "elg-text_214",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.6742,
+      "readability_mean": 4.0438
+    },
+    {
+      "id": "elg-text_215",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.5461,
+      "readability_mean": 3.9383
+    },
+    {
+      "id": "elg-text_216",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.5077,
+      "readability_mean": 3.8502
+    },
+    {
+      "id": "elg-text_217",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.3496,
+      "readability_mean": 3.7669
+    },
+    {
+      "id": "elg-text_218",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.5997,
+      "readability_mean": 4.075
+    },
+    {
+      "id": "elg-text_219",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 23,
+      "mean": 2.8551,
+      "readability_mean": 3.3549
+    },
+    {
+      "id": "elg-text_220",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.4775,
+      "readability_mean": 3.9285
+    },
+    {
+      "id": "elg-text_221",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 12,
+      "mean": 3.6897,
+      "readability_mean": 3.8922
+    },
+    {
+      "id": "elg-text_222",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.6039,
+      "readability_mean": 3.8685
+    },
+    {
+      "id": "elg-text_223",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 3.2403,
+      "readability_mean": 3.7508
+    },
+    {
+      "id": "elg-text_224",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 3.3245,
+      "readability_mean": 3.8254
+    },
+    {
+      "id": "elg-text_225",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 17,
+      "mean": 3.3292,
+      "readability_mean": 3.857
+    },
+    {
+      "id": "elg-text_226",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.3794,
+      "readability_mean": 3.8648
+    },
+    {
+      "id": "elg-text_227",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.9167,
+      "readability_mean": 4.0432
+    },
+    {
+      "id": "elg-text_228",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 3.4832,
+      "readability_mean": 3.7925
+    },
+    {
+      "id": "elg-text_229",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.1613,
+      "readability_mean": 3.915
+    },
+    {
+      "id": "elg-text_230",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 17,
+      "mean": 3.1299,
+      "readability_mean": 3.8227
+    },
+    {
+      "id": "elg-text_231",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.0744,
+      "readability_mean": 3.8551
+    },
+    {
+      "id": "elg-text_232",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.5756,
+      "readability_mean": 4.0377
+    },
+    {
+      "id": "elg-text_233",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 3.3088,
+      "readability_mean": 3.9197
+    },
+    {
+      "id": "elg-text_234",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 18,
+      "mean": 3.5692,
+      "readability_mean": 4.144
+    },
+    {
+      "id": "elg-text_235",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 17,
+      "mean": 3.5806,
+      "readability_mean": 3.9276
+    },
+    {
+      "id": "elg-text_236",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.5827,
+      "readability_mean": 4.0204
+    },
+    {
+      "id": "elg-text_237",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.6828,
+      "readability_mean": 4.2025
+    },
+    {
+      "id": "elg-text_238",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.4919,
+      "readability_mean": 4.0968
+    },
+    {
+      "id": "elg-text_239",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.3928,
+      "readability_mean": 3.9595
+    },
+    {
+      "id": "elg-text_240",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 9,
+      "mean": 3.8143,
+      "readability_mean": 4.4172
+    },
+    {
+      "id": "elg-text_241",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.6909,
+      "readability_mean": 4.3048
+    },
+    {
+      "id": "elg-text_242",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.5109,
+      "readability_mean": 3.9196
+    },
+    {
+      "id": "elg-text_243",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.4398,
+      "readability_mean": 4.1632
+    },
+    {
+      "id": "elg-text_244",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 11,
+      "mean": 3.6809,
+      "readability_mean": 4.2335
+    },
+    {
+      "id": "elg-text_245",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 13,
+      "mean": 3.5349,
+      "readability_mean": 4.0663
+    },
+    {
+      "id": "elg-text_246",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 15,
+      "mean": 3.6278,
+      "readability_mean": 3.8813
+    },
+    {
+      "id": "elg-text_247",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 11,
+      "mean": 3.8747,
+      "readability_mean": 4.0881
+    },
+    {
+      "id": "elg-text_248",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 16,
+      "mean": 3.4494,
+      "readability_mean": 3.7299
+    },
+    {
+      "id": "elg-text_249",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 17,
+      "mean": 3.4828,
+      "readability_mean": 3.9607
+    },
+    {
+      "id": "elg-text_250",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 14,
+      "mean": 3.7759,
+      "readability_mean": 3.8672
+    },
+    {
+      "id": "elg-text_251",
+      "set": "elg",
+      "level": "B2",
+      "sentences": 11,
+      "mean": 3.8208,
+      "readability_mean": 4.1192
+    },
+    {
+      "id": "elg-10f805e4-1c24-42a4-8369-b94d518418f7",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 19,
+      "mean": 2.6321,
+      "readability_mean": 3.1539
+    },
+    {
+      "id": "elg-302a7be1-ea7c-4c69-ba0c-ffa03245cc30",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 44,
+      "mean": 2.0759,
+      "readability_mean": 2.729
+    },
+    {
+      "id": "elg-41ca7f36-18de-4f09-a6a0-3bffa668822c",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 27,
+      "mean": 2.6166,
+      "readability_mean": 3.217
+    },
+    {
+      "id": "elg-44754313-1328-48ac-99a5-2ff81c93e51f",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 25,
+      "mean": 2.3049,
+      "readability_mean": 2.5968
+    },
+    {
+      "id": "elg-7e3c1d12-7f31-4484-a1e8-45b5a36f7e79",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 18,
+      "mean": 2.8745,
+      "readability_mean": 3.4381
+    },
+    {
+      "id": "elg-973fd002-c813-462d-b1e6-7c933b6fd447",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 18,
+      "mean": 2.9681,
+      "readability_mean": 3.3567
+    },
+    {
+      "id": "elg-bfae6713-49c2-4e55-a351-33c9ebd7a62d",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 14,
+      "mean": 2.9623,
+      "readability_mean": 3.8043
+    },
+    {
+      "id": "elg-e2f20393-c435-455c-ab88-9e3805f6e904",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 24,
+      "mean": 2.6357,
+      "readability_mean": 3.1719
+    },
+    {
+      "id": "elg-eb7d38c6-0f56-468a-8ee4-d97665b8500d",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 29,
+      "mean": 2.3855,
+      "readability_mean": 2.8699
+    },
+    {
+      "id": "elg-f560361d-c907-401d-94cc-91dfdee74897",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 12,
+      "mean": 3.4229,
+      "readability_mean": 4.1211
+    },
+    {
+      "id": "elg-ffbd50c8-a961-4a2f-9e68-9982ffdff95e",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 26,
+      "mean": 2.4475,
+      "readability_mean": 3.0286
+    },
+    {
+      "id": "elg-text_252",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 18,
+      "mean": 3.1984,
+      "readability_mean": 3.6785
+    },
+    {
+      "id": "elg-text_253",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 13,
+      "mean": 3.836,
+      "readability_mean": 4.0487
+    },
+    {
+      "id": "elg-text_254",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 17,
+      "mean": 3.2294,
+      "readability_mean": 3.8202
+    },
+    {
+      "id": "elg-text_255",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 14,
+      "mean": 3.7401,
+      "readability_mean": 3.9588
+    },
+    {
+      "id": "elg-text_256",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 15,
+      "mean": 3.6495,
+      "readability_mean": 3.779
+    },
+    {
+      "id": "elg-text_257",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 19,
+      "mean": 3.2083,
+      "readability_mean": 3.66
+    },
+    {
+      "id": "elg-text_258",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 13,
+      "mean": 3.9367,
+      "readability_mean": 4.0451
+    },
+    {
+      "id": "elg-text_259",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 12,
+      "mean": 3.7723,
+      "readability_mean": 3.9074
+    },
+    {
+      "id": "elg-text_260",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 12,
+      "mean": 3.8067,
+      "readability_mean": 4.2089
+    },
+    {
+      "id": "elg-text_261",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 18,
+      "mean": 3.4002,
+      "readability_mean": 3.9168
+    },
+    {
+      "id": "elg-text_262",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 21,
+      "mean": 3.3216,
+      "readability_mean": 3.788
+    },
+    {
+      "id": "elg-text_263",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 18,
+      "mean": 3.4909,
+      "readability_mean": 3.9918
+    },
+    {
+      "id": "elg-text_264",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 19,
+      "mean": 3.2107,
+      "readability_mean": 3.6694
+    },
+    {
+      "id": "elg-text_265",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 15,
+      "mean": 3.4024,
+      "readability_mean": 3.9639
+    },
+    {
+      "id": "elg-text_266",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 16,
+      "mean": 3.5284,
+      "readability_mean": 3.9187
+    },
+    {
+      "id": "elg-text_267",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 12,
+      "mean": 3.6899,
+      "readability_mean": 4.3869
+    },
+    {
+      "id": "elg-text_268",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 8,
+      "mean": 4.039,
+      "readability_mean": 4.5206
+    },
+    {
+      "id": "elg-text_269",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 9,
+      "mean": 4.1739,
+      "readability_mean": 4.4385
+    },
+    {
+      "id": "elg-text_270",
+      "set": "elg",
+      "level": "C1",
+      "sentences": 14,
+      "mean": 3.7191,
+      "readability_mean": 3.999
+    }
+  ]
+}
