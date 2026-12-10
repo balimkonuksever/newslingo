@@ -1,0 +1,26 @@
+{
+  "name": "Whole English texts levelled outside Newslingo, for comparison only",
+  "card": "ml/datasets/outside-texts.md",
+  "sets": {
+    "cambridge": {
+      "name": "Cambridge English Readability Dataset",
+      "repository": "UniversalCEFR/cambridge_exams_en",
+      "revision": "27cb64a28f823e56638a5b029f3716e438311168",
+      "path": "cambridge_exams.json",
+      "sha256": "e762c547dbf513a05c551a03479a9f521fedab41e50267638c3259b4d9b862c5",
+      "records": 331,
+      "licence": "CC BY-NC-SA 4.0",
+      "original": "https://ilexir.co.uk/datasets/index.html"
+    },
+    "elg": {
+      "name": "EDIA's English CEFR texts for the European Language Grid",
+      "repository": "UniversalCEFR/elg_cefr_en",
+      "revision": "5bcca039738fa3e611847964741234b73405718d",
+      "path": "elg-cefr-en.json",
+      "sha256": "5f748ae566c6470389681dbb1f3959dcf990b08a718e7bc81a176ed95eee2b98",
+      "records": 712,
+      "licence": "CC BY-NC 4.0",
+      "original": "https://www.edia.nl/resources/elg/downloads"
+    }
+  }
+}
