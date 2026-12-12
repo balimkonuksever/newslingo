@@ -1,0 +1,29 @@
+{
+  "name": "Licence-clean sources for separating article levels",
+  "card": "ml/datasets/level-sources.md",
+  "sources": {
+    "cefrj": {
+      "name": "CEFR-J Wordlist",
+      "version": "1.6 (2020-03-24)",
+      "url": "http://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip",
+      "page": "http://www.cefr-j.org/download.html",
+      "sha256": "c837d2c00ab8954ed8db48e79afd8ef37099570295fec36950dbf9322303a37a",
+      "member": "CEFR-J Wordlist Ver1.6.xlsx",
+      "sheet": "ALL_sep",
+      "entries": 7988,
+      "retrieved": "2026-12-12",
+      "licence": "Free for research and commercial use with a proper acknowledgement of the source; other lists may be built from it if it is cited. Copyright Tono Laboratory, Tokyo University of Foreign Studies.",
+      "citation": "The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from http://www.cefr-j.org/download.html on 12/12/2026."
+    },
+    "onestop": {
+      "name": "OneStopEnglish corpus",
+      "repository": "nishkalavallabhi/OneStopEnglishCorpus",
+      "revision": "37f8db3945cd2f3cc0caafe45674147b224349be",
+      "listing": "data/onestop-files.json",
+      "files": 567,
+      "sha256": "c3eb070b820540fbbb7aee1c7bb8ec8b3f9d50aa08331a411c8b5eca47372c57",
+      "licence": "CC BY-SA 4.0",
+      "citation": "Sowmya Vajjala and Ivana Lučić. 2018. OneStopEnglish corpus: A new corpus for automatic readability assessment and text simplification. In Proceedings of the Thirteenth Workshop on Innovative Use of NLP for Building Educational Applications, pages 297–304."
+    }
+  }
+}

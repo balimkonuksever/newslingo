@@ -1,0 +1,33 @@
+# Dataset card: licence-clean sources for separating article levels
+
+Two sources used to separate the article levels without fitting anything the app ships to non-commercial data or to anyone's level labels (`IMPLEMENTATION_PLAN.md`, C, fixed on 2026-12-12). Both allow commercial use.
+
+## Sources
+
+| Source                | What it is                                                                                                                                                                                                                                                                                                                               | Copy used                                                                                                                                                                                                          | Licence                                                                                                                                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CEFR-J Wordlist       | English headwords with a part of speech and a CEFR level from A1 to B2, compiled by Yukio Tono's laboratory at Tokyo University of Foreign Studies. It was built from English textbook corpora of China, Korea and Taiwan, divided by CEFR level, and compared with the English Vocabulary Profile, from which missing words were added. | Version 1.6 (2020-03-24), `CEFRJ_wordlist_ver1.6.zip` from <http://www.cefr-j.org/download.html>, retrieved 2026-12-12; sheet `ALL_sep`, which lists each spelling on its own row.                                 | Copyright Tono Laboratory, TUFS. Its download page says it "can be used for both research and commercial purposes with a proper acknowledgement of the source", and that other lists may be built from it if it is cited. |
+| OneStopEnglish corpus | 189 news stories from The Guardian, each rewritten by teachers of onestopenglish.com at elementary, intermediate and advanced level for adult learners: 567 texts (Vajjala and Lučić, 2018).                                                                                                                                             | `nishkalavallabhi/OneStopEnglishCorpus` on GitHub, revision `37f8db3945cd2f3cc0caafe45674147b224349be`, folder `Texts-SeparatedByReadingLevel/`, without the folder's stray second copy of the intermediate texts. | CC BY-SA 4.0, released with the permission of onestopenglish.com and The Guardian, as the paper states.                                                                                                                   |
+
+Citations:
+
+- The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from http://www.cefr-j.org/download.html on 12/12/2026.
+- Sowmya Vajjala and Ivana Lučić. 2018. OneStopEnglish corpus: A new corpus for automatic readability assessment and text simplification. In _Proceedings of the Thirteenth Workshop on Innovative Use of NLP for Building Educational Applications_, pages 297–304.
+
+Download and check: `python -I -m newslingo_ml.level_sources`. `ml/data/level-sources.json` pins the word list's file digest and the corpus's revision and one digest over all 567 files (each file's path and SHA-256, sorted), whose paths `ml/data/onestop-files.json` lists; every read checks them. The downloads, and everything made from them, stay out of git in `ml/data/raw/level-sources/`. On 2026-12-12 every downloaded corpus file also matched the content hash GitHub records for it at the pinned revision.
+
+## How they are used
+
+- The word list gives a text's vocabulary profile: the share of its running words at or below each level (`newslingo_ml.vocabulary`). 6,820 of its 7,988 rows are single-word headwords; phrases ("according to") and hyphenated headwords cannot match one running word and are left out. A word's level is the lowest level of any headword it could belong to, whatever its part of speech, with regular endings undone by rule and irregular forms looked up in `ml/data/irregular-forms.json`, a table written for this project. Numbers are left out, and so are names: a capitalised word that matches no headword and never appears in lower case in the same text. A word that matches no headword counts as above B2. Octanove Labs' C1/C2 list is not used.
+- The corpus's levels say only which version of a story is harder, so it measures how well a reading separates levels; no CEFR level is given to it. Preparation follows the exam texts' rule of 2026-12-10: every non-empty line is a paragraph, except a line of at most eight words without closing punctuation, which is a heading (291 lines, including the word "Intermediate" that opens each intermediate text). The byte order mark and the PDF ligatures "ﬁ" and "ﬂ" are undone. `scripts/outside-texts.ts ml/data/raw/level-sources/onestop` splits the paragraphs into sentences as the app does: 19,892 sentences.
+
+## Contents
+
+- Word list: A1 1,166, A2 1,411, B1 2,445 and B2 2,779 entries on its `ALL` sheet, 7,801 in all; `ALL_sep` splits variant spellings into 7,988 rows.
+- Corpus: 189 texts at each level. Median length in words: elementary 545, intermediate 691, advanced 820.
+
+## Limitations
+
+- The word list reaches only B2, and its levels come from Asian school textbooks and the English Vocabulary Profile, not from readers of news.
+- Looking words up without a part-of-speech tagger gives some words a lower level than their sense in the text ("saw" the tool is read as "see"), and undoing endings by rule can find a wrong headword ("seed" as "see").
+- The corpus's three levels have no CEFR mapping, and its advanced texts are close to the Guardian originals. Its texts are rewritten news, so they never enter git and the reports hold only scores.

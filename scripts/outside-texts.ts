@@ -1,13 +1,16 @@
-// Splits the outside texts of milestone C's comparison, fixed in
-// IMPLEMENTATION_PLAN.md on 2026-12-10, into sentences exactly as the app
-// splits them (splitSentences, built on sentenceSpanAt). Reads
-// ml/data/raw/outside-texts/prepared.json, written by
-// `python -I -m newslingo_ml.outside_texts`, and writes split.json beside it.
-// Both files stay out of git: the texts are licensed for non-commercial use.
+// Splits texts prepared outside the app for milestone C into sentences
+// exactly as the app splits them (splitSentences, built on sentenceSpanAt).
+// Reads prepared.json in the folder given, by default
+// ml/data/raw/outside-texts/ (written by `python -I -m newslingo_ml.outside_texts`,
+// the comparison fixed in IMPLEMENTATION_PLAN.md on 2026-12-10), and writes
+// split.json beside it. ml/data/raw/level-sources/onestop/ holds the
+// OneStopEnglish texts (`python -I -m newslingo_ml.level_sources`). Both
+// files stay out of git, as all raw data does.
 //
-//   tsx scripts/outside-texts.ts
+//   tsx scripts/outside-texts.ts [folder]
 import { readFileSync, writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { relative, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { splitSentences } from "./article-set";
 
@@ -23,7 +26,10 @@ type Prepared = {
   texts: PreparedText[];
 };
 
-const DIRECTORY = new URL("../ml/data/raw/outside-texts/", import.meta.url);
+const DEFAULT_DIRECTORY = new URL(
+  "../ml/data/raw/outside-texts/",
+  import.meta.url,
+);
 
 export function splitTexts(texts: readonly PreparedText[]) {
   return texts.map((text) => ({
@@ -38,8 +44,11 @@ export function splitTexts(texts: readonly PreparedText[]) {
 }
 
 function main() {
+  const directory = process.argv[2]
+    ? pathToFileURL(`${resolve(process.argv[2])}/`)
+    : DEFAULT_DIRECTORY;
   const prepared = JSON.parse(
-    readFileSync(new URL("prepared.json", DIRECTORY), "utf8"),
+    readFileSync(new URL("prepared.json", directory), "utf8"),
   ) as Prepared;
   const texts = splitTexts(prepared.texts);
   const sentences = texts.reduce(
@@ -52,12 +61,10 @@ function main() {
     0,
   );
 
-  writeFileSync(
-    new URL("split.json", DIRECTORY),
-    `${JSON.stringify({ sets: prepared.sets, texts })}\n`,
-  );
+  const target = new URL("split.json", directory);
+  writeFileSync(target, `${JSON.stringify({ sets: prepared.sets, texts })}\n`);
   console.log(
-    `${texts.length} texts, ${sentences} sentences: ml/data/raw/outside-texts/split.json`,
+    `${texts.length} texts, ${sentences} sentences: ${relative(process.cwd(), fileURLToPath(target))}`,
   );
 }
 
