@@ -18,14 +18,15 @@ type ArticleWords = {
   senseChoices?: SenseChoices[string];
 };
 
-export type NewWord = { sense: EditorialSense; word: string; sentence: string };
+/** A sentence with its new words in bold, and the entry of each. */
+export type NewWords = { sentence: string; senses: EditorialSense[] };
 
 /** Each entry the article uses and no article in `earlier` does, once. */
 export function newWords(
   article: ArticleWords,
   earlier: readonly ArticleWords[],
   dictionary: readonly EditorialSense[],
-): NewWord[] {
+): NewWords[] {
   const resolve = (articles: readonly ArticleWords[]) =>
     resolveEditorialSenses(
       articles,
@@ -36,23 +37,40 @@ export function newWords(
       { requireEveryEntryUsed: false },
     );
   const known = new Set(resolve(earlier).map(({ sense }) => sense));
-  const found: NewWord[] = [];
+  const sentences = new Map<
+    string,
+    { text: string; from: number; senses: EditorialSense[] }
+  >();
 
   for (const { paragraphOrder, start, end, sense } of resolve([article])) {
     if (!known.has(sense)) {
       const { english } = article.paragraphs[paragraphOrder - 1]!;
       const span = sentenceSpanAt(english, start)!;
+      const key = `${paragraphOrder}:${span.start}`;
+      const found = sentences.get(key) ?? {
+        text: "",
+        from: span.start,
+        senses: [],
+      };
 
       known.add(sense);
-      found.push({
-        sense,
-        word: english.slice(start, end),
-        sentence: `${english.slice(span.start, start)}**${english.slice(start, end)}**${english.slice(end, span.end)}`,
+      sentences.set(key, {
+        text: `${found.text}${english.slice(found.from, start)}**${english.slice(start, end)}**`,
+        from: end,
+        senses: [...found.senses, sense],
       });
     }
   }
 
-  return found;
+  return [...sentences].map(([key, { text, from, senses }]) => {
+    const [paragraph, at] = key.split(":").map(Number) as [number, number];
+    const { english } = article.paragraphs[paragraph - 1]!;
+
+    return {
+      sentence: text + english.slice(from, sentenceSpanAt(english, at)!.end),
+      senses,
+    };
+  });
 }
 
 const day = new Intl.DateTimeFormat("en-GB", {
@@ -82,15 +100,32 @@ export function factLines({ numbers, names, copied, turkish }: FactCheck) {
   ];
 }
 
-function articleSection({
-  article,
-  facts,
-  words,
-}: {
+type Section = {
   article: WrittenNews;
   facts: FactCheck;
-  words: readonly NewWord[];
-}) {
+  words: readonly NewWords[];
+};
+
+function wordsSection(words: Section["words"], withList: boolean) {
+  const count = words.reduce((total, { senses }) => total + senses.length, 0);
+
+  return withList
+    ? details(
+        `New dictionary words (${count})`,
+        words.flatMap(({ sentence, senses }) => [
+          sentence,
+          "",
+          ...senses.map(({ lemma, pos, tr }) => `- ${lemma} (${pos}): ${tr}`),
+          "",
+        ]),
+      )
+    : `**New dictionary words:** ${count}, in the files under \`prisma/editorial/dictionary/\`. Their list does not fit here.`;
+}
+
+function articleSection(
+  { article, facts, words }: Section,
+  withWordList: boolean,
+) {
   const category = REFERENCE_CATEGORIES.find(
     ({ slug }) => slug === article.categorySlug,
   )!.name;
@@ -108,24 +143,23 @@ function articleSection({
       ({ english, turkish }) => `${english}\n\n> ${turkish}`,
     ),
     `**Key words:** ${keyWords}`,
-    details(
-      `New dictionary words (${words.length})`,
-      words.map(
-        ({ sense, sentence }) =>
-          `- **${sense.lemma}** (${sense.pos}): ${sense.tr}. ${sentence}`,
-      ),
-    ),
+    wordsSection(words, withWordList),
     details("Automatic checks against the story", factLines(facts)),
   ].join("\n\n");
 }
 
-export function pullRequestBody(
-  sections: ReadonlyArray<Parameters<typeof articleSection>[0]>,
-) {
-  const many = sections.length > 1;
+/** GitHub refuses a longer description. */
+export const MAX_BODY_LENGTH = 65_536;
 
-  return [
-    `**Merging this puts ${many ? `these ${sections.length} articles` : "this article"} on the site within a few minutes.** To turn ${many ? "them" : "it"} down, close it: the daily news does not use a story from a closed pull request again.`,
-    ...sections.map(articleSection),
-  ].join("\n\n");
+/** The description, without the lists of new words if it would be too long. */
+export function pullRequestBody(sections: readonly Section[]): string {
+  const many = sections.length > 1;
+  const body = (withWordList: boolean) =>
+    [
+      `**Merging this puts ${many ? `these ${sections.length} articles` : "this article"} on the site within a few minutes.** To turn ${many ? "them" : "it"} down, close it: the daily news does not use a story from a closed pull request again.`,
+      ...sections.map((section) => articleSection(section, withWordList)),
+    ].join("\n\n");
+  const full = body(true);
+
+  return full.length <= MAX_BODY_LENGTH ? full : body(false);
 }
