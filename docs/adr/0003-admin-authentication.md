@@ -46,6 +46,8 @@ On 2026-10-24 the first M5 slice pinned Better Auth 1.7.12, the latest stable re
 
 When Better Auth starts, it also compares the generated Prisma client with the tables it expects, and refuses to run if a table or column is missing. The decision stands.
 
+On 2026-12-27 the pin moved to 1.7.32 for a security fix (decision log), and the same tests confirmed it.
+
 ## References
 
 - `IMPLEMENTATION_PLAN.md` M0, M5, §15 (security plan) and §19 (decision log)

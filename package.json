@@ -47,7 +47,7 @@
     "@anthropic-ai/sdk": "^0.128.0",
     "@prisma/adapter-pg": "7.10.0",
     "@prisma/client": "7.10.0",
-    "better-auth": "1.7.12",
+    "better-auth": "1.7.32",
     "next": "16.4.6",
     "pg": "8.23.0",
     "react": "19.2.8",
@@ -70,14 +70,14 @@
     "@vitejs/plugin-react": "^6.1.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
-    "jsdom": "^29.0.0",
+    "jsdom": "^29.1.1",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "prisma": "7.10.0",
     "tailwindcss": "^4",
     "tsx": "4.23.13",
     "typescript": "^5",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "packageManager": "pnpm@11.19.0"
 }
