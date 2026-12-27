@@ -1,6 +1,6 @@
 # Source approval record: GOV.UK news
 
-- Status: Accepted on 2026-10-27, for stories picked by hand
+- Status: Accepted on 2026-10-27, for stories picked by hand; since 2026-12-27 a scheduled Claude Code session picks one a day (`docs/editorial/daily-news.md`)
 - Reviewed: 2026-10-26, by Claude, from the licence, GOV.UK's API documentation and the live API
 - Decision: ADR-004
 
@@ -25,7 +25,7 @@ The plan requires this record before a source is used (§14.1). Rows marked _add
 
 ## How stories are picked
 
-- **Finding stories:** `GET https://www.gov.uk/api/search.json`, filtered to the `content_store_document_type` values `news_story` and `press_release`, newest first (`order=-public_timestamp`). Speeches, statements, consultations and other document types are not used. In a writing session Claude proposes a few recent stories for a category that the sensitive-news policy allows.
+- **Finding stories:** `GET https://www.gov.uk/api/search.json`, filtered to the `content_store_document_type` values `news_story` and `press_release`, newest first (`order=-public_timestamp`). Speeches, statements, consultations and other document types are not used. In a writing session Claude proposes a few recent stories for a category that the sensitive-news policy allows. `pnpm news stories` makes this request for the daily news, and `pnpm news story` the next one.
 - **Reading one:** `GET https://www.gov.uk/api/content/<path>` returns the body as HTML, `first_published_at`, `public_updated_at`, `withdrawn_notice`, the lead departments (`details.emphasised_organisations`), and all departments and topics (`links.organisations`, `links.taxons`).
 - **Source fields:** the page's address, `https://www.gov.uk` followed by its `base_path`, is the article's source URL, so each story is adapted at most once. The source name is the lead department's name, such as “Department of Health and Social Care”, and the attribution adds “GOV.UK” and the licence statement. The source's publication time is `first_published_at`.
 - **Political pages:** GOV.UK marks pages tied to the current government's policies with `details.political`. That covered 35 of 50 items in the week to 2026-10-25, so it says little on its own; every adaptation attributes the government's claims to it instead.
@@ -47,7 +47,7 @@ Measured with the Search API on 2026-10-26 for the week of 19–25 October 2026 
 
 ## Open points
 
-- The reviewer checks that the original page states no exception to the licence (the reviewer checklist in `docs/editorial/sensitive-news.md`), since a page can say so in free text.
+- Claude checks that the original page states no exception to the licence when it picks a story, since a page can say so in free text.
 - If M6 resumes, it confirms the withdrawal notice's format on a real withdrawn page, since none appeared in the searches made for this record.
 
 ## Sources

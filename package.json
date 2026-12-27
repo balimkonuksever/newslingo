@@ -40,6 +40,7 @@
     "admin:create": "tsx --conditions=react-server scripts/admin-account.ts create",
     "admin:reset": "tsx --conditions=react-server scripts/admin-account.ts reset",
     "articles:import": "tsx scripts/import-articles.ts",
+    "news": "tsx scripts/daily-news.ts",
     "site:build": "tsx scripts/build-site.ts",
     "site:serve": "tsx scripts/serve-site.ts"
   },

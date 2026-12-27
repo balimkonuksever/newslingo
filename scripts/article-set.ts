@@ -1,9 +1,9 @@
 // Builds the article-level evaluation sets of milestone C from the texts
 // written for them in ml/data/article-set/<version>-texts.json, set v1 with
-// the published written articles too. Each paragraph is split into sentences
-// exactly as the app splits them (sentenceSpanAt in src/lib/text/segment.ts),
-// and each new text's English length is checked against TARGET_WORDS for its
-// intended level.
+// the six written articles of October 2026 too. Each paragraph is split into
+// sentences exactly as the app splits them (sentenceSpanAt in
+// src/lib/text/segment.ts), and each new text's English length is checked
+// against TARGET_WORDS for its intended level.
 //
 // Writes ml/data/article-set/<version>.json, which the evaluation reads, and
 // <version>-labelling.json, which the labelling page shows: every text once in
@@ -23,19 +23,31 @@ import type { Difficulty } from "../src/generated/prisma/enums";
 import { countWords } from "../src/lib/reading-time";
 import { sentenceSpanAt } from "../src/lib/text/segment";
 
-/** Each set's labelling protocol, fixed in IMPLEMENTATION_PLAN.md (C) before its texts were written. */
+/**
+ * Each set's labelling protocol, fixed in IMPLEMENTATION_PLAN.md (C) before its
+ * texts were written. `published` names the written articles a set holds, in
+ * the order it was built with: the set is labelled, so articles published
+ * later never join it.
+ */
 export const SETS = {
   v1: {
     seed: 20261129,
     repeats: 6,
-    withPublished: true,
+    published: [
+      "aldi-and-lidl-must-follow-the-same-rules-as-big-supermarkets",
+      "how-subtitles-work",
+      "how-perfume-is-made",
+      "uk-mission-to-clean-up-rubbish-in-space",
+      "the-chancellors-plan-for-ai",
+      "uk-calls-for-a-reset-of-the-global-financial-system",
+    ],
     protocol: "article-labels-v1",
     note: "Every text once in a seeded order, then six again. Intended levels are left out on purpose.",
   },
   v2: {
     seed: 20261130,
     repeats: 5,
-    withPublished: false,
+    published: [],
     protocol: "article-labels-v2",
     note: "Every text once in a seeded order, then five again. Intended levels are left out on purpose.",
     instruction:
@@ -192,7 +204,15 @@ export function buildSet(version: SetVersion = "v1") {
     }
   }
 
-  for (const article of settings.withPublished ? WRITTEN_ARTICLES : []) {
+  for (const slug of settings.published) {
+    const article = WRITTEN_ARTICLES.find(
+      (candidate) => candidate.slug === slug,
+    );
+
+    if (!article) {
+      problems.push(`No written article has the slug "${slug}"`);
+      continue;
+    }
     texts.push(
       setText(
         `published-${article.slug}`,

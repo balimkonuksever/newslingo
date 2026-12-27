@@ -138,6 +138,21 @@ publishedOnSite: new Date("2026-10-31"),
 
 The import publishes a marked article with that day, after the checks an admin's publish runs, and records no moderation event: the merged pull request that added the mark is the record. The mark must be a whole day, no earlier than the article's date. To publish a draft after reviewing it in the admin preview, add the mark to its file and import again.
 
+## Daily news
+
+Since 2026-12-27 a scheduled Claude Code session writes one article a day from a GOV.UK story and opens a pull request with it. Merging the pull request puts the article on the site. The steps it follows, and the rule for publishing, are in [`docs/editorial/daily-news.md`](docs/editorial/daily-news.md); its tools are in `scripts/daily-news.ts`:
+
+| Command                             | What it does                                                                                          |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `pnpm news stories [--days 7]`      | Lists recent GOV.UK stories the site may use, and the level each category needs next.                 |
+| `pnpm news story <address>`         | Shows one story's text and source fields.                                                             |
+| `pnpm news words <slug>`            | Lists an article's words without an entry, those with a meaning to choose, and the entries it uses.   |
+| `pnpm news add-words <slug> <file>` | Adds dictionary entries from a JSON file, keeping the meanings earlier articles have.                 |
+| `pnpm news check <slug>`            | Compares an article with its story: figures, names, copied wording, and figures in the Turkish.       |
+| `pnpm news review <slug>…`          | Prints the pull request's description: both languages, the source, the key words and the new entries. |
+
+`stories`, `story`, `check` and `review` read GOV.UK, which needs no key. `stories` also asks `gh` which stories were turned down.
+
 ## Static site
 
 The live site is a static site on GitHub Pages, at `https://<owner>.github.io/newslingo/`, rebuilt from the repository on every push to `main` (`IMPLEMENTATION_PLAN.md` M9). It has the public pages only: the homepage, whose filters run in the browser, the category and expression pages, every published article and a word file for each, `/words/<slug>.json`, which word lookups read, and the search page, `/search`, which searches every story's title, summary, category, source, and English and Turkish text in the browser, over an index built with the site, `/search-index.json`. The admin, sign-in and `POST /api/dictionary` stay on your computer: their route files are named `*.local.tsx` or `*.local.ts`, which the site build leaves out, and `*.site.ts` files exist only in it.

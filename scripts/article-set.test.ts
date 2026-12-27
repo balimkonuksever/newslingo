@@ -67,12 +67,14 @@ describe.each(Object.keys(SETS) as SetVersion[])(
       }
     });
 
-    it("includes the published articles only in set v1", () => {
+    it("holds the published articles it was built with and no later one", () => {
       const published = evaluationSet.texts.filter(
         (text) => text.source === "published article",
       );
 
-      expect(published.length > 0).toBe(SETS[version].withPublished);
+      expect(published.map((text) => text.id)).toEqual(
+        SETS[version].published.map((slug) => `published-${slug}`),
+      );
     });
   },
 );
