@@ -1,7 +1,7 @@
 # ADR-004: News source
 
 - Status: Accepted, chosen by the user on 2026-10-27
-- Date: 2026-10-26, proposed; 2026-10-27, accepted with stories picked by hand
+- Date: 2026-10-26, proposed; 2026-10-27, accepted with stories picked by hand; 2026-12-27, one story a day picked and adapted by a scheduled Claude Code session (`docs/editorial/daily-news.md`), still reviewed by the user
 - Owners: Newslingo engineering
 
 ## Context

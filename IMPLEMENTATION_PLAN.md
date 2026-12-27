@@ -17,7 +17,7 @@ The plan intentionally separates two outcomes:
 
 This separation prevents the content pipeline from hiding usability or data-model problems in the core reader.
 
-Until 2026-10-27 the Launch MVP also included licensed news ingestion, automated AI adaptation and scheduled operation (M6–M8). They are on hold: Newslingo is a small, non-commercial project with no budget for a lawyer, a paid news API or paid model calls, so articles are written by hand instead (decision log, 2026-10-27). On 2026-11-04 the user brought automated adaptation back in a smaller form: M7 now drafts an article from a GOV.UK story the user picks, through Claude Code on the user's existing plan, so it still needs no paid API call. Milestone C adds the CEFR difficulty classifier that checks each article's level independently. M6 and M8 stay on hold (decision log, 2026-11-04).
+Until 2026-10-27 the Launch MVP also included licensed news ingestion, automated AI adaptation and scheduled operation (M6–M8). They are on hold: Newslingo is a small, non-commercial project with no budget for a lawyer, a paid news API or paid model calls, so articles are written by hand instead (decision log, 2026-10-27). On 2026-11-04 the user brought automated adaptation back in a smaller form: M7 now drafts an article from a GOV.UK story the user picks, through Claude Code on the user's existing plan, so it still needs no paid API call. Milestone C adds the CEFR difficulty classifier that checks each article's level independently. M6 and M8 stay on hold (decision log, 2026-11-04). On 2026-12-27 the user asked for news on the site every day, from GOV.UK only: a scheduled Claude Code session now writes one article a day for the user's approval (milestone W, `docs/editorial/daily-news.md`), in place of the M7 command, which was never built.
 
 Since 2026-10-31 the public site is planned as a static site on GitHub Pages, rebuilt from the repository on every merge to `main`, with no server or database in production. The admin runs only on the user's computer (decision log, 2026-10-31).
 
@@ -125,7 +125,7 @@ These are the working defaults. Items marked **Open** must be resolved before th
 | Public article route | `/article/[slug]` | Accepted | Resolves the specification's `/article` versus `/news` inconsistency. |
 | Article difficulty | One CEFR level per article in V1 | Accepted | Lower generation cost and simpler storage. |
 | Publication | Imported and generated content enters `DRAFT` | Accepted | Prevents unsafe automatic publishing. |
-| Article writing | Claude writes articles in Claude Code sessions, and the user reviews them (milestone W). Since 2026-11-04 a command can also draft a news article from a GOV.UK story the user picks (M7), reviewed the same way | Accepted | No paid API, licence or legal review; the same method as the editorial dictionary. Decided on 2026-10-27; drafting added on 2026-11-04. |
+| Article writing | Claude writes articles in Claude Code sessions, and the user reviews them (milestone W). Since 2026-12-27 a scheduled session writes one news article a day from a GOV.UK story it picks, and the user approves it by merging its pull request (`docs/editorial/daily-news.md`) | Accepted | No paid API, licence or legal review; the same method as the editorial dictionary. Decided on 2026-10-27; daily since 2026-12-27, in place of the drafting command planned on 2026-11-04 (M7). |
 | Article kinds | News, adapted from one source, and explainers, written from general knowledge with references | Accepted | Explainers cover what free news sources cannot. Decided on 2026-10-27. |
 | Launch moderation | Human approval required | Accepted | Reduces factual, translation, and copyright risk. Since 2026-10-31 the approval is a publication mark in the article's file, merged to `main`. |
 | Seed data | PostgreSQL seed data, not a parallel mock-data path | Accepted | Ensures the first release exercises real queries and relationships. |
@@ -136,7 +136,7 @@ These are the working defaults. Items marked **Open** must be resolved before th
 | Search at launch | In the browser, over an index built with the site | Accepted | Search is in the product MVP. Since 2026-10-31 the static site has no database to search; PostgreSQL full-text search waits until the site has a server. |
 | Prisma workflow | Prisma ORM 7.10.0 with `prisma-client`, `prisma.config.ts`, and the PostgreSQL driver adapter | Accepted | ADR-001 pins the stable M2 generator, runtime, migration, and seeding workflow. |
 | News source | GOV.UK news under the Open Government Licence v3.0, picked by hand (ADR-004) | Accepted | Explicit commercial and adaptation rights with no key, contract or fee. Decided on 2026-10-27. |
-| AI provider/model | Anthropic Claude: through the official SDK, `claude-opus-5` by default, for the dictionary; through Claude Code run headless (`claude -p`) on the user's plan for M7 drafting, behind a provider interface | Provider accepted | Structured outputs are supported on both routes (`--json-schema` in Claude Code). Drafting through Claude Code needs no API key or bill (2026-11-04). The model for each task is chosen by measured comparison (ML roadmap item 3) before M7's exit gate. |
+| AI provider/model | Anthropic Claude: through the official SDK, `claude-opus-5` by default, for the dictionary; through Claude Code on the user's plan for articles, in writing sessions and the scheduled daily one (2026-12-27); for M7, if it returns, through Claude Code run headless (`claude -p`), behind a provider interface | Provider accepted | Structured outputs are supported on both routes (`--json-schema` in Claude Code). Drafting through Claude Code needs no API key or bill (2026-11-04). The model for each task is chosen by measured comparison (ML roadmap item 3) before M7's exit gate. |
 | Dictionary fallback | Contextual Claude lookup, cache-first | Accepted; off on the static site | Word plus sentence gives the contextual Turkish sense; results are cached in `VocabularyEntry`. Since 2026-10-31 the static site has no server to call it from, and every word of a written article has an editorial entry. |
 | Admin authentication | Better Auth: an email, a password and an authenticator-app code (ADR-003) | Accepted | Decided on 2026-10-14; no third-party service or host dependency. Since 2026-10-31 the admin runs only on the user's computer. |
 | Hosting | GitHub Pages: a static site built by a GitHub Actions workflow on every push to `main`, at `https://balimkonuksever.github.io/newslingo/`. No server or database in production | Accepted | Chosen by the user on 2026-10-31. Free, nothing online to secure or back up, and the articles already live in the repository. GitHub Free offers Pages only for public repositories. Since 2026-11-08 the repository is public, its history rewritten to GitHub's no-reply address (decision log). |
@@ -170,10 +170,11 @@ Version numbers for framework and database dependencies will be verified for com
 | Articles written in Claude Code sessions (W) | | ✓ | |
 | Explainers with references | | ✓ | |
 | Adapted GOV.UK news, picked by hand | | ✓ | |
+| One GOV.UK article a day from a scheduled Claude Code session, approved by the user (W) | | ✓ | |
 | Idempotent article import | | ✓ | |
 | Static site on GitHub Pages | | ✓ | |
 | CEFR difficulty classifier, the independent level check (C) | | ✓ | |
-| Automated drafting of a hand-picked GOV.UK story, rewritten and translated (M7) | | ✓ | |
+| Drafting command with structured output and generation records (M7, on hold) | | | ✓ |
 | Licensed news ingestion (M6, on hold) | | | ✓ |
 | Scheduled processing (M8, on hold) | | | ✓ |
 | SEO, accessibility, security hardening | Baseline | ✓ | |
@@ -709,6 +710,8 @@ newslingo/
 ├── scripts/
 │   ├── admin-account.ts          # create an admin, or reset one's sign-in
 │   ├── import-articles.ts        # validate written articles, write them as drafts (W)
+│   ├── daily-news.ts             # find a GOV.UK story, add its words, check the article (W)
+│   ├── daily-news/               # what daily-news.ts is made of, with unit tests
 │   ├── reset-test-database.ts    # empty the test database, reload demo data
 │   └── with-test-database.ts     # guarded runner for test-database commands
 ├── src/
@@ -930,11 +933,14 @@ db:studio
 admin:create
 admin:reset
 articles:import
+news
 site:build
 site:serve
 ```
 
 `articles:import` (W) validates the written articles in `prisma/editorial/` and writes new or changed ones as drafts, or as published articles when their files have the publication mark. It refuses the whole batch if any file is invalid, never changes an article that is not a draft, and, like the admin commands, waits for a typed confirmation before writing to a database that is not on this machine.
+
+`news` (W) holds the tools of the daily news: `stories`, `story`, `words`, `add-words`, `check` and `review` (`docs/editorial/daily-news.md`). Only `add-words` writes, to the editorial dictionary and earlier articles' sense choices.
 
 `site:build` (M9) builds the static site the way the GitHub Pages workflow does: against a database holding only reference data and the written articles, with the admin and the dictionary endpoint left out. `site:serve` serves the result under `/newslingo` as GitHub Pages does.
 
@@ -1481,6 +1487,8 @@ Publish articles that Claude writes in Claude Code sessions and the user reviews
 4. The import command validates the batch and writes it as drafts.
 5. The user reviews each draft in the local admin preview, above all its facts and Turkish, and approves or rejects it. Since 2026-10-31 an approved article's file is marked published, and the article goes live when that change is merged to `main` and the site rebuilds. As in M4, the new dictionary entries are reviewed from a sheet in `docs/reviews/`: `scripts/sample-dictionary-review.ts --written=<slug>` lists the article's key words and every entry that no demo article and no written article listed before it uses.
 
+**Daily news, since 2026-12-27.** A scheduled Claude Code session does this for one GOV.UK story a day, by the steps in `docs/editorial/daily-news.md`. It picks the story itself, and the user reviews the article in its pull request instead of the admin preview: both languages, the source, the key words and every new dictionary entry are in the description, so these articles have no sheet in `docs/reviews/`. Merging the pull request publishes the article.
+
 ### Work items — data
 
 - [x] Add an article kind: `NEWS`, adapted from one source as today, or `EXPLAINER`, written from general knowledge. Existing articles become `NEWS`.
@@ -1506,6 +1514,14 @@ The data items and the publication check were built on 2026-10-27 (§8.7), and t
 - [x] Never let the import change an article that is not a draft. Correcting a published article in a local database goes archive, restore to draft, import, each step audited by M5; the import publishes it again if its file has the publication mark. A changed file for a published or archived article refuses the whole batch, and the draft update is guarded by its status in case an admin publishes meanwhile.
 - [x] Like the admin command, show the target database and wait for a typed confirmation before writing to a database that is not on this machine.
 - [x] Mark publication in the article file (2026-10-31). An approved article's file records the day it was published, and the import publishes it, through the same publication checks as the admin, instead of writing it as a draft. A file without the mark stays a draft. A correction to a published article is a reviewed change to its file, which the next site build shows. The merged pull request is the record of a publication on the live site. Done on 2026-10-31: the mark is `publishedOnSite`, a whole day no earlier than the article's date, which becomes the article's `publishedOnSiteAt`. The import also refuses a marked article whose category is switched off, the one publication check that needs the database. It records no moderation event, which needs an admin, so the local database's history shows only what an admin did. It never takes an article off the site: removing the mark from a published article is refused, and the admin archives it in the local database. The pilot's two articles were marked the same day.
+
+### Work items — daily news
+
+- [x] Write the steps a scheduled session follows, with the approval rule in one place. Done on 2026-12-27 in `docs/editorial/daily-news.md`: one article a day, at most three waiting for approval, in one pull request.
+- [x] Build the tools the steps use, `pnpm news` (`scripts/daily-news.ts`). They find recent stories without the ones the policy skips, already used or turned down, say which level each category needs next, list an article's missing and ambiguous words, add entries while earlier articles keep their meanings, compare an article with its story, and print the pull request's description. Built on 2026-12-27.
+- [x] Schedule the session. Done on 2026-12-27: a scheduled task in the Claude desktop app, every day at 9:00 in the user's time zone. It runs only while the app is open and the computer is awake; a missed run starts when the app next opens.
+- [x] Keep the labelled evaluation set apart from the articles. `scripts/article-set.ts` built set v1 from every written article, so the first new one would have changed the labelled set and failed its test. It now names the six articles the set was built with (2026-12-27).
+- [ ] Publish the first article from a scheduled run.
 
 ### Work items — editorial rules
 
@@ -1616,7 +1632,7 @@ The classifier's sentence-level results on the test split and its article-level 
 
 ## M6 — Licensed news ingestion
 
-**On hold since 2026-10-27.** Articles are written by hand instead (milestone W). GOV.UK, the source chosen for M6 (ADR-004), is used through stories picked by hand. This section stays as the plan for automated ingestion if it returns.
+**On hold since 2026-10-27.** Articles are written by hand instead (milestone W). GOV.UK, the source chosen for M6 (ADR-004), is used through stories picked by hand and, since 2026-12-27, by the scheduled daily session, which reads GOV.UK's search and stores no raw candidates. This section stays as the plan for automated ingestion if it returns.
 
 ### Goal
 
@@ -1695,6 +1711,8 @@ An authorized manual run imports unique, attributable, categorized candidates wi
 ---
 
 ## M7 — AI educational transformation
+
+**On hold again since 2026-12-27,** before any of it was built. The daily news in milestone W does its job more simply: a scheduled Claude Code session picks the story, writes the article file with the tools of `pnpm news`, and the pull request is the record of the article. This section stays as the plan for a drafting command with structured output and generation records.
 
 **Resumed on 2026-11-04, in a smaller form.** It was on hold from 2026-10-27 because it would have needed paid API calls and M6's ingestion. Now a command drafts a news article from a GOV.UK story the user picks, through Claude Code run headless on the user's plan, and writes an article file that milestone W's import and review take from there. M6 stays on hold.
 
@@ -1806,7 +1824,7 @@ A raw candidate can become a valid draft and then a human-approved public articl
 
 ## M8 — Scheduled pipeline and operations
 
-**On hold since 2026-10-27,** with M6 and M7: there is no pipeline to schedule.
+**On hold since 2026-10-27,** with M6 and M7: there is no pipeline to schedule. The daily news in milestone W is scheduled without it since 2026-12-27, as a task in the Claude desktop app with its own limits: one article a day, and at most three waiting for approval.
 
 ### Goal
 
@@ -2383,6 +2401,7 @@ Since 2026-10-27 articles cost no model calls: Claude writes them in Claude Code
 | Provider or AI outage breaks browsing | Medium | High | Async separation, timeouts, failure states, existing-content continuity. | Does not block browsing; alerts operations. On hold with M6–M8. |
 | AI costs grow unexpectedly | Low | High | Written articles cost no model calls; for M7–M8 if resumed: pre-filtering, quotas, caps, caching, usage logs, kill switch. | Stops generation at limit. |
 | Writing and reviewing articles takes longer than expected | High | Medium | Batches of about one article per category, each with a time estimate first; a smaller launch inventory with the user's approval. | Slows launch; does not block it. |
+| The daily news stops without anyone noticing: the computer is off, or articles wait for approval | Medium | Low | A missed run starts when the app next opens; each run ends by asking for approval and reminds the user of waiting articles. | Slows the site; does not block it. |
 | Readers find the articles dry or narrow | Medium | Medium | Topics chosen with the site's main reader within the six categories kept on 2026-10-27; explainers mixed with news. | Prompts a change of topics or categories. |
 | Context cache returns the wrong word sense | Medium | Medium | Sentence hash, provider/schema version, contextual validation. | Requires cache invalidation/fix. |
 | Expression matching corrupts text or overlaps words | Medium | High | Longest-match algorithm, exact reconstruction fixtures, occurrence offsets. | Blocks M4 exit. |
@@ -2486,24 +2505,26 @@ Since 2026-10-27 articles cost no model calls: Claude writes them in Claude Code
 | 2026-12-10 | Score the CEFR classifier's article levels on texts levelled outside the project: the Cambridge English Readability Dataset's 331 exam passages, each at its exam's level, as the main set, and the rest of EDIA's English CEFR set for the European Language Grid as a second one, both from UniversalCEFR's copies at pinned revisions. Asked for by the user, who found 2 exact matches in 5 on their own labels too low. | One labeller's levels moved by most of a level between two sessions, so they cannot say alone how good the classifier is; exam levels are set by examiners and do not drift. Both sets are non-commercial (CC BY-NC-SA 4.0 and CC BY-NC 4.0), so they are used for comparison only, as the Cambridge set already was on 2026-09-25: the texts stay out of git, and nothing the app ships is fit to them without the user's decision. |
 | 2026-12-12 | Fit nothing the app ships to non-commercial data, the exam passages included, and separate the article levels better from licence-clean sources instead: the CEFR-J Wordlist and the OneStopEnglish corpus (milestone C). | The user wants no licensing questions, though the app is free and likely to stay so, so lines fit to the Cambridge passages are out. Lines alone would not be enough anyway: even lines fit on half of the passages gave the exam's level on only about half of the rest, because the levels' scores overlap. Signals that see a whole text, its vocabulary and its harder sentences, can separate them, and both sources allow commercial use. |
 | 2026-12-12 | Leave the article level to the classifier: the CEFR-J words reading, fixed from licence-clean data before its one test, is not adopted, since on the Cambridge passages it gave the exam's level on 5.2%, below both the app's lines (19.4%) and rounding (32.0%), where the rule fixed beforehand needed more than both (milestone C). | It orders the passages as well as the classifier's mean (rank correlation 0.84 against 0.82) but reads them one to two levels low, most likely because its share was set on CEFR-SP's Wikipedia sentences, while whole texts written for learners use easier words at every level. Setting the share on whole texts instead would need whole texts with CEFR levels that allow commercial use, and the only ones are the user's 40, kept for testing. Two readings developed with it did better than rounding on both outside sets and worse on the user's texts; they are evidence only, and adopting either would need a win on texts no rule has been scored on. Which lines the classifier's mean gets, the current ones or rounding, stays open. |
+| 2026-12-27 | Write one news article a day with a scheduled Claude Code session that picks a GOV.UK story and follows `docs/editorial/daily-news.md`. The user approves each article by merging its pull request. Chosen by the user, who wants news on the site every day, from GOV.UK only. | It replaces the 2026-11-04 decisions on M7: the session picks the story, not the user, and no headless command is built. The session does the same work as W's writing sessions, on the user's plan, with no API key, server or new dependency. Beauty, and mostly Entertainment, get no new articles from it, since GOV.UK hardly covers them. It runs on the user's computer; a cloud schedule is possible once GitHub is connected to the user's Claude account. |
+| 2026-12-27 | Do nothing that needs a licence negotiation or a lawyer. GOV.UK stays the only news source, and stories that mention Turkey, Cyprus or the PKK are never written. Chosen by the user. | It closes the sensitive-news policy's question for a lawyer. GOV.UK's own licence asks only for the credit line that the site already adds to every such article. |
 
 ### Open decisions
 
 | Decision | Needed by | Default recommendation |
 |---|---|---|
-| News source and usage rights | Before M6 | Resolved on 2026-10-27: GOV.UK news under the Open Government Licence v3.0, picked by hand (ADR-004). |
+| News source and usage rights | Before M6 | Resolved on 2026-10-27: GOV.UK news under the Open Government Licence v3.0, picked by hand (ADR-004), and by the daily session since 2026-12-27. |
 | Image policy/provider | Before using production images | Omit unless rights are explicit. |
 | AI provider/model | Before M7's exit gate | Provider decided on 2026-09-25 (Claude), and M7's route on 2026-11-04: Claude Code on the user's plan. Still open: the model for each task, chosen by the ML roadmap's comparison on the evaluation set. |
 | Dictionary fallback | Before live M4 integration | Resolved on 2026-09-25: contextual Claude lookup, cache-first (see Accepted). |
 | Admin authentication | Before M5 | Resolved on 2026-10-14: Better Auth with an email, a password and an authenticator-app code (ADR-003). |
 | Hosting and managed PostgreSQL | Before M9 | Resolved on 2026-10-31: GitHub Pages, a static site with no production database. |
-| Scheduler | Before M8 | On hold with M8. |
+| Scheduler | Before M8 | On hold with M8. The daily news uses a scheduled task in the Claude desktop app (2026-12-27). |
 | CEFR assignment mix and verification rule | Before W's first batch | Mix resolved on 2026-10-27: in each category, rotate A2, B1, B2 and C1 so every level appears. The independent level check is built and measured on whole articles (2026-11-30 and 2026-12-07, milestone C): over 40 blind texts it is within one level of the user's on 4 in 5 and exact on 2 in 5. Still open: what a mismatch between an article's classified and assigned level should trigger, decided once each written article shows both. |
 | Target length per level | Before W's first batch | Resolved on 2026-10-27: A2 150–250 English words, B1 250–350, B2 300–450, C1 450–650, never more than 900. |
 | Categories | Before W's first batch | Resolved on 2026-10-27: the six existing categories stay. |
-| Moderation cadence and freshness SLA | Before M8 | On hold with M8. |
+| Moderation cadence and freshness SLA | Before M8 | On hold with M8. The daily news writes one article a day and stops while three wait for approval (2026-12-27). |
 | Active-content archival duration | Before M8 | On hold with M8. Written articles stay published until an admin archives them. |
-| AI daily budget and batch limits | Before M8 | M7 drafts one story per command on the user's plan, with no paid API. A daily budget waits for M8's scheduling. |
+| AI daily budget and batch limits | Before M8 | Resolved for the daily news on 2026-12-27: one article a day on the user's plan, with no paid API. |
 | Editorial policy for sensitive news | Before W's first batch | Resolved on 2026-10-27: `docs/editorial/sensitive-news.md` approved, with held subjects skipped for now. Its audience question stays open; proposed: adults. |
 | Launch inventory | Before M9 | Proposed: 3–5 reviewed articles per category at launch, growing toward the 10–15 target. |
 | Article-level lines | Before written articles show their classified level | Open since 2026-12-10 (milestone C). On the Cambridge exam passages the lines fit on set v1's labels, adopted on 2026-12-07, give the exam's level on 19%, below rounding's 32%, while lines fit on half of the passages give 53% on the other half and match the current lines on the user's set v2 (6 of 20). On 2026-12-12 the user ruled out lines fit to the exam passages, and anything else the app ships fit to non-commercial data. The score from licence-clean sources that milestone C then developed, a CEFR-J words reading, failed its one test the same day (5.2% on the Cambridge passages) and was not adopted. So the choice is between the current lines and rounding, which is fit to nothing, beats them on both outside sets (32.0% against 19.4% on the Cambridge passages, 43.3% against 29.6% on EDIA's other texts) and trailed them by one text on set v2 (5 of 20 against 6). Recommended: rounding. The current lines stay until the user decides. |
@@ -2623,4 +2644,6 @@ Slices 1–5 are complete, and with them the Reader Release (M1–M3). On 2026-0
 
 **Milestone C, the CEFR difficulty classifier, began on 2026-11-04, and its sentence-level work was merged on 2026-11-22.** An average of four fine-tuned transformers, chosen on the validation split, matches an annotator on 86.9% of CEFR-SP's test sentences (`ml/reports/2026-11-19-transformer.md`). On 2026-11-25 a zero-shot LLM, Claude Opus 5.5 run through Claude Code, matched an annotator on 70.2% of the same sentences, 16.7 points below the classifier (`ml/reports/2026-11-25-zero-shot.md`). A round of larger models and more seeds the same day found nothing that was both more accurate on the validation split and as good at the rare levels, so the four-run average stays. On whole texts labelled blind by the user, it gave the user's level on 11 of 20 on 2026-11-30, where the level each text was written for matched only 6 (`ml/reports/2026-11-30-article-level.md`), but on only 5 of 20 more on 2026-12-07, where the level written for matched 11 (`ml/reports/2026-12-07-article-level-v2.md`). It orders texts well, but the user's levels sat almost a level higher in the second session; over all 40 it is within one level of the user's on 4 texts in 5 and exact on 2 in 5. Level lines fit on the first set now replace rounding, by the rule fixed beforehand. On 2026-12-10 it was scored against examiners' levels on 325 Cambridge exam passages (`ml/reports/2026-12-10-article-level-outside.md`): it orders them as the exams do, better than the readability formula, but those lines give the exam's level on only 19% of them, below rounding's 32%, while lines fit on half of the passages give 53% on the other half. On 2026-12-12 the user ruled out fitting anything the app ships to non-commercial data, those passages included, so a score that separates the levels better was developed from licence-clean sources instead, a CEFR word list and news stories rewritten at three levels, and tested once the same day: it orders the exam passages as well as the classifier but puts them one to two levels too low, giving the exam's level on 5% of them, so it was not adopted (`ml/reports/2026-12-12-article-level-separation.md`). Still to do: choosing between the current lines and rounding, exporting the model for Node, and each written article's classified level beside its assigned one. M7 resumed on 2026-11-04 in a smaller form and is not yet built.
 
-Do not build live news ingestion (M6) or scheduled generation (M8) while they are on hold. M7 drafts only from a GOV.UK story the user picks, one per command (§19, 2026-11-04).
+**Since 2026-12-27 a scheduled Claude Code session writes one GOV.UK article a day** (§19), by `docs/editorial/daily-news.md`, and the user approves each one by merging its pull request. The first article from a scheduled run is still to be published. Whether articles may go live without the user's approval is the user's decision; until then every one waits.
+
+Do not build live news ingestion (M6), the drafting command (M7) or the pipeline's scheduling (M8) while they are on hold.
