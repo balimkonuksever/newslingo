@@ -70,13 +70,26 @@ Follow-ups: Next.js 16.4 in its own change, re-checking Next's agent-file writer
 - Within the ranges of the packages that depend on them: `undici` 7.30.2, `vite` 8.3.8, `typescript-eslint` 8.74.0, whose parser moved to `minimatch` 11, `brace-expansion` 1.1.22 and 5.1.0, `source-map-js` 1.2.4, and `fast-uri` 3.1.9, which Prisma's command line reaches through `ajv`.
 - No override was kept. `pnpm update` holds on to the version pnpm installed for a peer dependency, so `vite` moved through an override in `pnpm-workspace.yaml` (pnpm 11 reads overrides there, not from `package.json`), which was removed once the lockfile held 8.3.8.
 
-**Remaining on 2026-11-25:** four advisories in packages that Prisma 7.10.0 pins to exact versions. Only Prisma's command line uses them, in CI, in site builds and on the owner's computer:
+**Updates, 2026-12-27.** GitHub had listed more advisories by then, two of them critical: `vite`'s, which the update above already fixes, and `cross-spawn`'s. On top of the update above, `pnpm audit` listed 13 (1 critical, 8 high). These changes left 5 (4 high), all in packages Prisma pins (below):
 
-- `mysql2` 3.15.3, one high advisory and one moderate: a malicious MySQL server can make it send the password in plain text, or exhaust its memory with compressed packets. Prisma Studio loads it only to open a MySQL database, and this project's database is PostgreSQL. Better Auth lists it as an optional peer and uses Prisma here.
+- `cross-spawn` 7.0.6 to 7.1.2, for one critical advisory and two high ones: on Windows, a crafted argument or command name can run other commands. ESLint and Prisma's command line use it, and this project runs on macOS and, in CI, on Linux.
+- Better Auth 1.7.12 to 1.7.32, for one high advisory, fixed in 1.7.16: its phone number plugin stored numbers before anyone proved they own them. The admin signs in with a password and an authenticator app and does not use that plugin. The advisory came out weeks after its fix, so the exact pin moved to the latest 1.7 release, which `tests/integration/admin-auth.test.ts` confirms with Prisma 7.10.0 (ADR-003).
+- `parse5` 8.0.1 to 8.1.1, for one high advisory: two stray surrogate characters crash the parser. Only jsdom uses it, in the unit tests.
+- `semver` 6.3.1 to 6.3.2 and 7.8.5 to 7.8.6, for one medium advisory, and `minimatch` 11.0.9 to 11.0.27, for one low one. Lint and build tooling uses them, and so does `sharp`, Next.js's image library, which this project does not use.
+- Again no override was kept: `semver` and `minimatch` moved through a temporary one, as `vite` did.
+
+**Remaining on 2026-12-27:** five advisories in packages that Prisma 7.10.0 pins to exact versions. Only Prisma's command line uses them, in CI, in site builds and on the owner's computer:
+
+- `mysql2` 3.15.3, two high advisories and one moderate: a malicious MySQL server can make it send the password in plain text, or exhaust its memory with compressed packets, and on a MySQL server set to `NO_BACKSLASH_ESCAPES` a value can break out of its query. Prisma Studio loads it only to open a MySQL database, and this project's database is PostgreSQL. Better Auth lists it as an optional peer and uses Prisma here.
 - `deepmerge-ts` 7.1.5, one high advisory: merging two objects that refer to themselves exhausts the stack. Prisma merges the layers of the project's own `prisma.config.ts` with it.
 - `effect` 3.20.0, one high advisory, published on 2026-11-19: decoding untrusted text with a `Schema.TemplateLiteral` of several string parts can block for seconds. `@prisma/config` checks the project's own configuration with Effect's `Schema` and uses no `Schema.TemplateLiteral`.
 
-Overriding them would run Prisma's command line on versions its release does not pin, and `deepmerge-ts` 8 is a new major version. **Open, for the owner:** Prisma 7.10.1, published on 2026-10-15, pins `mysql2` 3.24.4 and `deepmerge-ts` 8.0.2, which fix three of the four, but moving to it means amending ADR-001's exact pin. It still pins `effect` 3.20.0, so that advisory waits for a later Prisma release.
+Overriding them would run Prisma's command line on versions its release does not pin, and `deepmerge-ts` 8 is a new major version. **Open, for the owner:** moving Prisma means amending ADR-001's exact pin, and neither newer release clears the list:
+
+- Prisma 7.10.1, published on 2026-10-15, pins `mysql2` 3.24.4 and `deepmerge-ts` 8.0.2, which fix three of the five. It still pins `effect` 3.20.0, and the `NO_BACKSLASH_ESCAPES` advisory covers its `mysql2` too.
+- Prisma 8.0.1, published on 2026-12-22, has none of the five, but brings in `tar` 7.5.24 with 22 advisories of its own (21 high). It is a new major version and needs Node.js 24.11, above this project's 24.7.0.
+
+**Also open, for the owner:** `ml/requirements.txt` pins `transformers` 5.22.2 and `filelock` 4.2.10, the versions behind the committed classifier results, and GitHub lists advisories for both. The one for `transformers`, high and fixed in 5.25.0, concerns its `serve` command, which the project never runs. The 30 for `filelock`, 5 medium and 25 low, all fixed by 4.3.0, concern file locks shared between programs or users on one computer. Nothing in `ml/` runs in CI or on the site, and updating the two means checking that the results still hold.
 
 Major versions were left for their own changes: ESLint 10, Vitest 5 and jsdom 31. npm marks every ESLint 9 release as no longer supported.
 
