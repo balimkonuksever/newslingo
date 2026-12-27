@@ -365,6 +365,27 @@ export const DICTIONARY_FILES = [
 const initial = ({ lemma }: EditorialSense) =>
   normalizeWord(lemma).normalize("NFKD").charAt(0);
 
+/** An entry's fields in the order every entry of the files has them. */
+const inOrder = ({
+  id,
+  lemma,
+  forms,
+  pos,
+  ipa,
+  tr,
+  en,
+  example,
+}: EditorialSense) => ({
+  id,
+  lemma,
+  forms,
+  pos,
+  ipa,
+  tr,
+  en,
+  example,
+});
+
 /** The code of the dictionary's files, holding exactly `dictionary`. */
 export async function dictionaryCode(dictionary: readonly EditorialSense[]) {
   let from = "";
@@ -381,7 +402,7 @@ export async function dictionaryCode(dictionary: readonly EditorialSense[]) {
         file,
         entries: entries.length,
         code: await format(
-          `import type { EditorialSense } from "../../editorial-dictionary";\n\nexport const ${name}: EditorialSense[] = ${JSON.stringify(entries, null, 2)};\n`,
+          `import type { EditorialSense } from "../../editorial-dictionary";\n\nexport const ${name}: EditorialSense[] = ${JSON.stringify(entries.map(inOrder), null, 2)};\n`,
         ),
       };
     }),

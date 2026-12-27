@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { readFile } from "node:fs/promises";
+
 import { describe, expect, it } from "vitest";
 
 import { EDITORIAL_DICTIONARY } from "../../prisma/editorial/dictionary";
@@ -200,6 +202,27 @@ describe("replaceChoices", () => {
 });
 
 describe("dictionaryCode", () => {
+  it("writes the committed files exactly, so a change touches only its words", async () => {
+    for (const { file, code } of await dictionaryCode(EDITORIAL_DICTIONARY)) {
+      const path = new URL(
+        `../../prisma/editorial/dictionary/${file}`,
+        import.meta.url,
+      );
+
+      expect(code).toBe(await readFile(path, "utf8"));
+    }
+  });
+
+  it("writes an entry's fields in the usual order", async () => {
+    const [file] = await dictionaryCode([
+      { ...sense("bank"), id: "bank-money" },
+    ]);
+
+    expect(file!.code).toMatch(
+      /\{\s+id: "bank-money",\s+lemma: "bank",\s+pos:/u,
+    );
+  });
+
   it("files every entry under its first letter", async () => {
     const files = await dictionaryCode(EDITORIAL_DICTIONARY);
 
