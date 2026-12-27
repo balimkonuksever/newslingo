@@ -2,7 +2,8 @@
 test split once, beside the transformer it replaces and the baselines.
 
     python -I -m newslingo_ml.transformer_eval CHOSEN [--previous PREVIOUS]
-        [--candidate REPORT ...] [--select either|macro_f1_paper] [--dev-only]
+        [--candidate REPORT ...] [--select either|macro_f1_paper]
+        [--not-below either|macro_f1_paper] [--dev-only]
 
 CHOSEN is the validation report of the model chosen on the validation split:
 one run from newslingo_ml.transformer or an average from
@@ -10,27 +11,32 @@ newslingo_ml.ensemble. --candidate names the other validation reports it was
 compared with, and --previous the transformer it replaces. Every one of them
 is scored again on the validation split, and the script stops unless CHOSEN
 has the best --select metric (ties broken by QWK): nothing here chooses
-anything. The test split is then read once, for the chosen model, the
-previous one, the light model sentence_eval chooses and the two baselines.
-Writes ml/reports/<date>-transformer.md and .json. With --dev-only it prints
-the validation scores and stops before the test split.
+anything. With --not-below, only candidates at least as good as PREVIOUS on
+that metric count, and CHOSEN must also beat PREVIOUS on --select. The test
+split is then read once, for the chosen model, the previous one, the light
+model sentence_eval chooses and the two baselines. Writes
+ml/reports/<date>-transformer.md and .json. With --dev-only it prints the
+validation scores, writes them with each candidate's paired difference from
+PREVIOUS and the rule's verdict to ml/reports/<date>-transformer-dev-selection.json,
+and stops before the test split.
 """
 
 import argparse
 import datetime
 import json
 from collections import Counter
+from dataclasses import dataclass
 
 import numpy as np
 import torch
 from sklearn.linear_model import LogisticRegression
 
 from newslingo_ml import corpus
-from newslingo_ml.corpus import LEVEL_NAMES, LEVELS, ML_ROOT
+from newslingo_ml.corpus import LEVEL_NAMES, LEVELS, ML_ROOT, Sentence
 from newslingo_ml.ensemble import average_probabilities
 from newslingo_ml.features import fk_grade, sentence_words
 from newslingo_ml.metrics import annotator_agreement, bootstrap_interval, confusion, level_f1, scores
-from newslingo_ml.sentence_eval import SEED, candidates, percent, provenance
+from newslingo_ml.sentence_eval import SEED, Candidate, candidates, percent, provenance
 from newslingo_ml.text import detokenize
 from newslingo_ml.transformer import SELECT_METRICS, level_decisions, revision_of
 
@@ -89,6 +95,79 @@ def load_model(path: str) -> dict:
 
 def predict(model: dict, texts: list[str]) -> np.ndarray:
     return level_decisions(average_probabilities(model["members"], texts))[model["decision"]]
+
+
+@dataclass
+class References:
+    """The majority class, the readability baseline and the light model, fit
+    and chosen on the training and validation splits exactly as sentence_eval
+    does, so a report can put them beside a model on the test split."""
+
+    majority_level: int
+    readability: LogisticRegression
+    light: Candidate
+
+    @classmethod
+    def fit(cls) -> "References":
+        data = {split: corpus.load(split) for split in ("train", "dev")}
+        words = {split: [sentence_words(s.text) for s in data[split]] for split in data}
+        train_high = [s.high for s in data["train"]]
+        readability = LogisticRegression(max_iter=5000).fit(
+            np.array([[fk_grade(s)] for s in words["train"]]), train_high
+        )
+        light = max(
+            (c for c in candidates(words, data) if c.exportable),
+            key=lambda c: (c.dev["either"], c.dev["qwk"]),
+        )
+        return cls(int(Counter(train_high).most_common(1)[0][0]), readability, light)
+
+    @property
+    def light_name(self) -> str:
+        return f"Light model: {self.light.name}"
+
+    def predict(self, sentences: list[Sentence]) -> dict[str, np.ndarray]:
+        words = [sentence_words(s.text) for s in sentences]
+        return {
+            "Majority class": np.full(len(sentences), self.majority_level),
+            "Readability (Flesch–Kincaid)": self.readability.predict(
+                np.array([[fk_grade(s)] for s in words])
+            ),
+            self.light_name: self.light.predict(self.light.rows([s.text for s in sentences], words)),
+        }
+
+
+def selection_problem(validation: list[dict], select: str, not_below: str | None = None) -> str | None:
+    """Why the chosen model may not go on to the test split, or None if it may.
+
+    Each entry holds a model's validation scores and whether it is the chosen
+    or the previous model. The chosen one needs the best `select` metric (ties
+    broken by QWK). With `not_below`, only models whose `not_below` metric is
+    at least the previous model's count, and the chosen one must also beat the
+    previous model on `select`, so a switch never trades one metric for the
+    other."""
+
+    def key(entry: dict) -> tuple[float, float]:
+        return (entry["scores"][select], entry["scores"]["qwk"])
+
+    chosen = next(entry for entry in validation if entry["chosen"])
+    eligible = validation
+    if not_below:
+        previous = next((entry for entry in validation if entry.get("previous")), None)
+        if previous is None:
+            return f"--not-below {not_below} needs the model it compares with: name it with --previous."
+        floor = previous["scores"][not_below]
+        eligible = [entry for entry in validation if entry["scores"][not_below] >= floor]
+        if chosen not in eligible:
+            return f"{chosen['report']} has a lower {not_below} than {previous['report']} on the validation split."
+        if chosen["scores"][select] <= previous["scores"][select]:
+            return f"{chosen['report']} does not beat {previous['report']} on {select} on the validation split."
+    best = max(eligible, key=key)
+    if key(chosen) < key(best):
+        return (
+            f"{chosen['report']} is not the best candidate on the validation split by {select}: "
+            f"{best['report']} is."
+        )
+    return None
 
 
 def paired_difference(
@@ -155,8 +234,15 @@ def report(result: dict) -> str:
         f"`{chosen['report']}`:",
         *model_lines(chosen),
         f"- Selection: every candidate below was scored on the validation split, and the chosen one "
-        f"has the best {SELECT_LABELS[result['select']]} (ties broken by QWK). The test split was then "
-        "read for the chosen model, the previous transformer, the light model and the two baselines.",
+        f"has the best {SELECT_LABELS[result['select']]} (ties broken by QWK)"
+        + (
+            f" among those whose {SELECT_LABELS[result['not_below']]} is not below the previous transformer's, "
+            f"and beats the previous transformer's {SELECT_LABELS[result['select']]}"
+            if result.get("not_below")
+            else ""
+        )
+        + ". The test split was then read for the chosen model, the previous transformer, the light model and "
+        "the two baselines.",
     ]
     if previous:
         lines += [
@@ -261,7 +347,6 @@ def report(result: dict) -> str:
         "",
         "## Not yet measured",
         "",
-        "- A zero-shot LLM on a seeded sample of the test split (ML roadmap item 1).",
         "- Article-level accuracy on texts the user labels (milestone C).",
         "",
     ]
@@ -277,6 +362,11 @@ def main() -> None:
     parser.add_argument("--previous", help="validation report of the transformer it replaces")
     parser.add_argument("--candidate", action="append", default=[], help="another validation report compared")
     parser.add_argument("--select", choices=SELECT_METRICS, default="macro_f1_paper")
+    parser.add_argument(
+        "--not-below",
+        choices=SELECT_METRICS,
+        help="count only candidates at least as good as --previous on this metric, and beat it on --select",
+    )
     parser.add_argument(
         "--dev-only", action="store_true", help="score the candidates on the validation split and stop"
     )
@@ -302,21 +392,24 @@ def main() -> None:
     dev = corpus.load("dev")
     dev_texts = [detokenize(s.text) for s in dev]
     validation = []
+    dev_levels = {}
     for model in compared:
+        dev_levels[model["report"]] = predict(model, dev_texts)
         validation.append(
             {
                 "name": model["name"],
                 "report": model["report"],
                 "decision": model["decision"],
-                "scores": scores(predict(model, dev_texts), dev),
+                "scores": scores(dev_levels[model["report"]], dev),
                 "chosen": model is chosen,
+                "previous": model is previous,
             }
         )
 
     def key(entry: dict) -> tuple[float, float]:
         return (entry["scores"][args.select], entry["scores"]["qwk"])
 
-    best = max(validation, key=key)
+    problem = selection_problem(validation, args.select, args.not_below)
     if args.dev_only:
         for entry in sorted(validation, key=key, reverse=True):
             values = entry["scores"]
@@ -324,39 +417,51 @@ def main() -> None:
                 f"{entry['report']}: {entry['decision']}, either {values['either']:.3f}, paper macro-F1 "
                 f"{values['macro_f1_paper']:.3f}, exact {values['exact']:.3f}, QWK {values['qwk']:.3f}"
             )
-        print(f"Best by {args.select}: {best['report']}. The test split was not read.")
+        differences = {}
+        if previous:
+            for entry in validation:
+                if entry["previous"]:
+                    continue
+                differences[entry["report"]] = {
+                    metric: paired_difference(
+                        dev_levels[entry["report"]], dev_levels[previous["report"]], dev, metric, SEED
+                    )
+                    for metric in ("either", "macro_f1_paper")
+                }
+                for metric, (difference, low, high) in differences[entry["report"]].items():
+                    print(
+                        f"{entry['report']} minus {previous['report']}, {metric}: {100 * difference:+.1f} points "
+                        f"(paired 95% interval {100 * low:+.1f} to {100 * high:+.1f})"
+                    )
+        verdict = problem or "may go on to the test split."
+        record = {
+            "date": args.date,
+            "provenance": code,
+            "torch": torch.__version__,
+            "select": args.select,
+            "not_below": args.not_below,
+            "chosen": args.chosen,
+            "previous": args.previous,
+            "candidates": args.candidate,
+            "validation": validation,
+            "differences_from_previous": differences,
+            "verdict": verdict,
+        }
+        path = ML_ROOT / "reports" / f"{args.date}-transformer-dev-selection.json"
+        path.write_text(json.dumps(record, indent=2) + "\n")
+        print(f"{args.chosen}: {verdict} The test split was not read. Written to {path.relative_to(ML_ROOT)}.")
         return
-    if key(validation[0]) < key(best):
-        raise SystemExit(
-            f"{args.chosen} is not the best candidate on the validation split by {args.select}: "
-            f"{best['report']} is. The test split was not read."
-        )
+    if problem:
+        raise SystemExit(f"{problem} The test split was not read.")
 
-    # The light model and the baselines, chosen exactly as sentence_eval does.
-    data = {split: corpus.load(split) for split in ("train", "dev")}
-    words = {split: [sentence_words(s.text) for s in data[split]] for split in data}
-    train_high = [s.high for s in data["train"]]
-    majority_level = int(Counter(train_high).most_common(1)[0][0])
-    readability = LogisticRegression(max_iter=5000).fit(
-        np.array([[fk_grade(s)] for s in words["train"]]), train_high
-    )
-    light = max(
-        (c for c in candidates(words, data) if c.exportable),
-        key=lambda c: (c.dev["either"], c.dev["qwk"]),
-    )
+    references = References.fit()
 
     test = corpus.load("test")
-    test_words = [sentence_words(s.text) for s in test]
-    test_texts = [s.text for s in test]
-    detokenized = [detokenize(text) for text in test_texts]
-    light_name = f"Light model: {light.name}"
+    detokenized = [detokenize(s.text) for s in test]
+    light_name = references.light_name
     previous_name = f"Previous transformer: {previous['name']}" if previous else None
     chosen_name = f"Chosen: {chosen['name']}"
-    predictions = {
-        "Majority class": np.full(len(test), majority_level),
-        "Readability (Flesch–Kincaid)": readability.predict(np.array([[fk_grade(s)] for s in test_words])),
-        light_name: light.predict(light.rows(test_texts, test_words)),
-    }
+    predictions = references.predict(test)
     if previous:
         predictions[previous_name] = predict(previous, detokenized)
     predictions[chosen_name] = predict(chosen, detokenized)
@@ -379,9 +484,10 @@ def main() -> None:
         "provenance": code,
         "torch": torch.__version__,
         "select": args.select,
+        "not_below": args.not_below,
         "chosen": chosen,
         "previous": previous,
-        "light_model": light.name,
+        "light_model": references.light.name,
         "validation": validation,
         "human": annotator_agreement(test),
         "test": {

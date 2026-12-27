@@ -1,0 +1,262 @@
+{
+  "version": "v2",
+  "written": "2026-11-30",
+  "writer": "Claude Opus 5.5, in a Claude Code session",
+  "licence": "Original text written for Newslingo's article-level evaluation, published with the repository.",
+  "note": "Each text was written for its intended level, at the lengths in TARGET_WORDS, on subjects set v1 and the published articles do not cover. The intended levels are never shown to the labeller.",
+  "texts": [
+    {
+      "id": "rainbows",
+      "intended_level": "A2",
+      "title": "How a rainbow is made",
+      "paragraphs": [
+        "After rain, you can sometimes see a rainbow in the sky. It looks like a big coloured bridge. But where do the colours come from?",
+        "Sunlight looks white, but it is really a mix of many colours. When sunlight goes into a drop of rain, the drop bends the light. Each colour bends a little differently, so the colours separate.",
+        "The light goes to the back of the drop and comes out again. Millions of drops do this at the same time, and together they make the rainbow. The colours are always in the same order: red, orange, yellow, green, blue and violet.",
+        "To see a rainbow, you need the sun behind you and rain in front of you. That is why we often see rainbows in the late afternoon, when the sun is low.",
+        "You can also make a small rainbow at home. Stand with your back to the sun and spray water from a garden hose. Look carefully, and you will see the colours."
+      ]
+    },
+    {
+      "id": "leap-years",
+      "intended_level": "A2",
+      "title": "Why some years have an extra day",
+      "paragraphs": [
+        "Most years have 365 days. But every four years, February has an extra day, the 29th. We call these years leap years. Why do we need them?",
+        "A year is the time the Earth takes to go around the sun. This takes about 365 days and six hours. Those six hours are a problem for our calendar, because a calendar year must have whole days.",
+        "If we always used 365 days, the calendar would move a little every year. After many years, summer would start in the wrong month!",
+        "So every four years, we add the extra hours together. Four times six hours makes one full day. We put this day at the end of February. This keeps the calendar and the seasons together.",
+        "People born on 29 February have a real birthday only every four years. Many of them celebrate on 28 February or 1 March in the other years. Some joke that they are much younger than their friends, because they have had fewer birthdays."
+      ]
+    },
+    {
+      "id": "snails",
+      "intended_level": "A2",
+      "title": "How a snail moves",
+      "paragraphs": [
+        "A snail moves very slowly. It has no legs, so how does it move at all?",
+        "A snail has one big, flat foot under its body. The foot is a strong muscle. Small waves go along the foot, from the back to the front, and these waves push the snail forward.",
+        "The snail also makes a wet, sticky liquid called slime. The slime helps the foot move over the ground. It also helps the snail stay on walls and leaves, and even on glass.",
+        "You can often see a shiny line behind a snail. This line is dry slime. It shows where the snail went.",
+        "Snails like wet places and come out after rain. On a hot, dry day, a snail goes into its shell and closes the door with a thin layer of slime. It can wait inside for a long time.",
+        "A garden snail needs about a quarter of an hour to move one metre. That is slow for us, but it is fast enough for a snail."
+      ]
+    },
+    {
+      "id": "bread-rising",
+      "intended_level": "A2",
+      "title": "Why bread rises",
+      "paragraphs": [
+        "Bread is made from flour, water, salt and yeast. When you mix them and wait, the dough gets bigger. Why does this happen?",
+        "Yeast is very small and alive. You cannot see one yeast cell without a microscope. Bakers buy it in small packets or blocks. When yeast is warm and wet, it eats the sugar in the flour.",
+        "As it eats, the yeast makes a gas. The gas makes many small bubbles in the dough. The bubbles cannot get out, so the dough slowly grows. This can take one or two hours.",
+        "When the bread goes into a hot oven, the bubbles get bigger for a short time. Then the heat makes the bread hard on the outside and soft inside. If you cut the bread, you can see the small holes from the bubbles.",
+        "Some breads, like flat breads, do not use yeast. They stay flat and thin, and they cook very quickly. People have made flat bread for thousands of years."
+      ]
+    },
+    {
+      "id": "lighthouses",
+      "intended_level": "A2",
+      "title": "What lighthouses do",
+      "paragraphs": [
+        "A lighthouse is a tall tower near the sea with a strong light at the top. For hundreds of years, lighthouses have helped ships at night.",
+        "Near the coast, there are often rocks under the water. They are dangerous for ships. The light tells sailors: be careful, land is near.",
+        "Every lighthouse has its own signal. Some lights flash once every few seconds. Others flash two or three times and then stop. Sailors check their maps, count the flashes and know which lighthouse they can see.",
+        "In the past, a lighthouse keeper lived in or near the tower. Every evening, the keeper lit the lamp and looked after it all night. In bad weather, it was a hard and lonely job.",
+        "Today, most lighthouses work without people. Computers turn the lights on and off, and ships also use satellites to find their way. But many old lighthouses are still working, and some are now small museums."
+      ]
+    },
+    {
+      "id": "ocean-plastic",
+      "intended_level": "B1",
+      "title": "How plastic ends up in the sea",
+      "paragraphs": [
+        "Every year, millions of tonnes of plastic end up in the world's oceans. Much of it does not come from ships or beaches, as many people think. It starts its journey on land, often far from the sea.",
+        "Rivers are one of the main routes. Plastic bags, bottles and food packaging that are dropped in the street are washed into drains by the rain. From there, they flow into rivers and finally reach the sea. In countries without good rubbish collection, a lot of waste is thrown directly into rivers or left in open dumps, where the wind can blow it away.",
+        "Some plastic is much harder to see. When we wash clothes made of synthetic materials, such as polyester, tiny fibres break off and go into the waste water. Car tyres also lose small pieces as they wear down on the road. These pieces are called microplastics, and many are too small to be removed by water treatment.",
+        "Once plastic is in the sea, it does not disappear. Sunlight and waves break it into smaller and smaller pieces, but it can take hundreds of years. Sea birds, turtles and fish sometimes eat these pieces by mistake. Some animals get caught in old fishing nets and cannot escape.",
+        "Cleaning the oceans is very difficult, so most experts say the best solution is to stop plastic from getting there in the first place. Better waste collection, less single-use packaging and filters in washing machines can all help. Some cities have also put nets at the ends of drains to catch rubbish before it reaches a river."
+      ]
+    },
+    {
+      "id": "left-handed",
+      "intended_level": "B1",
+      "title": "Why some people are left-handed",
+      "paragraphs": [
+        "About one person in ten writes with their left hand. It is the same in most countries of the world, and it has been true for a very long time. Studies of old tools and cave paintings suggest that left-handed people were always a minority.",
+        "Scientists do not fully understand why some people are left-handed. Genes play a part, because left-handed parents are a little more likely to have left-handed children. Many different genes seem to be involved, each with a small effect. But genes are not the whole story. Even identical twins, who share the same genes, sometimes use different hands.",
+        "The development of the baby before birth also seems to matter. Scans show that many babies prefer one hand, or suck the thumb of one hand, long before they are born.",
+        "In the past, left-handed children often had a hard time. In many schools, teachers forced them to write with their right hand, and some were punished for using their left. Today this is rare, and most people accept that both hands are normal.",
+        "Still, the world is mostly designed for right-handed people. Scissors, can openers, computer mice and even some desks can be uncomfortable for left-handers. Special left-handed tools exist, and many left-handed people simply learn to manage.",
+        "In some sports, being left-handed can even be an advantage. In tennis or boxing, for example, opponents are used to playing against right-handers and may be surprised. That may be one reason why left-handed players are common at the top of these sports."
+      ]
+    },
+    {
+      "id": "hybrid-cars",
+      "intended_level": "B1",
+      "title": "How a hybrid car saves fuel",
+      "paragraphs": [
+        "A hybrid car has two engines: a normal petrol engine and an electric motor with a battery. The car's computer decides which one to use, or uses both together. The aim is to burn less fuel.",
+        "The electric motor is most useful at low speeds. In city traffic, the car stops and starts all the time, and a petrol engine uses a lot of fuel when it starts moving. A hybrid can drive slowly using only the electric motor, which is quiet and uses no petrol. It also produces no exhaust at that moment.",
+        "On the motorway, at a steady speed, the petrol engine does most of the work. When the driver needs extra power, for example to overtake another car, the electric motor helps.",
+        "The clever part is how the battery is charged. When a normal car slows down, the energy of the moving car is lost as heat in the brakes. In a hybrid, the electric motor works like a generator when the car slows down, and it turns some of that energy back into electricity for the battery.",
+        "Some hybrids can also be plugged in at home, like fully electric cars. They can drive short distances on electricity alone. However, if their owners never charge them, they mostly use petrol and save little.",
+        "Hybrids use less fuel than similar petrol cars, especially in towns, but they are more complicated and often more expensive to buy. Many drivers see them as a step between petrol cars and fully electric ones."
+      ]
+    },
+    {
+      "id": "community-gardens",
+      "intended_level": "B1",
+      "title": "How community gardens work",
+      "paragraphs": [
+        "In many cities, people who do not have their own garden can still grow vegetables and flowers. They join a community garden: a piece of land that a group of neighbours looks after together.",
+        "Community gardens can be on empty land, in parks, on the roofs of buildings or next to schools. Some are divided into small plots, one for each family. In others, everyone works on the whole garden and shares what they grow.",
+        "Members usually pay a small fee for water and tools. They agree on rules, for example how often they must work in the garden and what they may grow. Many gardens do not allow chemicals that kill insects, because bees and other insects are important for the plants.",
+        "For many people, the vegetables are only part of the reason they join. Gardening is good exercise, and it gives people a reason to spend time outside. Neighbours who never spoke to each other start to share seeds, advice and harvests. Older members teach younger ones, and children learn where their food comes from.",
+        "Community gardens can also face problems. Land in cities is expensive, and some gardens have had to close when the owner wanted to build on it. Others need volunteers who stay for years, not only for one summer.",
+        "Still, the idea is spreading. In some cities, there are long waiting lists for a plot. Councils have started to offer unused land to local groups, and some schools now have gardens where pupils grow food for their own lunches."
+      ]
+    },
+    {
+      "id": "postcodes",
+      "intended_level": "B1",
+      "title": "How a letter finds its way",
+      "paragraphs": [
+        "Every day, postal services deliver millions of letters and parcels, and most arrive at the right door. One small piece of information makes this possible: the postcode.",
+        "A postcode is a short code of letters, numbers or both. In some countries it only shows the town, but in others it is very precise. In the United Kingdom, for example, one postcode often covers just one street or even part of a street.",
+        "When a letter is posted, it goes to a large sorting centre. There, machines read the address with a camera, even if it is handwritten. The computer looks at the postcode first, because it tells the machine where the letter needs to go. Each letter then gets a small printed code of lines, which other machines can read very quickly.",
+        "The letters are sorted again and again: first by region, then by town, and finally into the order in which the postman or postwoman will walk along the street. By the time the letter reaches the local office, it is already in the right place in the bundle.",
+        "If the postcode is wrong or missing, the letter can still arrive, but it often takes longer, because a person has to check the address by hand. Letters with very unclear addresses are sent to a special office where staff try to work out where they should go.",
+        "Postcodes are also useful for other things. Delivery companies, maps and emergency services all use them to find places quickly. Some companies even use postcodes to decide prices, such as the cost of car insurance."
+      ]
+    },
+    {
+      "id": "solar-panels",
+      "intended_level": "B2",
+      "title": "How solar panels turn light into electricity",
+      "paragraphs": [
+        "A solar panel looks simple: a flat, dark rectangle that sits on a roof and produces electricity whenever the sun shines. Inside, however, it relies on a process that took scientists more than a century to understand and turn into a practical technology.",
+        "Most panels are made of silicon, the same material used in computer chips. Silicon is a semiconductor, which means that it conducts electricity only under certain conditions. Each cell in a panel is made of two thin layers of silicon that have been treated slightly differently, so that one layer has extra electrons and the other has a shortage of them. Where the two layers meet, an electric field forms.",
+        "When sunlight hits the cell, its energy knocks electrons loose from their atoms. The electric field pushes these free electrons in one direction, and if the cell is connected to a circuit, they flow out as an electric current. This direct conversion of light into electricity is known as the photovoltaic effect.",
+        "A single cell produces only a small amount of power, so dozens of cells are connected together in a panel, and many panels form a solar installation. Because panels produce direct current, while homes and power grids use alternating current, a device called an inverter converts the electricity before it can be used.",
+        "Solar panels are not perfectly efficient. Typical panels convert around a fifth of the sunlight that reaches them into electricity, and they work less well when they are hot or covered in dust. Output also depends, of course, on the weather and the time of day.",
+        "Even so, the technology has become dramatically cheaper over the past two decades, and in many sunny countries electricity from new solar farms now costs less than electricity from new coal or gas plants. The remaining challenge is storage: since the sun does not shine at night, cheap batteries are needed to make solar power available when people want it."
+      ]
+    },
+    {
+      "id": "museums",
+      "intended_level": "B2",
+      "title": "How museums decide what to keep",
+      "paragraphs": [
+        "Visitors usually see only a small part of what a museum owns. In many large museums, more than nine out of ten objects are kept in storage, carefully packed and catalogued, waiting for an exhibition that may never come. So how do museums decide what to collect in the first place?",
+        "Every museum has a collecting policy, a document that sets out what it is looking for and why. A transport museum might focus on vehicles built in its region, while an art gallery might aim to fill gaps in its collection of a particular period. Curators, the experts responsible for a collection, propose new acquisitions, which are then discussed and approved by a committee.",
+        "Space and money are constant limits. Storing, insuring and conserving objects costs money every year, so accepting a gift can be an expensive decision. Museums therefore turn down many offers, even of interesting objects, if they do not fit the collection or cannot be cared for properly.",
+        "Where an object comes from matters too. Museums now check the history of an item carefully before acquiring it, to make sure it was not stolen or exported illegally. In recent years, several museums have returned objects to the countries or communities they were taken from, sometimes after long debates.",
+        "Collecting the present is a newer challenge. Some museums now gather everyday objects while history is still happening, from protest signs to the first smartphones, because such things are often thrown away before anyone thinks to save them. During the pandemic, for example, several museums collected masks, home-made signs and empty vaccine vials.",
+        "In the end, a museum's collection reflects many decisions made over many years. Looking at what was kept, and what was not, can tell us as much about the people who collected as about the objects themselves."
+      ]
+    },
+    {
+      "id": "phantom-jams",
+      "intended_level": "B2",
+      "title": "Why traffic jams appear from nowhere",
+      "paragraphs": [
+        "Most drivers know the experience: traffic on a motorway suddenly slows to a crawl, then, a few minutes later, everything starts moving again, and there is no accident, no roadworks and no obvious reason for the delay. It can be one of the most frustrating parts of a journey. Engineers call this a phantom jam.",
+        "Phantom jams usually begin with a small disturbance. When traffic is dense, a single driver who brakes a little too hard, perhaps to keep a safe distance or after changing lanes, forces the driver behind to brake slightly harder, because people react with a delay of about a second. The next driver brakes harder still, and within a short distance cars further back come to a complete stop.",
+        "Once formed, the jam behaves like a wave. Cars leave the front of the jam and accelerate away, while new cars join at the back, so the jam itself moves backwards along the road, against the direction of traffic. Drivers stuck in it often never see what caused it, because the original braking happened kilometres ahead and minutes earlier.",
+        "Researchers have demonstrated this in simple experiments. In one well-known study in Japan, drivers were asked to drive in a circle at a constant speed. Within minutes, small differences between drivers produced a stop-and-go wave, even though there was no bottleneck at all.",
+        "The solution is not to drive faster but to drive more smoothly. Keeping a larger gap allows drivers to slow down gently instead of braking sharply, which absorbs disturbances rather than passing them on. Variable speed limits on some motorways work on the same principle, lowering speeds before traffic becomes too dense. Automated cruise control systems that keep a steady distance may also help, especially as more cars use them. Ironically, slowing down a little can get everyone home sooner."
+      ]
+    },
+    {
+      "id": "tides",
+      "intended_level": "B2",
+      "title": "What causes the tides",
+      "paragraphs": [
+        "Twice a day, in most places along the coast, the sea rises and falls. At high tide, water covers beaches and fills harbours; a few hours later, at low tide, it has drawn back, sometimes leaving boats sitting on the mud. This regular movement has fascinated people for thousands of years, and its main cause is the moon.",
+        "The moon's gravity pulls on everything on Earth, but it pulls more strongly on the side of the planet facing the moon than on the far side. The oceans, which can move freely, respond to this difference. Water piles up in a bulge on the side nearest the moon. A second bulge forms on the opposite side, where the pull is weakest, because the Earth itself is pulled towards the moon more than the water there is.",
+        "As the Earth turns, each place passes through both bulges every day, which is why most coasts have two high tides and two low tides. Because the moon also moves along its orbit, the timing shifts by about fifty minutes each day.",
+        "The sun has a similar but weaker effect. When the sun, moon and Earth are in a line, at new moon and full moon, their pulls combine and produce especially high and low tides, called spring tides, which have nothing to do with the season. When the sun and moon pull at right angles, the difference between high and low water is smaller.",
+        "Local geography makes a huge difference. In the open ocean, the tide rises less than a metre, but in some narrow bays the water is funnelled and rises much higher. The Bay of Fundy in Canada has some of the largest tides in the world, with a difference of more than fifteen metres between high and low water. Sailors, fishers and harbour masters there still check the tide tables every day."
+      ]
+    },
+    {
+      "id": "second-hand-clothes",
+      "intended_level": "B2",
+      "title": "How second-hand clothes became fashionable",
+      "paragraphs": [
+        "Not long ago, buying second-hand clothes was something people did mainly when they could not afford new ones. Today, it has become a popular choice for many shoppers, including those who could easily buy new, and the market for used clothing is growing much faster than the clothing market as a whole.",
+        "Several changes explain this shift. One is the internet. Selling a jacket you no longer wear used to mean a trip to a charity shop or a market stall; now it takes a few photos and a few minutes on an app. Buyers can search for a particular brand or size across thousands of items, which makes second-hand shopping far less of a gamble than it once was.",
+        "Another factor is growing awareness of the environmental cost of fashion. Producing new clothes requires large amounts of water, energy and chemicals, and many cheap garments are worn only a few times before they are thrown away. Buying used clothing extends the life of items that already exist, which many consumers see as a simple way to reduce their impact.",
+        "Fashion itself has played a part. Vintage pieces offer a way to stand out from the crowd at a time when high-street shops sell similar styles everywhere, and older clothes are often better made than today's fast fashion. Some young shoppers enjoy the hunt for an unusual find as much as the clothes themselves.",
+        "Not everyone is convinced that the trend is entirely positive. Some critics point out that people may simply buy more when they know they can resell items easily, and that the most popular second-hand pieces are increasingly expensive. Charity shops, meanwhile, report that the best donations now go online rather than to their rails.",
+        "Even so, the idea that clothes can have several owners, rather than one short life, has clearly moved into the mainstream."
+      ]
+    },
+    {
+      "id": "choice-overload",
+      "intended_level": "C1",
+      "title": "When more choice makes us less happy",
+      "paragraphs": [
+        "It seems obvious that having more options is better than having fewer. If a shop offers fifty kinds of jam instead of five, surely every customer is more likely to find exactly what they want. Yet a well-known line of research in psychology suggests that, beyond a certain point, additional choice can leave people less satisfied, less decisive or even unwilling to choose at all.",
+        "The idea gained attention through an experiment in a supermarket, in which shoppers were offered samples from either a small or a large selection of jams. The large display attracted more people to stop and taste, but those who saw the small selection were far more likely to actually buy a jar. The researchers concluded that an abundance of options can be paralysing: when every alternative has its own appeal, comparing them becomes effortful, and the fear of choosing badly grows.",
+        "Even when people do choose, a wide range of options can undermine their satisfaction. With many possibilities, it is easier to imagine that an option you rejected would have been better, and regret becomes more likely. Expectations also rise: if there are hundreds of varieties available, the one you take home ought to be perfect, and anything less feels like a failure of your own judgement rather than an unavoidable compromise. Psychologists distinguish between maximisers, who feel they must find the best option, and satisficers, who stop once they find one that meets their needs; the former tend to report more regret.",
+        "It would be a mistake, however, to treat this as a universal law. Later attempts to repeat the original findings produced mixed results, and a large review of the research concluded that the effect appears only under particular conditions. Choice overload is most likely when the options are complex and hard to compare, when people do not have clear preferences of their own, and when they are short of time. Experts who know what they are looking for, by contrast, often benefit from a large selection.",
+        "These nuances matter for anyone who designs choices for others, from retailers and streaming services to governments setting up pension schemes. Rather than simply cutting the number of options, many now try to make choosing easier: grouping products into clear categories, offering sensible defaults, or recommending a short list based on a person's past behaviour. Such techniques can help, although critics warn that defaults and recommendations also steer people in directions that may serve the designer more than the person choosing.",
+        "Perhaps the most useful lesson is a personal one. For decisions that matter little, aiming for an option that is good enough, rather than the best possible, may save time and a surprising amount of unhappiness. Setting a time limit or a short list of criteria before starting can make even large choices more manageable."
+      ]
+    },
+    {
+      "id": "housing-costs",
+      "intended_level": "C1",
+      "title": "Why housing is so expensive in many cities",
+      "paragraphs": [
+        "In many of the world's most successful cities, the cost of housing has risen far faster than incomes. Young people who grew up in these places often find that they cannot afford to live there, and even well-paid workers spend a large share of their salary on rent. The causes are debated, but most economists agree on one central point: demand has grown faster than supply.",
+        "Demand rises because successful cities attract people. Jobs in high-paying industries tend to cluster in a small number of places, and workers follow them. Household sizes have also fallen, so the same population needs more homes than before. Low interest rates, which for years made borrowing cheap, allowed buyers to pay higher prices, and property became an attractive investment in its own right.",
+        "Supply, meanwhile, struggles to keep up. Land in central areas is scarce, and building on it is slow and costly. In some places, the cost of materials and construction workers has also risen sharply. Planning rules often limit how many homes can be built, how tall buildings may be or what can be built in neighbourhoods of single-family houses. Existing residents frequently oppose new developments, worried about traffic, crowded schools or changes to the character of their area. Each objection may be reasonable on its own, but together they can make it very difficult to add homes where they are most needed.",
+        "Not all economists see the problem in the same way. Some argue that simply building more will not bring prices down in the most desirable areas, because new supply attracts even more demand, and that the type of housing matters as much as the quantity. Others point to the role of investors, short-term rentals and empty second homes, which take properties out of the market for local residents. There is broad agreement, though, that no single measure is enough on its own.",
+        "Cities have tried a range of responses: building social housing, controlling rents, taxing empty homes, relaxing planning rules or requiring developers to include affordable units in new projects. Each has trade-offs. Rent controls, for example, protect existing tenants but can discourage new construction and reduce the quality of the rented housing available if landlords lose the incentive to maintain it.",
+        "What is clear is that the consequences reach well beyond individual budgets. When housing absorbs a growing share of income, people delay starting families, move further from their work, or leave a city altogether, taking their skills elsewhere. Some economists argue that this may even slow the growth of a whole country's economy, since workers cannot move to where they would be most productive. High housing costs, in other words, can limit the very success that caused them."
+      ]
+    },
+    {
+      "id": "antibiotic-resistance",
+      "intended_level": "C1",
+      "title": "Why antibiotics are losing their power",
+      "paragraphs": [
+        "The discovery of antibiotics in the twentieth century transformed medicine. Infections that had once been deadly, such as pneumonia or infected wounds, could suddenly be cured within days, and operations that carry a risk of infection, from caesarean sections to hip replacements, became far safer. Today, that achievement is under threat, because bacteria are steadily becoming resistant to the drugs designed to kill them. The World Health Organization has called resistance one of the greatest threats to global health.",
+        "Resistance is a straightforward consequence of evolution. In any large population of bacteria, a few individuals may, by chance, carry genetic changes that help them survive a particular antibiotic. When the drug is used, the susceptible bacteria die, but the resistant ones survive and multiply, so that the next generation is dominated by them. Bacteria can also exchange genes with one another, which means that resistance can spread between different species.",
+        "Every use of antibiotics therefore puts pressure on bacteria to adapt, and unnecessary use increases that pressure without bringing any benefit. Antibiotics are often prescribed for illnesses they cannot treat, such as colds and flu, which are caused by viruses. Patients sometimes stop taking a course early or keep leftover tablets for later. In many countries, antibiotics are also given to farm animals in large quantities, sometimes to make them grow faster rather than to treat disease. Hospitals, where many sick people receive antibiotics close together, are particularly good places for resistant bacteria to spread.",
+        "The consequences are already serious. Some common infections have become harder to treat, and a small number of bacteria now resist almost every available drug. Global studies estimate that resistant infections are directly responsible for more than a million deaths a year, and contribute to several million more. Without effective antibiotics, routine surgery, cancer treatment and the care of premature babies would all become considerably more dangerous.",
+        "Developing new antibiotics is one part of the answer, but it is a slow and commercially unattractive business. A new drug that is kept in reserve for the most resistant infections, as it should be, will sell in small quantities, so companies have little incentive to invest. Several governments are experimenting with ways to reward developers regardless of sales volume. Scientists are also exploring alternatives, such as viruses that infect only bacteria, and treatments that weaken bacteria's defences instead of killing them.",
+        "The other part of the answer is to protect the drugs that already exist: prescribing them only when they are needed, improving hygiene in hospitals, vaccinating against infections so that fewer antibiotics are required, and limiting their use in agriculture. Resistance cannot be stopped entirely, since it is a natural process, but it can be slowed enough to keep these remarkable medicines working for longer."
+      ]
+    },
+    {
+      "id": "deep-sea-mining",
+      "intended_level": "C1",
+      "title": "The debate over mining the deep sea",
+      "paragraphs": [
+        "Several kilometres below the surface of the Pacific Ocean, vast areas of the seabed are scattered with dark, potato-sized lumps known as polymetallic nodules. They form over millions of years and are rich in metals such as nickel, cobalt, copper and manganese, which are used in the batteries of electric cars and in electronics. As demand for these metals rises, a number of companies and governments are eager to start collecting the nodules on a commercial scale.",
+        "Supporters of deep-sea mining argue that it could supply metals needed for the transition away from fossil fuels while avoiding some of the damage caused by mining on land, where forests are cleared and local communities are often displaced. The nodules lie loose on the seabed, they point out, so collecting them would not require blasting or digging deep mines. Some companies also claim that the metals could be produced with lower carbon emissions than at many mines on land.",
+        "Critics, including many marine scientists, urge caution. The deep sea is one of the least explored environments on Earth, and the areas rich in nodules are home to many species that have never been described. Some of these creatures live on the nodules themselves, so removing them would remove their habitat, which took millions of years to form. Collecting machines would also stir up clouds of sediment that could drift over large distances and smother life far beyond the mined area, while noise and light could disturb animals adapted to darkness and silence.",
+        "Recovery, if it happens at all, would be extremely slow. Experiments in which small areas of seabed were disturbed decades ago show that many species have still not returned, and some tracks left by test machines in the 1980s are still clearly visible today. Because so little is known, scientists say it is impossible to predict the full effects, or to judge whether the benefits would outweigh them.",
+        "Most of the seabed in question lies in international waters, where mining is regulated by an international authority created under the United Nations. For years it has been negotiating the rules that would govern commercial mining, but agreement has proved difficult. A growing number of countries have called for a pause until the science is better understood, while others argue that delay simply favours land-based mining with its own environmental costs.",
+        "The debate also depends on how the demand for metals develops. Battery technologies that use less cobalt or nickel, and better recycling of the metals already in use, could reduce the need for new sources. Several large technology and car companies have already promised not to use metals from the deep sea until its effects are better understood. Whether humanity decides to mine the deep sea may therefore depend as much on choices made in factories and recycling plants as on decisions taken at sea."
+      ]
+    },
+    {
+      "id": "procrastination",
+      "intended_level": "C1",
+      "title": "Why we put things off",
+      "paragraphs": [
+        "Almost everyone procrastinates from time to time, delaying a task they know they should do, even when they expect the delay to make things worse. For some people, though, the habit is persistent enough to damage their work, their finances and their well-being. A popular explanation is that procrastinators are simply lazy or bad at managing time. Psychologists who study the behaviour increasingly see it differently: as a problem of managing emotions rather than time.",
+        "On this view, people postpone tasks that make them feel bad. A task may be boring, confusing or frustrating, or it may threaten our sense of competence, as when we fear that the result will not be good enough. Avoiding the task brings immediate relief from those feelings, and that relief is rewarding, which makes avoidance more likely next time. Psychologists describe this as giving priority to short-term mood over long-term goals. The cost, meanwhile, falls on our future self, who has to deal with the same task under greater pressure.",
+        "This helps explain why procrastination often seems irrational. People rarely misjudge how long a task will take as badly as their behaviour suggests; what they underestimate is how much they will want to avoid the unpleasant feelings when the moment comes. Research has found that people who procrastinate heavily tend to report more stress and lower mood, and that they are often harsh critics of themselves. Being self-critical about procrastination can, ironically, make the problem worse, because it adds another unpleasant feeling to the task.",
+        "Several strategies follow from this understanding. Breaking a large task into small, concrete steps reduces the uncertainty that makes it feel threatening. Starting with a short, fixed period of work, such as ten minutes, lowers the barrier to beginning, and people often continue once they have started. Removing easy distractions, such as phones, makes avoidance less convenient. Making a task more pleasant, for example by working with a friend or rewarding yourself afterwards, can also help. Perhaps surprisingly, studies suggest that treating yourself with understanding after procrastinating, rather than with criticism, makes you less likely to procrastinate the next time.",
+        "Procrastination is not always harmful. Some people deliberately leave tasks until close to a deadline because they work well under pressure, and putting off a decision can occasionally lead to a better one, as new information arrives. Researchers sometimes call this active procrastination, to separate it from the more common kind. The difference lies in whether the delay is a choice or an escape.",
+        "For persistent procrastinators, recognising that the problem lies in feelings rather than character can be a relief in itself. It turns a moral failing into a skill that can be learned. Like other skills, it improves with practice, and small successes make the next attempt easier."
+      ]
+    }
+  ]
+}
