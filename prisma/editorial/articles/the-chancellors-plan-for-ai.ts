@@ -62,13 +62,18 @@ export const THE_CHANCELLORS_PLAN_FOR_AI: WrittenNews = {
     },
   ],
   senseChoices: {
-    1: { help: ["help-verb"], benefit: ["benefit-verb"] },
+    1: {
+      help: ["help-verb"],
+      benefit: ["benefit-verb"],
+      country: ["country-nation"],
+    },
     2: {
       about: ["about-topic"],
       work: ["work-noun"],
       change: ["change-noun"],
       that: ["that-conjunction", "that-conjunction"],
       help: ["help-verb"],
+      country: ["country-nation"],
     },
     3: {
       that: [

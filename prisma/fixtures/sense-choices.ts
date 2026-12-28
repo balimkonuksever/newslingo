@@ -11,11 +11,12 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
       end: ["end-noun"],
       which: ["which-relative"],
     },
-    2: { competition: ["competition-rivalry"] },
+    2: { competition: ["competition-rivalry"], country: ["country-nation"] },
     3: {
       that: ["that-relative", "that-conjunction"],
       which: ["which-relative"],
       dry: ["dry-weather"],
+      country: ["country-nation", "country-nation"],
     },
     4: {
       which: ["which-relative"],
@@ -29,6 +30,8 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
     6: {
       that: ["that-conjunction"],
       yet: ["yet-but", "yet-still"],
+      country: ["country-nation"],
+      support: ["support-noun"],
     },
     7: {
       note: ["note-mention"],
@@ -36,6 +39,7 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
       that: ["that-conjunction"],
       next: ["next-following"],
       dry: ["dry-weather"],
+      country: ["country-nation"],
     },
   },
   "farmers-turn-to-ai-weather-forecasts": {
@@ -62,6 +66,7 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
       which: ["which-relative"],
       last: ["last-previous"],
     },
+    5: { walk: ["walk-move"] },
     6: {
       cost: ["cost-noun"],
       that: ["that-conjunction", "that-relative"],

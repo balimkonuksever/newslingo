@@ -8,6 +8,7 @@
  */
 import type { WrittenArticle } from "../../written-articles";
 import { ALDI_AND_LIDL_SUPERMARKET_RULES } from "./aldi-and-lidl-must-follow-the-same-rules-as-big-supermarkets";
+import { FOUR_NEW_RIVER_WALKS } from "./four-new-river-walks-planned-for-england";
 import { HOW_PERFUME_IS_MADE } from "./how-perfume-is-made";
 import { HOW_SUBTITLES_WORK } from "./how-subtitles-work";
 import { THE_CHANCELLORS_PLAN_FOR_AI } from "./the-chancellors-plan-for-ai";
@@ -21,4 +22,5 @@ export const WRITTEN_ARTICLES: readonly WrittenArticle[] = [
   UK_MISSION_TO_CLEAN_UP_SPACE,
   THE_CHANCELLORS_PLAN_FOR_AI,
   UK_CALLS_FOR_A_FINANCIAL_RESET,
+  FOUR_NEW_RIVER_WALKS,
 ];
