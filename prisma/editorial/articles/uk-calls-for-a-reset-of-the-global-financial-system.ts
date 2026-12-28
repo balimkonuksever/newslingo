@@ -88,6 +88,7 @@ export const UK_CALLS_FOR_A_FINANCIAL_RESET: WrittenNews = {
       working: ["work-job"],
       that: ["that-relative", "that-conjunction"],
       second: ["second-ordinal"],
+      support: ["support-noun"],
     },
     5: { work: ["work-noun"] },
     6: {
