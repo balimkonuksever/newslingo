@@ -11,7 +11,11 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
       end: ["end-noun"],
       which: ["which-relative"],
     },
-    2: { competition: ["competition-rivalry"], country: ["country-nation"] },
+    2: {
+      competition: ["competition-rivalry"],
+      country: ["country-nation"],
+      south: ["south-direction"],
+    },
     3: {
       that: ["that-relative", "that-conjunction"],
       which: ["which-relative"],
@@ -65,6 +69,7 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
       field: ["field-crops"],
       which: ["which-relative"],
       last: ["last-previous"],
+      early: ["early-before"],
     },
     5: { walk: ["walk-move"] },
     6: {

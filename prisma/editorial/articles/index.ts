@@ -7,6 +7,7 @@
  * drafts. The format is `WrittenArticle` in prisma/written-articles.ts.
  */
 import type { WrittenArticle } from "../../written-articles";
+import { A_FUND_FOR_EMPTY_BUILDINGS } from "./a-fund-for-englands-empty-high-street-buildings";
 import { ALDI_AND_LIDL_SUPERMARKET_RULES } from "./aldi-and-lidl-must-follow-the-same-rules-as-big-supermarkets";
 import { FOUR_NEW_RIVER_WALKS } from "./four-new-river-walks-planned-for-england";
 import { HOW_PERFUME_IS_MADE } from "./how-perfume-is-made";
@@ -23,4 +24,5 @@ export const WRITTEN_ARTICLES: readonly WrittenArticle[] = [
   THE_CHANCELLORS_PLAN_FOR_AI,
   UK_CALLS_FOR_A_FINANCIAL_RESET,
   FOUR_NEW_RIVER_WALKS,
+  A_FUND_FOR_EMPTY_BUILDINGS,
 ];

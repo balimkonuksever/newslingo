@@ -68,6 +68,15 @@ export const WORDS_D_G: EditorialSense[] = [
     example: "The two companies made a deal.",
   },
   {
+    lemma: "deal",
+    forms: ["dealing"],
+    pos: "verb",
+    ipa: "/diːl/",
+    tr: "(deal with) ele almak, çözmek, ilgilenmek",
+    en: "To deal with a problem means to do something about it.",
+    example: "The manager is dealing with the problem.",
+  },
+  {
     lemma: "deal with",
     forms: ["deals"],
     pos: "verb",
@@ -121,6 +130,14 @@ export const WORDS_D_G: EditorialSense[] = [
     example: "It was a difficult decision.",
   },
   {
+    lemma: "decline",
+    pos: "noun",
+    ipa: "/dɪˈklaɪn/",
+    tr: "gerileme, düşüş",
+    en: "The process of becoming worse, weaker or smaller.",
+    example: "The town's decline began when the factory closed.",
+  },
+  {
     lemma: "declining",
     pos: "adjective",
     ipa: "/dɪˈklaɪnɪŋ/",
@@ -172,6 +189,14 @@ export const WORDS_D_G: EditorialSense[] = [
     example: "Demand for electric cars is growing.",
   },
   {
+    lemma: "department",
+    pos: "noun",
+    ipa: "/dɪˈpɑːtmənt/",
+    tr: "bölüm; (department store) büyük mağaza",
+    en: "A part of a large organisation; a department store is a large shop that sells many kinds of things.",
+    example: "She bought a coat in a department store.",
+  },
+  {
     lemma: "depend",
     forms: ["depend", "depends"],
     pos: "verb",
@@ -179,6 +204,14 @@ export const WORDS_D_G: EditorialSense[] = [
     tr: "(depend on) -e bağlı olmak, -e muhtaç olmak",
     en: "To need something or someone, or to change because of something.",
     example: "Our plans depend on the weather.",
+  },
+  {
+    lemma: "derelict",
+    pos: "adjective",
+    ipa: "/ˈderəlɪkt/",
+    tr: "metruk, terk edilmiş",
+    en: "A derelict building is in bad condition because nobody has used it for a long time.",
+    example: "Children were told not to play in the derelict factory.",
   },
   {
     lemma: "dermatologist",
@@ -516,6 +549,7 @@ export const WORDS_D_G: EditorialSense[] = [
     example: "Ealing has many green spaces.",
   },
   {
+    id: "early-before",
     lemma: "early",
     forms: ["early"],
     pos: "adverb",
@@ -532,6 +566,16 @@ export const WORDS_D_G: EditorialSense[] = [
     tr: "daha önceki",
     en: "Happening or made before another one.",
     example: "The earlier version had a lot of mistakes.",
+  },
+  {
+    id: "early-beginning",
+    lemma: "early",
+    forms: ["early"],
+    pos: "adjective",
+    ipa: "/ˈɜːli/",
+    tr: "(early 2027) 2027'nin başı, ilk ayları",
+    en: "Near the beginning of a period of time.",
+    example: "The new school will open in early spring.",
   },
   {
     lemma: "Earth",
@@ -682,6 +726,14 @@ export const WORDS_D_G: EditorialSense[] = [
     tr: "yükselen; (emerging markets) yükselen piyasalar",
     en: "Starting to grow or become important; emerging markets are countries whose economies are growing fast.",
     example: "The company is investing in emerging markets in Asia.",
+  },
+  {
+    lemma: "empty",
+    pos: "adjective",
+    ipa: "/ˈempti/",
+    tr: "boş",
+    en: "With nothing or nobody inside.",
+    example: "The room was empty when we arrived.",
   },
   {
     id: "end-noun",
@@ -853,6 +905,14 @@ export const WORDS_D_G: EditorialSense[] = [
     example: "We had dinner in the evening.",
   },
   {
+    lemma: "evenly",
+    pos: "adverb",
+    ipa: "/ˈiːvnli/",
+    tr: "eşit biçimde",
+    en: "In equal amounts or parts.",
+    example: "Divide the cake evenly between the children.",
+  },
+  {
     lemma: "every",
     pos: "determiner",
     ipa: "/ˈevri/",
@@ -886,6 +946,7 @@ export const WORDS_D_G: EditorialSense[] = [
   },
   {
     lemma: "example",
+    forms: ["example", "examples"],
     pos: "noun",
     ipa: "/ɪɡˈzɑːmpl/",
     tr: "örnek; (for example) örneğin",
@@ -927,7 +988,7 @@ export const WORDS_D_G: EditorialSense[] = [
   },
   {
     lemma: "expect",
-    forms: ["expect", "expects"],
+    forms: ["expect", "expects", "expected"],
     pos: "verb",
     ipa: "/ɪkˈspekt/",
     tr: "beklemek, ummak",
@@ -961,7 +1022,7 @@ export const WORDS_D_G: EditorialSense[] = [
   },
   {
     lemma: "explain",
-    forms: ["explained"],
+    forms: ["explained", "explain"],
     pos: "verb",
     ipa: "/ɪkˈspleɪn/",
     tr: "açıklamak, anlatmak",
@@ -1198,7 +1259,7 @@ export const WORDS_D_G: EditorialSense[] = [
   },
   {
     lemma: "figure",
-    forms: ["figures"],
+    forms: ["figures", "figure"],
     pos: "noun",
     ipa: "/ˈfɪɡə/",
     tr: "rakam, veri",
@@ -1332,6 +1393,14 @@ export const WORDS_D_G: EditorialSense[] = [
     example: "The street floods every time it rains.",
   },
   {
+    lemma: "flourish",
+    pos: "verb",
+    ipa: "/ˈflʌrɪʃ/",
+    tr: "gelişmek, canlanmak, serpilmek",
+    en: "To grow or develop well and be successful.",
+    example: "Small cafés flourish in this part of the city.",
+  },
+  {
     lemma: "flow",
     forms: ["flow"],
     pos: "noun",
@@ -1433,6 +1502,14 @@ export const WORDS_D_G: EditorialSense[] = [
     tr: "kurmak, oluşturmak",
     en: "To start a group or organisation.",
     example: "They formed a band at school.",
+  },
+  {
+    lemma: "former",
+    pos: "adjective",
+    ipa: "/ˈfɔːmə/",
+    tr: "eski, önceki",
+    en: "Having been something in the past, but not now.",
+    example: "The hotel is a former palace.",
   },
   {
     lemma: "formula",

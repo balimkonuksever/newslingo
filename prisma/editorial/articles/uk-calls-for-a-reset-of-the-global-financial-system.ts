@@ -90,7 +90,7 @@ export const UK_CALLS_FOR_A_FINANCIAL_RESET: WrittenNews = {
       second: ["second-ordinal"],
       support: ["support-noun"],
     },
-    5: { work: ["work-noun"] },
+    5: { work: ["work-noun"], early: ["early-before"] },
     6: {
       call: ["call-appeal"],
       that: ["that-relative", "that-conjunction"],
