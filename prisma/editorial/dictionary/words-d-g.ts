@@ -704,6 +704,14 @@ export const WORDS_D_G: EditorialSense[] = [
     example: "She drives an electric car.",
   },
   {
+    lemma: "electricity",
+    pos: "noun",
+    ipa: "/ɪˌlekˈtrɪsəti/",
+    tr: "elektrik",
+    en: "The power that makes lights, computers and many machines work.",
+    example: "The storm left the village without electricity.",
+  },
+  {
     lemma: "electronic",
     pos: "adjective",
     ipa: "/ɪˌlekˈtrɒnɪk/",
@@ -1343,6 +1351,15 @@ export const WORDS_D_G: EditorialSense[] = [
     example: "The shop sells fine wines and cheeses.",
   },
   {
+    lemma: "fire",
+    forms: ["fire"],
+    pos: "noun",
+    ipa: "/ˈfaɪə/",
+    tr: "yangın, ateş; (fire station) itfaiye istasyonu",
+    en: "Heat, light and flames from something that burns. A fire station is the building where firefighters work.",
+    example: "The fire started in the kitchen.",
+  },
+  {
     lemma: "firm",
     forms: ["firm", "firms"],
     pos: "noun",
@@ -1634,6 +1651,7 @@ export const WORDS_D_G: EditorialSense[] = [
   },
   {
     lemma: "fuel",
+    forms: ["fuel", "fuels"],
     pos: "noun",
     ipa: "/ˈfjuːəl/",
     tr: "yakıt",
@@ -1706,6 +1724,15 @@ export const WORDS_D_G: EditorialSense[] = [
     tr: "kazanmak (gain attention: ilgi görmek)",
     en: "To get more of something, such as attention or popularity.",
     example: "The singer is gaining fans around the world.",
+  },
+  {
+    lemma: "gas",
+    forms: ["gas"],
+    pos: "noun",
+    ipa: "/ɡæs/",
+    tr: "gaz, doğal gaz",
+    en: "Something like air that people burn for cooking and heating.",
+    example: "We cook with gas at home.",
   },
   {
     lemma: "generation",
@@ -1872,7 +1899,7 @@ export const WORDS_D_G: EditorialSense[] = [
   },
   {
     lemma: "great",
-    forms: ["greatest"],
+    forms: ["greatest", "great"],
     pos: "adjective",
     ipa: "/ɡreɪt/",
     tr: "büyük; (at its greatest) en yüksek düzeyinde",

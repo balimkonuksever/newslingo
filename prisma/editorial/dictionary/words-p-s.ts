@@ -11,12 +11,23 @@ export const WORDS_P_S: EditorialSense[] = [
     example: "They sailed across the Pacific.",
   },
   {
+    id: "panel-group",
     lemma: "panel",
     pos: "noun",
     ipa: "/ˈpænl/",
     tr: "kurul, heyet",
     en: "A small group of people who give advice or make decisions.",
     example: "A panel of judges chose the winner.",
+  },
+  {
+    id: "panel-board",
+    lemma: "panel",
+    forms: ["panels"],
+    pos: "noun",
+    ipa: "/ˈpænl/",
+    tr: "panel, levha; (solar panel) güneş paneli",
+    en: "A flat piece of material. A solar panel turns sunlight into electricity.",
+    example: "There are six panels on top of the house.",
   },
   {
     lemma: "parent",
@@ -113,6 +124,15 @@ export const WORDS_P_S: EditorialSense[] = [
     tr: "yol, patika",
     en: "A way that people can walk along.",
     example: "The paths in the forest are easy to follow.",
+  },
+  {
+    lemma: "patient",
+    forms: ["patients"],
+    pos: "noun",
+    ipa: "/ˈpeɪʃnt/",
+    tr: "hasta",
+    en: "A person who gets care from a doctor, nurse or hospital.",
+    example: "The doctor sees twenty patients a day.",
   },
   {
     lemma: "pattern",
@@ -505,7 +525,7 @@ export const WORDS_P_S: EditorialSense[] = [
   },
   {
     lemma: "price",
-    forms: ["prices"],
+    forms: ["prices", "price"],
     pos: "noun",
     ipa: "/praɪs/",
     tr: "fiyat",
@@ -592,7 +612,7 @@ export const WORDS_P_S: EditorialSense[] = [
   },
   {
     lemma: "project",
-    forms: ["projects"],
+    forms: ["projects", "project"],
     pos: "noun",
     ipa: "/ˈprɒdʒekt/",
     tr: "proje",
@@ -1373,6 +1393,7 @@ export const WORDS_P_S: EditorialSense[] = [
   },
   {
     lemma: "roof",
+    forms: ["roof", "roofs"],
     pos: "noun",
     ipa: "/ruːf/",
     tr: "çatı",
@@ -1521,6 +1542,15 @@ export const WORDS_P_S: EditorialSense[] = [
     example: "Satellite images show the storm.",
   },
   {
+    lemma: "save",
+    forms: ["save"],
+    pos: "verb",
+    ipa: "/seɪv/",
+    tr: "tasarruf etmek; para biriktirmek",
+    en: "To spend less money, or to keep money so that you can use it later.",
+    example: "You can save ten pounds if you book early.",
+  },
+  {
     lemma: "say",
     forms: ["say", "says", "said", "saying"],
     pos: "verb",
@@ -1548,6 +1578,7 @@ export const WORDS_P_S: EditorialSense[] = [
   },
   {
     lemma: "school",
+    forms: ["school", "schools"],
     pos: "noun",
     ipa: "/skuːl/",
     tr: "okul",
@@ -2057,6 +2088,15 @@ export const WORDS_P_S: EditorialSense[] = [
     example: "Please sit down.",
   },
   {
+    lemma: "site",
+    forms: ["sites"],
+    pos: "noun",
+    ipa: "/saɪt/",
+    tr: "tesis, yer; alan",
+    en: "A place used for a particular purpose, such as a hospital or a factory.",
+    example: "The company has three sites in the north.",
+  },
+  {
     lemma: "six",
     pos: "numeral",
     ipa: "/sɪks/",
@@ -2149,6 +2189,14 @@ export const WORDS_P_S: EditorialSense[] = [
     tr: "sosyal, toplumsal",
     en: "Connected with meeting and spending time with other people.",
     example: "Dancing is a good social activity.",
+  },
+  {
+    lemma: "solar",
+    pos: "adjective",
+    ipa: "/ˈsəʊlə/",
+    tr: "güneş, güneş enerjisiyle ilgili; (solar panel) güneş paneli",
+    en: "Connected with the sun, or using the sun's light to make power.",
+    example: "The solar lights in the garden come on at night.",
   },
   {
     lemma: "solve",
@@ -2309,6 +2357,15 @@ export const WORDS_P_S: EditorialSense[] = [
     tr: "harcamak",
     en: "To use money to buy things.",
     example: "I spend too much on coffee.",
+  },
+  {
+    lemma: "sport",
+    forms: ["sport"],
+    pos: "noun",
+    ipa: "/spɔːt/",
+    tr: "spor",
+    en: "A game or activity that you do to keep fit or for fun.",
+    example: "Tennis is my favourite sport.",
   },
   {
     lemma: "spot",
@@ -2673,6 +2730,14 @@ export const WORDS_P_S: EditorialSense[] = [
     tr: "Sunderland (İngiltere'nin kuzeydoğusunda bir şehir)",
     en: "A city on the north-east coast of England.",
     example: "Sunderland is close to Newcastle.",
+  },
+  {
+    lemma: "sunlight",
+    pos: "noun",
+    ipa: "/ˈsʌnlaɪt/",
+    tr: "güneş ışığı",
+    en: "The light that comes from the sun.",
+    example: "Most plants need sunlight to grow.",
   },
   {
     lemma: "sunscreen",

@@ -988,6 +988,7 @@ export const WORDS_A_C: EditorialSense[] = [
   },
   {
     lemma: "become",
+    forms: ["become", "became"],
     pos: "verb",
     ipa: "/bɪˈkʌm/",
     tr: "olmak, hâline gelmek",
@@ -1009,6 +1010,15 @@ export const WORDS_A_C: EditorialSense[] = [
     tr: "arkasında; (behind the scenes) perde arkasında",
     en: "At or to the back of something; “behind the scenes” means in the work that the public does not see.",
     example: "The cat is hiding behind the sofa.",
+  },
+  {
+    lemma: "belong",
+    forms: ["belong"],
+    pos: "verb",
+    ipa: "/bɪˈlɒŋ/",
+    tr: "(belong to) -e ait olmak",
+    en: "If something belongs to you, it is yours.",
+    example: "These keys belong to my neighbour.",
   },
   {
     id: "benefit-noun",
@@ -1064,7 +1074,7 @@ export const WORDS_A_C: EditorialSense[] = [
   },
   {
     lemma: "big",
-    forms: ["big", "biggest"],
+    forms: ["big", "biggest", "bigger"],
     pos: "adjective",
     ipa: "/bɪɡ/",
     tr: "büyük (biggest: en büyük)",
@@ -1079,6 +1089,15 @@ export const WORDS_A_C: EditorialSense[] = [
     tr: "bisiklet",
     en: "A bicycle.",
     example: "I ride my bike to work.",
+  },
+  {
+    lemma: "bill",
+    forms: ["bill"],
+    pos: "noun",
+    ipa: "/bɪl/",
+    tr: "fatura; hesap",
+    en: "A paper or message that says how much money you must pay for something.",
+    example: "Our phone bill was very high last month.",
   },
   {
     lemma: "billion",

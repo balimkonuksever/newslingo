@@ -165,7 +165,7 @@ export const WORDS_H_O: EditorialSense[] = [
   },
   {
     lemma: "high",
-    forms: ["high", "highest"],
+    forms: ["high", "highest", "higher"],
     pos: "adjective",
     ipa: "/haɪ/",
     tr: "yüksek (highest: en yüksek); (high street) ana alışveriş caddesi",
@@ -259,6 +259,7 @@ export const WORDS_H_O: EditorialSense[] = [
   },
   {
     lemma: "hospital",
+    forms: ["hospital", "hospitals"],
     pos: "noun",
     ipa: "/ˈhɒspɪtl/",
     tr: "hastane",
@@ -1042,6 +1043,14 @@ export const WORDS_H_O: EditorialSense[] = [
     example: "The contract is legally binding.",
   },
   {
+    lemma: "leisure",
+    pos: "noun",
+    ipa: "/ˈleʒə/",
+    tr: "boş zaman; (leisure centre) spor ve etkinlik merkezi",
+    en: "Time when you are not working. A leisure centre is a public building for sport and other free-time activities.",
+    example: "She paints in her leisure time.",
+  },
+  {
     lemma: "lemon",
     forms: ["lemon", "lemons"],
     pos: "noun",
@@ -1313,6 +1322,15 @@ export const WORDS_H_O: EditorialSense[] = [
     tr: "kaybetmek",
     en: "To no longer have something.",
     example: "Farmers lost half their crops.",
+  },
+  {
+    lemma: "lot",
+    forms: ["lot"],
+    pos: "noun",
+    ipa: "/lɒt/",
+    tr: "(a lot of) çok, çok miktarda",
+    en: "“A lot of” means a large number or amount of something.",
+    example: "There were a lot of people on the bus.",
   },
   {
     lemma: "low",
@@ -2045,6 +2063,15 @@ export const WORDS_H_O: EditorialSense[] = [
     example: "Come and sit next to me.",
   },
   {
+    lemma: "NHS",
+    forms: ["nhs"],
+    pos: "proper noun",
+    ipa: "/ˌen eɪtʃ ˈes/",
+    tr: "Birleşik Krallık'ın kamu sağlık hizmeti (National Health Service: Ulusal Sağlık Hizmeti)",
+    en: "The National Health Service: the public health service in the UK.",
+    example: "My cousin is a nurse in the NHS.",
+  },
+  {
     lemma: "nine",
     pos: "numeral",
     ipa: "/naɪn/",
@@ -2221,6 +2248,7 @@ export const WORDS_H_O: EditorialSense[] = [
     example: "I often visit my grandparents.",
   },
   {
+    id: "oil-plant",
     lemma: "oil",
     forms: ["oil", "oils"],
     pos: "noun",
@@ -2228,6 +2256,16 @@ export const WORDS_H_O: EditorialSense[] = [
     tr: "yağ; (bitkiden elde edilen) esans yağı",
     en: "A thick liquid that does not mix with water. Some oils come from plants and have a strong smell.",
     example: "Fry the onions in a little olive oil.",
+  },
+  {
+    id: "oil-petroleum",
+    lemma: "oil",
+    forms: ["oil"],
+    pos: "noun",
+    ipa: "/ɔɪl/",
+    tr: "petrol",
+    en: "A thick dark liquid from under the ground. People use it to make petrol and other fuels.",
+    example: "The ship was carrying oil to another country.",
   },
   {
     lemma: "old",

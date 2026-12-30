@@ -12,6 +12,7 @@ import { ALDI_AND_LIDL_SUPERMARKET_RULES } from "./aldi-and-lidl-must-follow-the
 import { FOUR_NEW_RIVER_WALKS } from "./four-new-river-walks-planned-for-england";
 import { HOW_PERFUME_IS_MADE } from "./how-perfume-is-made";
 import { HOW_SUBTITLES_WORK } from "./how-subtitles-work";
+import { SOLAR_PANELS_FOR_THE_NHS } from "./solar-panels-for-75-more-health-sites-in-england";
 import { THE_CHANCELLORS_PLAN_FOR_AI } from "./the-chancellors-plan-for-ai";
 import { UK_CALLS_FOR_A_FINANCIAL_RESET } from "./uk-calls-for-a-reset-of-the-global-financial-system";
 import { UK_MISSION_TO_CLEAN_UP_SPACE } from "./uk-mission-to-clean-up-rubbish-in-space";
@@ -25,4 +26,5 @@ export const WRITTEN_ARTICLES: readonly WrittenArticle[] = [
   UK_CALLS_FOR_A_FINANCIAL_RESET,
   FOUR_NEW_RIVER_WALKS,
   A_FUND_FOR_EMPTY_BUILDINGS,
+  SOLAR_PANELS_FOR_THE_NHS,
 ];
