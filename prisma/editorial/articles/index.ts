@@ -8,6 +8,7 @@
  */
 import type { WrittenArticle } from "../../written-articles";
 import { A_FUND_FOR_EMPTY_BUILDINGS } from "./a-fund-for-englands-empty-high-street-buildings";
+import { A_NEW_NATIONAL_FOREST } from "./a-new-national-forest-for-north-east-england";
 import { ALDI_AND_LIDL_SUPERMARKET_RULES } from "./aldi-and-lidl-must-follow-the-same-rules-as-big-supermarkets";
 import { FOUR_NEW_RIVER_WALKS } from "./four-new-river-walks-planned-for-england";
 import { HOW_PERFUME_IS_MADE } from "./how-perfume-is-made";
@@ -27,4 +28,5 @@ export const WRITTEN_ARTICLES: readonly WrittenArticle[] = [
   FOUR_NEW_RIVER_WALKS,
   A_FUND_FOR_EMPTY_BUILDINGS,
   SOLAR_PANELS_FOR_THE_NHS,
+  A_NEW_NATIONAL_FOREST,
 ];

@@ -21,6 +21,7 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
       which: ["which-relative"],
       dry: ["dry-weather"],
       country: ["country-nation", "country-nation"],
+      may: ["may-verb"],
     },
     4: {
       which: ["which-relative"],
@@ -180,6 +181,7 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
     4: {
       that: ["that-demonstrative"],
       benefit: ["benefit-verb"],
+      may: ["may-verb"],
     },
     5: {
       that: ["that-relative", "that-conjunction", "that-conjunction"],

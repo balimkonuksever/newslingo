@@ -392,6 +392,14 @@ export const WORDS_A_C: EditorialSense[] = [
     example: "The course is aimed at people who work in the evening.",
   },
   {
+    lemma: "air",
+    pos: "noun",
+    ipa: "/eə/",
+    tr: "hava",
+    en: "The gases around us that we breathe.",
+    example: "The air is fresh in the mountains.",
+  },
+  {
     lemma: "alcohol",
     pos: "noun",
     ipa: "/ˈælkəhɒl/",
@@ -867,6 +875,14 @@ export const WORDS_A_C: EditorialSense[] = [
     example: "The local authority repaired the road.",
   },
   {
+    lemma: "average",
+    pos: "noun",
+    ipa: "/ˈævərɪdʒ/",
+    tr: "ortalama",
+    en: "The usual amount or level for a group of people or things.",
+    example: "He is taller than average.",
+  },
+  {
     lemma: "back",
     pos: "adverb",
     ipa: "/bæk/",
@@ -1010,6 +1026,15 @@ export const WORDS_A_C: EditorialSense[] = [
     tr: "arkasında; (behind the scenes) perde arkasında",
     en: "At or to the back of something; “behind the scenes” means in the work that the public does not see.",
     example: "The cat is hiding behind the sofa.",
+  },
+  {
+    lemma: "believe",
+    forms: ["believes"],
+    pos: "verb",
+    ipa: "/bɪˈliːv/",
+    tr: "inanmak, düşünmek",
+    en: "To think that something is true.",
+    example: "She believes that the plan will work.",
   },
   {
     lemma: "belong",
@@ -2021,6 +2046,7 @@ export const WORDS_A_C: EditorialSense[] = [
   },
   {
     lemma: "connect",
+    forms: ["connect", "connected"],
     pos: "verb",
     ipa: "/kəˈnekt/",
     tr: "birbirine bağlamak",
@@ -2195,6 +2221,14 @@ export const WORDS_A_C: EditorialSense[] = [
     example: "We drove along quiet country roads.",
   },
   {
+    lemma: "countryside",
+    pos: "noun",
+    ipa: "/ˈkʌntrisaɪd/",
+    tr: "kırsal kesim, kır",
+    en: "Land outside towns, with fields, farms and trees.",
+    example: "They moved from the city to the countryside.",
+  },
+  {
     lemma: "course",
     pos: "noun",
     ipa: "/kɔːs/",
@@ -2210,6 +2244,16 @@ export const WORDS_A_C: EditorialSense[] = [
     tr: "kapsamak, içine almak",
     en: "To include or deal with something.",
     example: "The new law covers all schools in the country.",
+  },
+  {
+    id: "cover-area",
+    lemma: "cover",
+    forms: ["cover"],
+    pos: "verb",
+    ipa: "/ˈkʌvə/",
+    tr: "(bir alanı) kaplamak",
+    en: "To spread over an area of a particular size.",
+    example: "The lakes cover a large part of the country.",
   },
   {
     lemma: "cracked",

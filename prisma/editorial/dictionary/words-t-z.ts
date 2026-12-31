@@ -600,7 +600,7 @@ export const WORDS_T_Z: EditorialSense[] = [
   },
   {
     lemma: "tree",
-    forms: ["trees"],
+    forms: ["trees", "tree"],
     pos: "noun",
     ipa: "/triː/",
     tr: "ağaç",
@@ -798,6 +798,14 @@ export const WORDS_T_Z: EditorialSense[] = [
     example: "Can I use your pen?",
   },
   {
+    lemma: "useful",
+    pos: "adjective",
+    ipa: "/ˈjuːsfl/",
+    tr: "yararlı, faydalı",
+    en: "Helping you to do or get what you need.",
+    example: "This map is very useful.",
+  },
+  {
     lemma: "useless",
     pos: "adjective",
     ipa: "/ˈjuːsləs/",
@@ -828,6 +836,14 @@ export const WORDS_T_Z: EditorialSense[] = [
     tr: "boş, kullanılmayan",
     en: "Empty and not being used by anyone.",
     example: "The flat above the shop is vacant.",
+  },
+  {
+    lemma: "vale",
+    pos: "noun",
+    ipa: "/veɪl/",
+    tr: "vadi (yer adlarında)",
+    en: "A valley; mostly used in place names.",
+    example: "The village lies in a green vale.",
   },
   {
     lemma: "valley",
@@ -1188,6 +1204,14 @@ export const WORDS_T_Z: EditorialSense[] = [
     example: "They live in the west of the city.",
   },
   {
+    lemma: "western",
+    pos: "adjective",
+    ipa: "/ˈwestən/",
+    tr: "batı, batıdaki",
+    en: "In or from the west.",
+    example: "It will rain in western areas today.",
+  },
+  {
     lemma: "what",
     pos: "pronoun",
     ipa: "/wɒt/",
@@ -1361,6 +1385,15 @@ export const WORDS_T_Z: EditorialSense[] = [
     example: "Many birds live in this woodland.",
   },
   {
+    lemma: "woods",
+    forms: ["woods"],
+    pos: "noun",
+    ipa: "/wʊdz/",
+    tr: "koru, orman",
+    en: "An area with many trees, usually smaller than a forest.",
+    example: "We walked the dog in the woods.",
+  },
+  {
     lemma: "word",
     forms: ["words", "word"],
     pos: "noun",
@@ -1410,7 +1443,7 @@ export const WORDS_T_Z: EditorialSense[] = [
   {
     id: "work-job",
     lemma: "work",
-    forms: ["working"],
+    forms: ["working", "work"],
     pos: "verb",
     ipa: "/wɜːk/",
     tr: "çalışmak (bir işte ya da biriyle birlikte)",

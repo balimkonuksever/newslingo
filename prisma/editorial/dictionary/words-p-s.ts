@@ -299,7 +299,7 @@ export const WORDS_P_S: EditorialSense[] = [
   },
   {
     lemma: "plan",
-    forms: ["planning"],
+    forms: ["planning", "planned"],
     pos: "verb",
     ipa: "/plæn/",
     tr: "planlamak",
@@ -316,8 +316,9 @@ export const WORDS_P_S: EditorialSense[] = [
     example: "The council has a plan to build a new library.",
   },
   {
+    id: "plant-verb",
     lemma: "plant",
-    forms: ["planted"],
+    forms: ["planted", "plant"],
     pos: "verb",
     ipa: "/plɑːnt/",
     tr: "ekmek, dikmek",
@@ -325,6 +326,7 @@ export const WORDS_P_S: EditorialSense[] = [
     example: "We planted tomatoes in May.",
   },
   {
+    id: "plant-noun",
     lemma: "plant",
     forms: ["plant", "plants"],
     pos: "noun",
@@ -332,6 +334,15 @@ export const WORDS_P_S: EditorialSense[] = [
     tr: "bitki",
     en: "A living thing that grows in the ground, such as a tree, a flower or grass.",
     example: "Don't forget to water the plants.",
+  },
+  {
+    lemma: "planting",
+    forms: ["planting"],
+    pos: "noun",
+    ipa: "/ˈplɑːntɪŋ/",
+    tr: "dikim, ekim",
+    en: "The activity of putting plants or seeds in the ground.",
+    example: "Spring is a good time for planting.",
   },
   {
     lemma: "playing",
@@ -368,7 +379,7 @@ export const WORDS_P_S: EditorialSense[] = [
   },
   {
     lemma: "poor",
-    forms: ["poor", "poorer"],
+    forms: ["poor", "poorer", "poorest"],
     pos: "adjective",
     ipa: "/pɔː/",
     tr: "yoksul, fakir (poorer: daha yoksul)",
@@ -577,7 +588,7 @@ export const WORDS_P_S: EditorialSense[] = [
   },
   {
     lemma: "produce",
-    forms: ["produced"],
+    forms: ["produced", "produce"],
     pos: "verb",
     ipa: "/prəˈdjuːs/",
     tr: "üretmek",
@@ -2283,6 +2294,7 @@ export const WORDS_P_S: EditorialSense[] = [
     example: "The country wants its own sovereign energy supply.",
   },
   {
+    id: "space-gap",
     lemma: "space",
     forms: ["spaces"],
     pos: "noun",
@@ -2299,6 +2311,16 @@ export const WORDS_P_S: EditorialSense[] = [
     tr: "uzay; (UK Space Agency) Birleşik Krallık Uzay Ajansı",
     en: "The area outside the Earth's air, where the planets and stars are.",
     example: "She dreams of travelling into space.",
+  },
+  {
+    id: "space-area",
+    lemma: "space",
+    forms: ["spaces"],
+    pos: "noun",
+    ipa: "/speɪs/",
+    tr: "alan (green space: yeşil alan)",
+    en: "An area of land that people can use, often without buildings.",
+    example: "The city needs more green spaces.",
   },
   {
     lemma: "spacecraft",
@@ -2354,8 +2376,8 @@ export const WORDS_P_S: EditorialSense[] = [
     forms: ["spending", "spend", "spent"],
     pos: "verb",
     ipa: "/spend/",
-    tr: "harcamak",
-    en: "To use money to buy things.",
+    tr: "harcamak; (spend time) vakit geçirmek",
+    en: "To use money to buy things, or to use time doing something.",
     example: "I spend too much on coffee.",
   },
   {
@@ -2409,6 +2431,14 @@ export const WORDS_P_S: EditorialSense[] = [
     example: "The trees flower in spring.",
   },
   {
+    lemma: "square",
+    pos: "adjective",
+    ipa: "/skweə/",
+    tr: "kare (square kilometre: kilometrekare)",
+    en: "Used with units such as miles or metres to say how big an area is.",
+    example: "The flat is 80 square metres.",
+  },
+  {
     lemma: "staff",
     forms: ["staffed"],
     pos: "verb",
@@ -2437,7 +2467,7 @@ export const WORDS_P_S: EditorialSense[] = [
   },
   {
     lemma: "start",
-    forms: ["started"],
+    forms: ["started", "starts"],
     pos: "verb",
     ipa: "/stɑːt/",
     tr: "başlamak, başlatmak",

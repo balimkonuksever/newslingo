@@ -69,6 +69,7 @@ export const HOW_SUBTITLES_WORK: WrittenExplainer = {
       that: ["that-conjunction", "that-conjunction"],
       most: ["most-superlative"],
       signs: ["sign-symbol"],
+      spaces: ["space-gap"],
     },
     4: {
       too: ["too-excess"],
