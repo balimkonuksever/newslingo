@@ -57,7 +57,11 @@ export const UK_MISSION_TO_CLEAN_UP_SPACE: WrittenNews = {
   senseChoices: {
     1: { that: ["that-relative"], work: ["work-function"] },
     2: { working: ["work-function"], that: ["that-relative"] },
-    3: { atmosphere: ["atmosphere-air"], that: ["that-relative"] },
+    3: {
+      atmosphere: ["atmosphere-air"],
+      that: ["that-relative"],
+      launched: ["launch-rocket"],
+    },
     4: {
       run: ["run-out"],
       that: ["that-relative"],

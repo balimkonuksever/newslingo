@@ -11,12 +11,17 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
       end: ["end-noun"],
       which: ["which-relative"],
     },
-    2: { competition: ["competition-rivalry"], country: ["country-nation"] },
+    2: {
+      competition: ["competition-rivalry"],
+      country: ["country-nation"],
+      south: ["south-direction"],
+    },
     3: {
       that: ["that-relative", "that-conjunction"],
       which: ["which-relative"],
       dry: ["dry-weather"],
       country: ["country-nation", "country-nation"],
+      may: ["may-verb"],
     },
     4: {
       which: ["which-relative"],
@@ -65,6 +70,7 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
       field: ["field-crops"],
       which: ["which-relative"],
       last: ["last-previous"],
+      early: ["early-before"],
     },
     5: { walk: ["walk-move"] },
     6: {
@@ -175,6 +181,7 @@ export const DEMO_SENSE_CHOICES: SenseChoices = {
     4: {
       that: ["that-demonstrative"],
       benefit: ["benefit-verb"],
+      may: ["may-verb"],
     },
     5: {
       that: ["that-relative", "that-conjunction", "that-conjunction"],

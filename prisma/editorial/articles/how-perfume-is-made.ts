@@ -61,8 +61,12 @@ export const HOW_PERFUME_IS_MADE: WrittenExplainer = {
       smell: ["smell-verb"],
       that: ["that-relative"],
     },
-    3: { which: ["which-relative"] },
-    4: { about: ["about-approximately"] },
+    3: {
+      which: ["which-relative"],
+      oil: ["oil-plant", "oil-plant", "oil-plant"],
+      plant: ["plant-noun"],
+    },
+    4: { about: ["about-approximately"], oil: ["oil-plant"] },
     5: {
       smell: ["smell-verb", "smell-verb"],
       note: ["note-perfume", "note-perfume", "note-perfume"],

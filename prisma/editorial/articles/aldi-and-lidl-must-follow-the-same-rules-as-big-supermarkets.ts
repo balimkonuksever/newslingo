@@ -78,6 +78,7 @@ export const ALDI_AND_LIDL_SUPERMARKET_RULES: WrittenNews = {
       help: ["help-verb", "help-verb"],
       field: ["field-sport"],
       that: ["that-conjunction"],
+      live: ["live-reside"],
     },
     6: { that: ["that-conjunction", "that-conjunction"] },
   },
