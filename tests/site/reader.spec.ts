@@ -97,8 +97,7 @@ test("hides and shows the Turkish translation", async ({ page }) => {
 
 test("finds an article by a word of its title", async ({ page }) => {
   const [word] = article.title
-    .split(/\s+/)
-    .map((part) => part.replace(/[^\p{L}\p{N}]/gu, ""))
+    .split(/[^\p{L}\p{N}]+/u)
     .sort((a, b) => b.length - a.length);
 
   await page.goto(site("/search/"));
